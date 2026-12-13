@@ -1,6 +1,6 @@
 # SparringPoker — SEO Metrics
 
-- Version : 1.3
+- Version : 1.4
 - Création / dernière mise à jour : 2026-12-13
 - Site : https://sparringpoker.com/
 - Document associé : [SEO_ROADMAP.md](SEO_ROADMAP.md)
@@ -300,6 +300,32 @@ Relevés partiels : 57 expressions associées à `poker practice`, 31 à `poker 
 - PokerSkill : prospect éditorial renforcé par ses positions sur les comparatifs du premier lot et la 4e ligne `poker trainer` ; Cardplayer Lifestyle conserve une priorité élevée. PokerNews est aussi 2e sur `poker training`. Aucun accord de publication ni trafic attendu n'est établi.
 - A2 reste en cours. Aucun changement du site, aucune nouvelle soumission, aucune mesure de conversion ou volume Google obtenus.
 
+### 5.6 A2.1 — Test de faisabilité authentifié (13 décembre 2026)
+
+Source : rapport de Codex communiqué par le mainteneur, qui indique avoir examiné `bing-feasibility-20261213T150444.706806Z.json`. Le JSON lui-même n'a pas été fourni à cet assistant. Les observations ci-dessous sont rapportées, non reproduites indépendamment. Bing a vérifié la propriété SparringPoker et les trois méthodes officielles `GetKeyword`, `GetKeywordStats`, `GetRelatedKeywords` ont retourné des données utilisables.
+
+Période de comparaison : 2026-09-12 → 2026-12-10. UI tous pays/langues/appareils pour le monde ; US toutes langues/appareils. API : locale omise pour le monde, `country=us` et langue omise pour les US.
+
+| Mot-clé | UI monde | API sans locale, Impressions | UI US | API US sans langue, Impressions |
+|---|---:|---:|---:|---:|
+| poker trainer | 398 | 398 | 142 | 142 |
+| poker training | 91 | 91 | 39 | 39 |
+| poker simulator | ~2 600 | 2 554 | 277 | 277 |
+| offline poker trainer | ND | ND | ND | ND |
+
+Cinq valeurs numériques exactes concordent ; la sixième concorde à la précision arrondie affichée. Pour `offline poker trainer`, l'API renvoie un mot-clé null et deux zéros de substitution : statut indisponible, pas zéro réel. Les valeurs UI précédentes sont conservées comme historique.
+
+| Vérification | Observation rapportée | Conséquence |
+|---|---|---|
+| Métriques | `poker training` : Impressions 91, BroadImpressions 2 402 | Conserver les deux ; utiliser Impressions pour comparaison UI. Sémantique exacte du broad non établie. |
+| Pays/langue | `poker trainer` US sans langue 142, avec `en-US` 138 | Filtres indépendants ; ne pas assimiler US à anglais US. |
+| Sans locale | Concordance mondiale sur l'échantillon | Mode par défaut proposé ; couverture hors benchmark non documentée. |
+| Période | `poker trainer` : début déplacé au 2026-11-12, 107 au lieu de 398 | Date effective ; inclusivité non vérifiée. |
+| Associés | 110 termes distincts pour `poker trainer` via API, compteur UI 14 ; les 10 exemples UI relevés figurent dans les réponses et leurs comptes concordent exactement ou à la précision affichée | Exploiter les suggestions, garder provenance par seed ; différence de taille inexpliquée, ne pas sommer les volumes. |
+| Historique | 22 lignes datées du 2026-06-20 au 2026-12-05, trois intervalles de 14 jours entre observations sinon hebdomadaires | Conserver dates et valeurs originales ; ne pas imputer de zéros, interpoler ni inventer de bornes d'intervalle. |
+
+**Décision recommandée :** clôturer A2.1 après validation mainteneur et lancer A2.2 uniquement après accord explicite. Exécuter le lot initial de 22 expressions, période fixe de référence, filtres omis, associés activés et historique facultatif ; exporter les deux métriques, les statuts, la provenance et les paramètres réellement envoyés. Les résultats représentent la demande Bing, pas la visibilité de SparringPoker. Aucun nouveau classement Top 10, volume Google ni résultat de conversion obtenu. Pas de nouvelle mesure Search Performance ; aucune évolution de trafic attribuable à ce test.
+
 ## 6. Baseline technique et commerciale à compléter (A2/A3)
 
 | Indicateur | Référence au 2026-12-13 | Prochaine collecte |
@@ -353,5 +379,7 @@ Pour chaque expérience, ajouter les dates réelles, métriques et critères de 
 - Huit captures Bing Keyword Research du 2026-12-13 (premier lot A2 ; voir §5.1–5.4).
 
 - Six captures complémentaires Bing Keyword Research du 2026-12-13, requêtes identifiées par le champ Keyword ou le paramètre URL `keyword=` (deuxième lot A2, §5.5).
+
+- Rapport textuel Codex du 2026-12-13 sur A2.1 et son JSON de faisabilité mentionné mais non fourni (§5.6).
 
 Les captures et exports peuvent être conservés séparément dans un emplacement privé. Si le dépôt est public, vérifier que les chiffres commerciaux et rapports que l'on souhaite garder confidentiels n'y sont pas commités ; ne pas y ajouter de secrets ni de données personnelles.
