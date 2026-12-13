@@ -1,6 +1,6 @@
 # SparringPoker — SEO Metrics
 
-- Version : 1.6
+- Version : 1.7
 - Création / dernière mise à jour : 2026-12-13
 - Site : https://sparringpoker.com/
 - Document associé : [SEO_ROADMAP.md](SEO_ROADMAP.md)
@@ -470,6 +470,91 @@ Les suggestions spécialisées ne montrent pas de nouveau signal convaincant pou
 
 **Décision recommandée :** terminer la collecte Bing A2, ne pas développer Playwright ni lancer un nouveau lot. Dernière vérification Google Keyword Planner facultative, sans dépense, listes `keywords_google_en.txt` et `keywords_google_fr.txt` préparées ; examiner moyennes mensuelles et filtres, ne pas les additionner aux impressions Bing ni utiliser la concurrence Ads comme difficulté SEO. Séparer langue et territoire ; les résultats FR sans filtre Bing ne décrivent pas la France seule. Si inaccessible, documenter puis avancer. Priorité opérationnelle A1/A3 résiduels puis B1 ; C1/C2 avant le test débutant, guides différenciants maintenus. Aucun revenu, téléchargement attribué ni conversion mesuré ; pas de changement du site. Revue du code et commits non confirmés.
 
+### 5.9 A2.4 — Google Keyword Planner, statistiques historiques (13 décembre 2026)
+
+Sources : `google_keywords_en.csv` et `google_keywords_fr.csv` (exports Keyword Stats à 21:03:27 et 21:05:51 selon les en-têtes). UTF-16 avec BOM, séparateur tabulation malgré l’extension CSV. Période inscrite dans les deux exports : 2025-12-01 au 2026-11-30. Paramètres selon captures et échanges : tous pays, toutes langues (filtre linguistique non modifiable dans cette interface), Google uniquement ; ces filtres ne sont pas explicitement inscrits dans les CSV. Les lots EN/FR sont des listes d’expressions, pas des marchés géographiques ni des populations filtrées par langue. Compte Ads créé avec facturation configurée ; aucune campagne active affichée dans la capture, mais aucun relevé final de facturation examiné. Aucune dépense publicitaire requise pour obtenir ces exports.
+
+Les valeurs exportées 50, 500, 5 000 et 50 000 correspondent aux tranches observées dans l’interface 10–100, 100–1 000, 1 000–10 000 et 10 000–100 000 ; ne pas les présenter comme des chiffres exacts. La documentation Google précise que les moyennes incluent les variantes proches et sont arrondies (https://support.google.com/google-ads/answer/3022575). Aucun des champs mensuels détaillés n’est renseigné. La concurrence et les enchères sont publicitaires, pas des mesures de difficulté organique. Ne pas additionner les lignes « Tous » (195 150 et 3 800), ni les interpréter comme une audience unique ; ne pas additionner les volumes Google et Bing ni calculer un ratio de parts de marché.
+
+- EN : 35 expressions prévues, 32 lignes distinctes exportées hors total ; 24 avec tranche, 8 ND. Trois expressions absentes (`poker training`, `poker offline`, `practice poker`), cause inconnue ; ne pas les assimiler à ND retourné ni à zéro. Bing avait déjà fourni leurs volumes. FR : 16 lignes pour 16 expressions prévues, 13 avec tranche, 3 ND ; `s'entraîner au poker` est exporté sous la forme `s entraîner au poker`. Au total 48 lignes, 37 tranches disponibles et 11 champs vides. Aucun zéro numérique retourné.
+- Les variations à 0 % dominantes sont à interpréter avec prudence vu les tranches ; `poker hand rankings` affiche +900 % à trois mois et en annuel, `poker training software` -90 % en annuel, `vpip pfr` -90 % aux deux horizons, `poker sans internet` une variation trois mois infinie. Pas de série mensuelle pour confirmer ces évolutions ; ne pas fonder les priorités sur ces variations seules.
+
+#### Résultats complets — expressions EN puis FR
+
+**Lot EN**
+
+| Expression exportée | Valeur CSV | Tranche mensuelle retenue |
+|---|---:|---:|
+| free poker practice | 500 | 100–1 000 |
+| how to improve at poker | 500 | 100–1 000 |
+| how to play poker for beginners | 5000 | 1 000–10 000 |
+| how to play texas holdem | 50000 | 10 000–100 000 |
+| offline poker | 5000 | 1 000–10 000 |
+| offline poker simulator | ND | ND |
+| offline poker trainer | ND | ND |
+| play poker against computer | 500 | 100–1 000 |
+| poker hand analysis | 500 | 100–1 000 |
+| poker hand rankings | 50000 | 10 000–100 000 |
+| poker hand replay | 50 | 10–100 |
+| poker hand review | 50 | 10–100 |
+| poker leaks | 50 | 10–100 |
+| poker player types | 500 | 100–1 000 |
+| poker positions | 5000 | 1 000–10 000 |
+| poker practice | 5000 | 1 000–10 000 |
+| poker practice app | 500 | 100–1 000 |
+| poker practice offline | ND | ND |
+| poker progress tracking | ND | ND |
+| poker simulator | 5000 | 1 000–10 000 |
+| poker statistics | 5000 | 1 000–10 000 |
+| poker trainer | 5000 | 1 000–10 000 |
+| poker training app | 500 | 100–1 000 |
+| poker training software | 500 | 100–1 000 |
+| poker training without subscription | ND | ND |
+| poker vpip | 5000 | 1 000–10 000 |
+| practice poker against bots | ND | ND |
+| practice poker without real money | ND | ND |
+| reading poker opponents | ND | ND |
+| texas holdem practice | 500 | 100–1 000 |
+| texas holdem rules | 50000 | 10 000–100 000 |
+| vpip pfr | 500 | 100–1 000 |
+
+**Lot FR**
+
+| Expression exportée | Valeur CSV | Tranche mensuelle retenue |
+|---|---:|---:|
+| analyse main poker | 50 | 10–100 |
+| application entraînement poker | ND | ND |
+| apprendre le poker | 500 | 100–1 000 |
+| apprendre le texas holdem | 50 | 10–100 |
+| entraînement poker | 500 | 100–1 000 |
+| jouer au poker gratuitement | 500 | 100–1 000 |
+| logiciel entraînement poker | ND | ND |
+| poker débutant | 50 | 10–100 |
+| poker hors ligne | 50 | 10–100 |
+| poker sans argent | 500 | 100–1 000 |
+| poker sans internet | 50 | 10–100 |
+| profils joueurs poker | ND | ND |
+| règles du texas holdem | 500 | 100–1 000 |
+| s entraîner au poker | 50 | 10–100 |
+| simulateur poker | 500 | 100–1 000 |
+| statistiques poker | 500 | 100–1 000 |
+
+#### Matrice finale proposée après Bing + Google (remplace les priorités provisoires, pas les observations historiques)
+
+| Intention / page cible | Google mensuel (tranches) | Repère Bing 3 mois | Priorité et concurrence |
+|---|---|---|---|
+| Accueil EN — outil de pratique et entraînement | poker trainer, poker practice, poker simulator : 1k–10k chacun ; poker training app/software : 100–1k ; offline poker trainer ND | 398, 886, 2 554 ; variantes ND | Très élevée ; concurrence directe de marques et simulateurs navigateur observée, conserver le positionnement offline et le titre provisoirement en B1 à examiner |
+| C2 — méthode de pratique gratuite hors ligne | free poker practice, texas holdem practice : 100–1k ; offline poker : 1k–10k | 474, 25, 528 | Très élevée ; intention mixte jeu gratuit / pratique ; expliciter 300 mains complètes puis mode réduit |
+| C4 — interpréter les stats et travailler ses faiblesses | poker statistics, poker vpip : 1k–10k ; vpip pfr : 100–1k ; poker leaks : 10–100 | ND pour ces seeds | Élevée, premier test spécialisé proposé après C1/C2 ; requêtes informatives/HUD potentiellement mixtes, ne pas se présenter comme HUD ou RTA ; concurrence organique non mesurée |
+| C3 — profils adverses | poker player types : 100–1k ; reading poker opponents ND | ND | Élevée ; exercice Opponent Reading, lien depuis bots.html ; concurrence non mesurée |
+| C6 — analyse des décisions | poker hand analysis : 100–1k ; hand review/replay : 10–100 | ND | Élevée ; distinguer replay et calculateur de mains, concurrence non mesurée |
+| C5/C7 — progression et revue IA | poker progress tracking ND ; revue IA non mesurée spécifiquement | ND pour progress tracking | Valeur produit, priorité secondaire après premiers guides ; aucune demande IA établie |
+| Guide débutant supplémentaire (non approuvé) | how to play texas holdem et texas holdem rules : 10k–100k ; poker positions, how to play poker for beginners : 1k–10k | 280, 1 079 associé, 21, 593 associé | Test éditorial à fort potentiel de demande, concurrence et conversion inconnues ; exercices première session, pas d’encyclopédie générique |
+| Accueil FR et C2 FR | entraînement poker, simulateur poker : 100–1k ; poker hors ligne, s entraîner au poker : 10–100 | simulateur 20 ; autres ND dans le lot direct | Très élevée pour localisation ; formulations naturelles après B3/B4 |
+| Guides FR | statistiques poker, apprendre le poker, règles du texas holdem : 100–1k ; analyse main poker : 10–100 | ND pour statistiques, apprendre, analyse dans les seeds correspondants ; règles non mesurées directement | Traduire et adapter les guides prioritaires ; pas d’estimation France seule |
+
+**Décision proposée :** clôturer la recherche A2 après validation mainteneur de la matrice. A2.4 collecte terminée. Ne pas effectuer de nouvelle collecte de masse, ne pas développer Playwright maintenant. Google confirme un signal de demande sur Read, Review, Improve qui manquait dans Bing : proposer C4 (statistiques/VPIP et exercice de correction) comme premier guide spécialisé, puis C3 et C6 ; conserver C5/C7. Guide débutant à tester sans retarder les contenus à plus forte adéquation produit. Les identifiants C1–C9 restent inchangés. L'ordre exact de phase C reste à approuver. Maintenir le titre actuel de l’accueil jusqu’au plan B1, les quatre piliers, la localisation FR, la gratuité transparente, pas de tracking ni de campagnes payantes. Priorité opérationnelle : terminer A1/A3, puis B1. Les volumes Google ne sont ni du trafic acquis ni des prévisions de clics ou d’achats ; difficulté SEO, conversion et rentabilité non mesurées. Aucun changement de site ni commit effectué ici.
+
 ## 6. Baseline technique et commerciale à compléter (A2/A3)
 
 | Indicateur | Référence au 2026-12-13 | Prochaine collecte |
@@ -531,3 +616,5 @@ Pour chaque expérience, ajouter les dates réelles, métriques et critères de 
 Les captures et exports peuvent être conservés séparément dans un emplacement privé. Si le dépôt est public, vérifier que les chiffres commerciaux et rapports que l'on souhaite garder confidentiels n'y sont pas commités ; ne pas y ajouter de secrets ni de données personnelles.
 
 - Deuxième collecte groupée du 2026-12-13, 42 seeds (15:59:47–16:00:56 UTC) : `keyword_summary.csv`, `related_keywords.csv`, `metadata.json` (§5.8). Conserver séparément les exports des deux campagnes.
+
+- Exports historiques Google Keyword Planner du 2026-12-13 : `google_keywords_en.csv`, `google_keywords_fr.csv`, listes prévues `keywords_google_en.txt` et `keywords_google_fr.txt`, captures des filtres (§5.9). Ne pas confondre avec l’export Keyword Forecasts précédent.
