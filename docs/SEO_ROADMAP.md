@@ -1,10 +1,10 @@
 # SparringPoker — SEO Roadmap
 
-- Version : 1.1
+- Version : 1.3
 - Création / dernière mise à jour : 2026-12-13
 - Périmètre : https://sparringpoker.com/ (Android et Windows)
 - Document associé : [SEO_METRICS.md](SEO_METRICS.md)
-- Étape active : **A1 — diagnostic d'indexation (presque terminé)** ; A2 peut démarrer en parallèle
+- Étapes actives : **A2 — étude des mots-clés (en cours)** ; A1 presque terminé, vérifications résiduelles et inspection Google du guide à confirmer ; A3 partiel
 
 ## 1. Objectif et périmètre
 
@@ -65,6 +65,10 @@ Statuts : `[ ]` à faire, `[x]` réalisé et validé. Un statut « en cours » n
 - [ ] **A2 — Étudier les mots-clés et intentions de recherche.**
   - Étudier Bing Keyword Research (mêmes filtres/périodes), requêtes Search Console et résultats de recherche réels ; obtenir si possible des exports sur 6 mois. Distinguer demande, visibilité acquise, concurrence et intention commerciale. Prioriser les expressions en lien avec l'entraînement.
   - Première sélection : `poker trainer`, `poker training software`, `poker training app`, `poker practice app`, `offline poker trainer`, `poker simulator`, `play poker against computer`, `practice poker against bots`, `practice poker against AI`, `practice poker without real money`, `how to improve at poker`, `poker training without subscription`, `poker coaching software`, `poker leak analysis`, `texas holdem practice`. Explorer aussi les équivalents français.
+  - [x] Premier lot de huit requêtes Bing étudié le 2026-12-13 : 398 impressions pour `poker trainer`, ~2 600 pour `poker simulator`, six volumes ND ; voir SEO_METRICS.md §5.1–5.3. Accueil SparringPoker affiché en première ligne pour `offline poker trainer` (volume ND). Aucun classement universel ni trafic garanti.
+  - [x] Deuxième lot de six captures Bing (2026-12-13) : classements complets de `poker trainer`, `poker simulator`, `poker practice`, `poker offline`, `offline poker` et neuf lignes visibles de `poker training` ; 91 impressions pour `poker training`, 474 pour `free poker practice` (expression associée). Voir SEO_METRICS.md §5.5.
+  - [ ] Si facile à obtenir, relever le volume principal de `poker practice` et tester `texas holdem practice` ; classement direct de `practice poker` non collecté (volume associé 121). Ces compléments ne sont pas bloquants. Priorité au lot pédagogique Read / Review / Improve (§5.4), puis à une collecte Google (Keyword Planner si accessible sans dépense, Search Console pour visibilité acquise) et FR ciblée. Ne pas rechercher une exhaustivité disproportionnée.
+  - Orientation provisoire : préserver le titre actuel de l'accueil (« SparringPoker — Offline Texas Hold’em Trainer for Android and Windows »), sauf justification issue de la suite d'A2 ; privilégier entraînement et pratique ; relever `poker simulator` au rang de cible secondaire prioritaire grâce aux résultats orientés simulation jouable (volume ~2 600), en l’associant explicitement à l’entraînement. Tester `free poker practice` comme variante du guide existant sans promettre toutes les fonctions gratuites sans limite. `poker offline` / `offline poker` et `poker practice` : intention souvent ludique ou jeu immédiat dans le navigateur, priorité secondaire ; `poker trainer` reste pertinent mais concurrence directe de marques spécialisées. Ne pas cibler solveurs / automatisation. Prioriser les guides spécialisés et prospecter les comparatifs déjà classés (Cardplayer Lifestyle, PokerSkill, PokerNews, etc.) sans dépenses ; ne pas relancer PokerListings pour une publication payante.
   - Critère : matrice requêtes / intention / demande / concurrence / page cible / priorité ; éviter les sujets qui se cannibalisent. Les requêtes à intention d'automatisation ne sont pas une cible.
 - [ ] **A3 — Établir la mesure initiale de performance.**
   - [x] Exports Google et Bing du 12 décembre consignés dans SEO_METRICS.md.
@@ -106,6 +110,8 @@ Ordre provisoire des guides, à affiner avec A2. Pour chaque guide : intention d
 | 2026-12-13 | Vérification de l'archive : les 9 pages HTML ont chacune deux H1 (EN/FR) ; les recommandations Bing n'en signalent qu'une. Correction structurelle prévue en B3. | Observation / décision de planification |
 | 2026-12-13 | Captures complémentaires : 3 exclusions Google du sitemap identifiées ; les deux sitemaps sont traités ; guide indexé par Bing mais non indexé dans le rapport Google. | Observation A1 |
 | 2026-12-13 | Prioriser l'inspection Google du guide ; support et resources ne justifient pas de réécriture pour la seule indexation. Démarrer A2 en parallèle des vérifications résiduelles. | Recommandation de travail ; aucune action webmaster exécutée |
+| 2026-12-13 | Premier lot A2 : 8 recherches Bing ; première ligne affichée pour `offline poker trainer` ; 6 volumes ND. Conservation du titre actuel de l’accueil recommandée à titre provisoire, pas de modification déployée. | Observation / recommandation à valider |
+| 2026-12-13 | Deuxième lot A2 : Top 10 de `poker simulator` principalement orienté jeu/simulation jouable plutôt que calculateurs ; priorité secondaire relevée. `free poker practice` à explorer ; garder le positionnement et le titre de l’accueil à titre provisoire. | Observation / recommandation à valider |
 
 ## 7. Journal des interventions
 
@@ -113,6 +119,8 @@ Ordre provisoire des guides, à affiner avec A2. Pour chaque guide : intention d
 |---|---|---|---|---|
 | 2026-12-13 | A1/A3 | Initialisation des documents, collecte des captures, vérification des exports et de l'archive. Aucune modification du site. | Non applicable | Terminer A1, puis A2/A3. |
 | 2026-12-13 | A1 | Sept captures complémentaires analysées ; ROADMAP et METRICS v1.1. Statut du guide et exclusions Google consignés. Aucune demande d'indexation ni modification du site effectuée par l'assistant. | Non applicable | Inspection Google du guide, confirmation des URL restantes ; A2 en parallèle. |
+| 2026-12-13 | A2 | Huit captures Keyword Research analysées ; ROADMAP et METRICS v1.2 ; matrice initiale et pistes de prospection. Aucun changement du site. | Non applicable | Compléter A2 et A3 ; A1 résiduel à confirmer. |
+| 2026-12-13 | A2 | Six captures complémentaires analysées ; ROADMAP et METRICS v1.3 ; classements manquants complétés et priorités ajustées. Aucun changement du site. | Non applicable | Lot pédagogique ciblé, Google/FR selon disponibilité ; A1 et A3 résiduels. |
 
 À chaque étape, ajouter une entrée et ne cocher que les tâches réellement validées. Préserver les anciennes entrées et les identifiants. Les versions complètes des fichiers peuvent être remplacées après relecture du diff Git ; un patch ciblé est préférable si le mainteneur a ajouté d'autres changements. Pour les étapes futures, fournir le fichier courant ou son contenu si nécessaire afin de ne pas écraser des modifications locales.
 

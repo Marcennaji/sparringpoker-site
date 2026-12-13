@@ -1,6 +1,6 @@
 # SparringPoker — SEO Metrics
 
-- Version : 1.1
+- Version : 1.3
 - Création / dernière mise à jour : 2026-12-13
 - Site : https://sparringpoker.com/
 - Document associé : [SEO_ROADMAP.md](SEO_ROADMAP.md)
@@ -180,7 +180,125 @@ Vérification directe de l'archive `sparringpoker-site-source-12122026.zip` : le
 
 Les 5 domaines du 28 novembre : google.com (6), indiedb.com (2), moddb.com (2), thepokeragent.com (1), twoplustwo.com (1). Les deux derniers sont spécialisés poker. Le compteur de 13 du 13 décembre n'est pas issu du même rapport ; ne pas conclure à un nouveau backlink sans export comparable.
 
-Bing Keyword Research, capture du 12 décembre, 3 mois, filtres affichés All : `poker offline` ~1 400 impressions ; `offline poker` 528. Demande globale, pas visibilité du site ; somme illustrative ~1 928, non assimilable à des internautes uniques. Aucun volume disponible ici pour les termes d'entraînement prioritaires.
+Bing Keyword Research, capture du 12 décembre, 3 mois, filtres affichés All : `poker offline` ~1 400 impressions ; `offline poker` 528. Demande globale, pas visibilité du site ; somme illustrative ~1 928, non assimilable à des internautes uniques. Ce relevé historique est complété par la campagne A2 ci-dessous.
+
+### 5.1 A2 — Première campagne Keyword Research (13 décembre 2026)
+
+Relevé initial conservé ; les classements manquants et l’appréciation de `poker simulator` sont complétés/révisés au §5.5.
+
+Source : huit captures Bing Webmaster Tools, mots-clés saisis individuellement, trois filtres `All`, période 3 M ; bornes affichées sur les deux résultats chiffrés : 2026-09-12 → 2026-12-10. Les volumes sont des impressions globales de mots-clés selon Bing, non des impressions de SparringPoker ni des utilisateurs uniques. ND = Bing ne dispose pas de suffisamment de données pour afficher une tendance ; ne pas assimiler à zéro. Les valeurs K sont arrondies. Les moyennes mensuelles ci-dessous sont de simples divisions par trois.
+
+| Expression | Impressions 3 mois | Moyenne mensuelle indicative | Intention / concurrence observée (ou hypothèse) | Page cible / priorité provisoire |
+|---|---:|---:|---|---|
+| poker trainer | 398 | ~133 | Entraînement, mais aussi marque Poker Trainer et univers GTO ; résultats classés non visibles | Accueil ; haute |
+| poker training software | ND | ND | Comparatifs, logiciels d'entraînement et sites spécialisés | Accueil ; haute, intérêt éditorial externe |
+| poker training app | ND | ND | Comparatifs, applications et fiches de magasin | Accueil / captures ; haute |
+| poker practice app | ND | ND | Applications, trainers et jeux dans le navigateur | Accueil ; haute |
+| poker simulator | ~2 600 | ~867 | Ambigu : termes associés aux calculateurs, équité, variance, jeu ; résultats classés non visibles | Accueil ou guide avec qualificatif entraînement ; moyenne, à vérifier |
+| offline poker trainer | ND | ND | Intention très proche du produit ; SparringPoker 1re ligne du classement affiché | Accueil ; haute, préserver l'acquis |
+| play poker against computer | ND | ND | Résultats surtout jeux gratuits jouables directement en ligne / navigateur | Guide / bots ; secondaire |
+| how to improve at poker | ND | ND | Conseils pédagogiques de médias spécialisés et généralistes | Guides ; thématique pertinente, requête générique concurrentielle |
+
+Tendances qualitatives : `poker trainer` fluctue sans évolution monotone nette ; `poker simulator` présente un niveau plus faible en fin de fenêtre qu'au pic de septembre. Ne pas chiffrer les séries à partir du graphique. Les quatre pays visibles (liste non exhaustive) : poker trainer — États-Unis 142, Royaume-Uni 19, Inde 4, Canada 29 ; poker simulator — États-Unis 277, Royaume-Uni 107, Inde 16, Canada 129. Ne pas extrapoler aux autres pays.
+
+### 5.2 A2 — Mots-clés associés visibles
+
+| Expression associée | Mot-clé source | Impressions affichées (3 mois) |
+|---|---|---:|
+| practice poker | poker trainer | 121 |
+| poker simulator | poker trainer | ~2 600 (déjà comptabilisé en §5.1) |
+| gto wizard | poker trainer | ~37 700 |
+| gtowizard | poker trainer | ~6 000 |
+| video poker trainer | poker trainer | 90 |
+| gto | poker trainer | ~46 300 |
+| gto wizard poker | poker trainer | 758 |
+| poker solver | poker trainer | 400 |
+| gto wizard login | poker trainer | 544 |
+| gto solver | poker trainer | 265 |
+| advanced poker training login | poker trainer | 521 |
+| texas holdem odds calculator | poker simulator | 364 |
+| variance calculator | poker simulator | ~2 300 |
+| poker hand calculator | poker simulator | 208 |
+| poker calculator | poker simulator | ~1 000 |
+| odds calculator | poker simulator | ~5 700 |
+| card player | poker simulator | 591 |
+| poker odds calculator | poker simulator | ~1 100 |
+| poker equity calculator | poker simulator | 425 |
+| poker | poker simulator | ~176 500 |
+| poker online | poker simulator | ~40 800 |
+
+Listes partielles visibles, non exports exhaustifs ; questions et nouveaux mots-clés non fournis. Les associations ne mesurent pas la part des intentions sur le mot-clé source. Ne pas additionner ces volumes. Les requêtes de marque tierce, connexion, solveurs et calculateurs ne sont pas des cibles prioritaires.
+
+### 5.3 A2 — Résultats classés et implications
+
+- `offline poker trainer` : accueil SparringPoker affiché en première ligne, titre « SparringPoker — Offline Texas Hold’em Trainer for Android and Windows », devant notamment Poker Trainer – Coach Hold'em, Runout et PokerBrain. Ce relevé ponctuel du classement Keyword Research ne constitue ni une position moyenne Search Performance, ni une garantie de classement pour chaque internaute, ni une mesure de trafic. Volume ND. Suivre les impressions, clics et positions réelles quand disponibles.
+- `poker training software` : Cardplayer Lifestyle (comparatif) en première ligne ; PokerStrategy, Advanced Poker Training, PokerSkill, PokerNews, PokerListings et WorldMetrics dans les lignes visibles. `poker training app` : PokerListings puis PokerSkill ; Poker Trainer, Advanced Poker Training, Runout et une fiche Google Play figurent aussi dans les résultats visibles. `poker practice app` : fiche Google Play Poker Trainer, app Poker Trainer, trainer navigateur PokerSkill, Poker Trainer, Aced Poker, comparatifs PokerSkill et PokerListings. Ces observations confortent une prospection éditoriale ciblée, sans présumer du trafic ou des conditions de publication.
+- `play poker against computer` : PokerTH (client web), Arkadium, PlayBoardGames, 247FreePoker, Poker Practice Simulator, All In Central, Crash or Cash, The World at Play et FizzPoker dans les lignes visibles. Beaucoup de résultats répondent au besoin de jouer immédiatement ; ne pas assimiler cette audience à des prospects Premium.
+- `how to improve at poker` : Upswing Poker, Cardplayer Lifestyle, wikiHow, LiveAbout, PokerNews, Reddit, The Spruce Crafts, PokerOrg, Jurojin Poker, Pokerology. Approche conseillée : sujets pédagogiques plus précis et différenciants plutôt qu'un guide généraliste supplémentaire.
+- Les classements pour `poker trainer` et `poker simulator` ne sont pas visibles sur les captures. Aucun score chiffré de difficulté SEO, aucun volume Google, aucun taux de conversion disponible.
+
+### 5.4 A2 — Suite proposée après le premier lot
+
+Plan historique : le deuxième lot a complété une partie de ces recherches (voir §5.5 pour le statut actuel).
+
+Compléter avec un petit lot de requêtes courtes : `poker practice`, `poker training`, `practice poker`, `poker offline`, `offline poker`, `texas holdem practice`. `practice poker`, `poker offline` et `offline poker` ont déjà des volumes visibles ; rechercher surtout les résultats classés et les variantes pertinentes. Obtenir aussi le Top 10 des deux requêtes chiffrées du §5.1. Tester ensuite des expressions des piliers Read / Review / Improve (p. ex. `poker player types`, `poker hand review`, `poker statistics`, `poker leaks`, `poker progress tracking`) et les équivalents français. Compléter via Google Keyword Planner si accessible sans dépense, en notant période, zone, langue et éventuelles fourchettes ; Search Console mesure uniquement la visibilité acquise. Ne pas traiter la concurrence publicitaire comme une difficulté SEO organique.
+
+Recommandations provisoires (non déployées) : conserver le titre actuel de l'accueil sauf preuve contraire ; employer des variantes naturelles orientées entraînement, éviter l'optimisation pour « poker simulator » seul et les bots d'automatisation ; privilégier des guides concrets et les comparatifs éditoriaux existants. A2 reste en cours.
+
+### 5.5 A2 — Deuxième lot : six captures complémentaires (13 décembre 2026)
+
+Source : captures Bing Keyword Research du 13 décembre ; requête identifiée par le champ Keyword ou le paramètre URL `keyword=` (les `+` représentent des espaces). Période affichée pour `poker training` : 2026-09-12 → 2026-12-10 ; autres captures montrant le bas des rapports, filtres et période non visibles, rapprochées des relevés précédents. Les rangs sont l’ordre affiché dans Keyword Research, pas des positions moyennes Search Performance. Les intentions sont inférées d’après les titres visibles, sans audit des pages externes.
+
+#### Volumes et matrice actualisée (demande globale Bing)
+
+| Requête | Impressions 3 mois | Source / état | Intention probable et priorité proposée | Page cible |
+|---|---:|---|---|---|
+| poker simulator | ~2 600 | Premier lot, classement complété | Mixte jeu / entraînement ; opportunité secondaire prioritaire, qualifier par training/practice/offline | Accueil, guide existant |
+| poker offline | ~1 400 | Relevé du 12 décembre, classement complété | Jeux et téléchargements gratuits ; secondaire | Accueil, guide existant |
+| offline poker | 528 | Relevé antérieur, confirmé comme associé | Jeux gratuits, navigateur et magasins ; secondaire | Accueil, guide existant |
+| free poker practice | 474 | Associé à poker practice, classement propre non collecté | Entraînement gratuit ; à tester, intention encore non vérifiée | Guide existant, offre gratuite de l’accueil |
+| poker trainer | 398 | Premier lot, classement complété | Forte adéquation mais concurrence de marques et trainers spécialisés ; cible principale | Accueil |
+| practice poker | 121 | Mot-clé associé, confirmé | Pratique ; classement propre non collecté | Guide existant |
+| poker training | 91 | Mesure directe (environ 30/mois) | Cours, sites d’entraînement et simulateurs ; variante naturelle | Accueil / guides |
+| poker practice | ND | Volume principal hors capture (pas un message d’insuffisance de données) | Jeux immédiatement jouables et outils d’entraînement ; secondaire | Guide existant |
+| offline poker trainer | ND | Premier lot : insuffisance de données | Forte adéquation ; accueil premier résultat affiché au premier lot | Accueil, préserver le titre provisoirement |
+| texas holdem practice | ND | Non testé dans les captures reçues | À qualifier si utile | À décider |
+
+`poker training` : courbe intermittente, sans tendance durable démontrée ; pays visibles : États-Unis 39, Royaume-Uni 5, Inde 2, Canada 2. Autres expressions associées : `advanced poker training` ~1 800 et `advanced poker training login` 521 (marque tierce, ne pas cibler comme requêtes génériques). Les valeurs associées ne doivent pas être additionnées ni considérées comme des utilisateurs uniques.
+
+#### Classements affichés — listes dans l’ordre des captures
+
+| Requête | URL / sites identifiables, dans l’ordre |
+|---|---|
+| poker simulator | 1. AI Poker Simulator ; 2. 247FreePoker ; 3. Simulator Lab (Free Poker Simulator with Texas Hold’em Bots) ; 4. Poker Practice Simulator ; 5. Arkadium ; 6. Simulator Lab (Play poker simulator) ; 7. Poker Patio ; 8. app.pokertrainer.se ; 9. The Casino Labs ; 10. PokerSim |
+| poker trainer | 1. pokertrainer.se ; 2. app.pokertrainer.se ; 3. Advanced Poker Training ; 4. PokerSkill (Free Poker Trainer) ; 5. pokertrainer.org ; 6. pokertrainer.cc ; 7. pokertrainerai.com ; 8. GTO Wizard ; 9. poker-trainer.app ; 10. pokertrainer.se/about/ |
+| poker practice | 1. CardPractice ; 2. Poker Practice Simulator ; 3. 247FreePoker ; 4. AARP ; 5. Poker Practice (poker-practice5.com) ; 6. PlayGreatPoker ; 7. Arkadium ; 8. The Casino Labs ; 9. Poker Power ; 10. pokertrainer.se |
+| poker offline | 1. FunnyGames (Poker World) ; 2. poker-offline.vercel.app ; 3. Microsoft Store (Poker’s Texas Holdem Offline) ; 4. PokerTH client web ; 5. SnappyWords ; 6. 247FreePoker ; 7. Google Play (Poker Offline) ; 8. Arkadium ; 9. PokerX.online ; 10. Google Play Store (Poker Offline: Texas Holdem) |
+| offline poker | 1. FunnyGames ; 2. SnappyWords ; 3. 247FreePoker ; 4. Microsoft Store ; 5. PokerX.online ; 6. poker-offline.vercel.app ; 7. Google Play ; 8. Governor of Poker ; 9. LittleGames/Gameforge ; 10. Keygames |
+| poker training | 1. Advanced Poker Training ; 2. PokerNews ; 3. pokertrainer.se ; 4. Upswing Poker ; 5. Tools Of Poker ; 6. PokerStars Learn ; 7. AI Poker Simulator ; 8. PokerCoaching ; 9. Pokerista Academy ; 10e non visible |
+
+SparringPoker ne figure pas dans ces lignes visibles ; aucune position exacte au-delà de celles-ci n'est connue. `poker trainer` : trois URL de pokertrainer.se dans les dix premières, dont les deux premières ; présence d'autres services portant des noms très proches du terme. La concurrence directe est observable, mais sa difficulté SEO n'est pas chiffrée.
+
+`poker simulator` : contrairement à l’hypothèse initiale fondée sur les mots-clés associés, aucun des dix titres visibles ne se présente principalement comme un calculateur autonome ; plusieurs décrivent la pratique ou l’entraînement. Les intentions demeurent mixtes et la proportion de prospects qualifiés n’est pas mesurable à partir du classement. Priorité secondaire relevée ; conserver l’entraînement comme positionnement principal.
+
+#### Autres mots-clés associés pertinents pour interpréter les intentions
+
+| Requête source | Expressions associées et impressions affichées |
+|---|---|
+| poker practice | free poker practice 474 ; practice poker 121 ; play poker for fun 221 ; free poker online ~5 200 ; free online poker ~6 500 ; free texas holdem poker games ~1 300 ; free texas holdem ~1 600 ; poker game ~6 000 |
+| poker offline | offline poker 528 ; poker simulator ~2 600 ; free poker ~27 400 ; poker games ~27 700 ; poker online no money 917 ; poker world ~2 100 |
+| offline poker | free poker games ~15 700 ; play poker online free ~1 300 ; free poker online ~5 200 ; free texas holdem poker games ~1 300 ; play poker ~1 900 ; free offline games for pc ~1 600 ; game offline ~62 100 |
+
+Relevés partiels : 57 expressions associées à `poker practice`, 31 à `poker offline`, 46 à `offline poker`, 14 à `poker trainer` et 123 à `poker simulator` selon les compteurs visibles. Pas de nouvel export exhaustif. Les volumes élevés des requêtes génériques de jeu en ligne ne justifient pas un changement de positionnement.
+
+#### Suite et décisions proposées
+
+- Conserver provisoirement le titre de l’accueil et son positionnement d’entraînement hors ligne. À B1/C2, intégrer naturellement « offline poker simulator », « Texas Hold’em training simulator », « poker practice simulator » si le contexte s’y prête. Pas de page satellite dédiée à chaque variante.
+- `free poker practice` : opportunité à vérifier ; présenter précisément les 300 premières mains complètes, puis le jeu gratuit aux fonctionnalités réduites. Ne pas promettre un trainer complet gratuit sans limite.
+- `poker practice` : récupérer le volume si facile ; `practice poker` et `texas holdem practice` : classement/test directs encore facultatifs. Ne pas bloquer A2 sur ces variantes.
+- Prochain lot prioritaire : `poker player types`, `reading poker opponents`, `poker hand review`, `poker hand analysis`, `poker statistics`, `poker leaks`, `poker progress tracking`. Tester ensuite Google Keyword Planner (si accessible sans dépense, sans confondre concurrence Ads et SEO) et quelques équivalents FR. Pour les rapports avec données insuffisantes, les premiers résultats sont utiles, sans rechercher systématiquement tous les associés.
+- PokerSkill : prospect éditorial renforcé par ses positions sur les comparatifs du premier lot et la 4e ligne `poker trainer` ; Cardplayer Lifestyle conserve une priorité élevée. PokerNews est aussi 2e sur `poker training`. Aucun accord de publication ni trafic attendu n'est établi.
+- A2 reste en cours. Aucun changement du site, aucune nouvelle soumission, aucune mesure de conversion ou volume Google obtenus.
 
 ## 6. Baseline technique et commerciale à compléter (A2/A3)
 
@@ -231,5 +349,9 @@ Pour chaque expérience, ajouter les dates réelles, métriques et critères de 
 - Captures Google Search Console (Pages et Sitemaps) et Bing Webmaster Tools (Recommendations et Site Explorer), fournies le 2026-12-13.
 - Sept captures complémentaires du 2026-12-13 : Google détail du sitemap et deux rapports d’exclusion filtrés ; Bing sitemap, Site Explorer, Recommendations et inspection du guide.
 - Capture Bing Keyword Research du 2026-12-12 et export Bing ReferringDomainsSimilarSite du 2026-11-28 (repères historiques).
+
+- Huit captures Bing Keyword Research du 2026-12-13 (premier lot A2 ; voir §5.1–5.4).
+
+- Six captures complémentaires Bing Keyword Research du 2026-12-13, requêtes identifiées par le champ Keyword ou le paramètre URL `keyword=` (deuxième lot A2, §5.5).
 
 Les captures et exports peuvent être conservés séparément dans un emplacement privé. Si le dépôt est public, vérifier que les chiffres commerciaux et rapports que l'on souhaite garder confidentiels n'y sont pas commités ; ne pas y ajouter de secrets ni de données personnelles.
