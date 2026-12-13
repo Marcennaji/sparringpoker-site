@@ -1,6 +1,6 @@
 # SparringPoker — SEO Metrics
 
-- Version : 1.4
+- Version : 1.6
 - Création / dernière mise à jour : 2026-12-13
 - Site : https://sparringpoker.com/
 - Document associé : [SEO_ROADMAP.md](SEO_ROADMAP.md)
@@ -326,6 +326,150 @@ Cinq valeurs numériques exactes concordent ; la sixième concorde à la précis
 
 **Décision recommandée :** clôturer A2.1 après validation mainteneur et lancer A2.2 uniquement après accord explicite. Exécuter le lot initial de 22 expressions, période fixe de référence, filtres omis, associés activés et historique facultatif ; exporter les deux métriques, les statuts, la provenance et les paramètres réellement envoyés. Les résultats représentent la demande Bing, pas la visibilité de SparringPoker. Aucun nouveau classement Top 10, volume Google ni résultat de conversion obtenu. Pas de nouvelle mesure Search Performance ; aucune évolution de trafic attribuable à ce test.
 
+### 5.7 A2.2 — Première collecte groupée authentifiée (13 décembre 2026)
+
+Sources directement examinées : `keyword_summary.csv`, `related_keywords.csv`, `metadata.json`. Outil 1.0.0, fenêtre demandée 2026-09-12 → 2026-12-10 ; pays et langue omis (concordance mondiale établie sur les références A2.1, pas de garantie universelle) ; aucun filtre appareil disponible. Historique non demandé. Exécution UTC 15:47:41.776 → 15:48:19.707 (37,93 s). Les dates effectives ne sont pas retournées dans les CSV ; ne pas les inventer.
+
+| Contrôle | Résultat |
+|---|---:|
+| Requêtes GetKeyword | 22 (9 data, 13 unavailable) |
+| Requêtes GetRelatedKeywords | 22 (20 data, 2 unavailable) |
+| Requêtes HTTP 200 | 44/44 |
+| Retries / erreurs HTTP | 0 / 0 |
+| Statut de collecte | complete |
+| Associations seed → mot-clé | 1 453 (toutes distinctes) |
+| Termes associés distincts | 586 |
+| Termes distincts dans l’union des seeds et associés | 600 |
+| Termes associés avec valeurs divergentes selon le seed | 0 (pour chacune des deux métriques) |
+| Seeds dupliqués | 0 |
+
+Codex rapporte par ailleurs 24 tests SEO et 11 tests IndexNow réussis, 58 fichiers de site généré identiques octet pour octet, exclusion du toolkit du site déployable et refus des chemins de sortie dans le checkout. Ces tests et le code n'ont pas été réexécutés/audités ici. Aucun commit ni déploiement confirmé.
+
+#### Volumes directs (Impressions, métrique UI de référence)
+
+| Expression | Impressions | BroadImpressions | Statut |
+|---|---:|---:|---|
+| poker simulator | 2554 | 3103 | data |
+| poker offline | 1378 | 1468 | data |
+| poker practice | 886 | 1575 | data |
+| offline poker | 528 | 552 | data |
+| free poker practice | 474 | 474 | data |
+| poker trainer | 398 | 488 | data |
+| practice poker | 121 | 143 | data |
+| poker training | 91 | 2402 | data |
+| texas holdem practice | 25 | 25 | data |
+| poker training software | ND | ND | unavailable |
+| poker training app | ND | ND | unavailable |
+| poker practice app | ND | ND | unavailable |
+| offline poker trainer | ND | ND | unavailable |
+| play poker against computer | ND | ND | unavailable |
+| how to improve at poker | ND | ND | unavailable |
+| poker player types | ND | ND | unavailable |
+| reading poker opponents | ND | ND | unavailable |
+| poker hand review | ND | ND | unavailable |
+| poker hand analysis | ND | ND | unavailable |
+| poker statistics | ND | ND | unavailable |
+| poker leaks | ND | ND | unavailable |
+| poker progress tracking | ND | ND | unavailable |
+
+Les quatre références A2.1 sont reproduites (398, 91, 2 554 et ND). Les valeurs exactes de `poker offline` (1 378) et `poker simulator` (2 554) précisent les arrondis précédents. `poker practice` 886 est une découverte majeure : 2,23 fois `poker trainer`. Les 13 ND ne sont pas des zéros.
+
+#### Sélection des suggestions et interprétation
+
+Les suggestions sont bruitées (ex. `poki games` 5 672 197, `trainingpeaks` 52 549, `how to improve memory` 70 344). Ne pas assimiler volume d’un associé à volume du seed. Les requêtes de marque concurrente, de login, de jeu d’argent, de solveur ou de calculateur ne sont pas prioritaires. `replay poker` (65 498) est notamment une marque et ne mesure pas la demande de revue des mains.
+
+| Expression associée | Impressions | Interprétation / décision proposée |
+|---|---:|---|
+| how to play poker | 8 177 | Débutants, très large ; guide à qualifier |
+| poker hand rankings | 3 691 | Règles/classement, intention différente de Hand Replay |
+| poker rules | 3 308 | Débutants, forte concurrence probable |
+| poker terms | 2 685 | Glossaire ; utile mais priorité inférieure |
+| advanced poker training | 1 790 | Marque concurrente ; veille, pas cible principale |
+| texas holdem rules | 1 079 | Guide débutant ciblé, piste |
+| how to play poker for beginners | 593 | Guide pratique débutant, piste |
+| poker en ligne sans argent | 589 | Intention jeu sans argent mais online ; pas cible centrale |
+| poker rules for beginners | 378 | Variante guide débutant |
+| free poker games for pc | 268 | Jeu PC, intérêt secondaire |
+| poker player | 20 | Trop générique ; unique associé de poker player types |
+
+Les sept seeds Read/Review/Improve sont ND ; deux ne retournent aucun associé (`reading poker opponents`, `poker progress tracking`). Les autres suggestions ne démontrent pas de demande spécialisée suffisante. Ne pas abandonner les guides différenciants sur ce seul constat Bing ; tester des formulations concrètes (VPIP/PFR, positions, types adverses, hand history/replay) et Google. Aucune conversion observée.
+
+#### Cartographie provisoire (hypothèse stratégique, pas score SEO)
+
+| Groupe | Cibles | Page | Priorité |
+|---|---|---|---|
+| Practice / logiciel | poker trainer, offline poker trainer, poker practice, poker simulator qualifié | Accueil | Très élevée |
+| Practice / méthode gratuite | free poker practice, practice poker, texas holdem practice | Guide existant C2 | Très élevée |
+| Practice / hors ligne | poker offline, offline poker | Accueil + C2 (intentions distinctes) | Secondaire |
+| Débutants | texas holdem rules, how to play poker for beginners | Éventuel guide débutant original, à qualifier | À étudier |
+| Read | poker player types, reading poker opponents ; formulations concrètes à tester | bots.html et C3 | Valeur produit forte, demande ND |
+| Review | poker hand review, poker hand analysis | C6/C7 | Valeur produit forte, demande ND |
+| Improve | poker statistics, poker leaks, poker progress tracking | C4/C5 | Valeur produit forte, demande ND |
+
+Conserver le titre actuel de l’accueil à titre provisoire, faire apparaître naturellement practice et simulator, sans page par variante. Préserver la transparence des 300 mains complètes puis mode gratuit réduit. La recherche web complémentaire du 13 décembre montre des produits jouables en navigateur (Poker Skill, PokerDIY, The Casino Labs) ainsi que Poker Trainer avec pratique hors ligne : concurrence réelle sur ces intentions, pas de classement Bing Top 10 nouvellement mesuré. Sources : https://www.pokerskill.com/poker-trainer/ ; https://pokerdiy.com/practice-poker-for-free/ ; https://thecasinolabs.com/poker-practice ; https://play.google.com/store/apps/details?id=nu.Pokertrainer.Pokertrainer .
+
+**Suite proposée :** une collecte ciblée EN/FR via `keywords_next.txt` (42 expressions, sans associés ni historique nécessaires), puis import groupé Google Keyword Planner si accessible, avant B1. Pas de nouveau développement SEO ni Playwright. Compléter A3 en parallèle. A2.2 techniquement réussie sur les exports, acceptation formelle/commit à confirmer ; A2 reste ouverte. Aucune modification du site ni mesure Search Performance nouvelle.
+
+### 5.8 A2.4 — Collecte complémentaire EN/FR (13 décembre 2026)
+
+Source : deuxième jeu `keyword_summary.csv`, `related_keywords.csv`, `metadata.json`, outil v1.0.0. Début 15:59:47 UTC, fin 16:00:56 UTC (69,07 s) ; période demandée 2026-09-12 → 2026-12-10, paramètres pays/langue omis, pas de filtre appareil disponible, historique désactivé. Les dates effectives ne sont pas retournées. Collecte des associés activée malgré la recommandation de l’omettre ; aucun incident.
+
+| Indicateur | Valeur |
+|---|---:|
+| Seeds | 42 (30 EN, 12 FR) |
+| Requêtes / HTTP 200 / retries | 84 / 84 / 0 |
+| GetKeyword : data / unavailable | 4 / 38 |
+| GetRelatedKeywords : data / unavailable | 35 / 7 |
+| Volumes directs strictement positifs / zéro explicite / ND | 3 / 1 / 38 |
+| Associations exportées / couples seed–suggestion distincts | 2 165 / 2 165 |
+| Suggestions distinctes (chaînes exactes) | 954 |
+| Union seeds et suggestions (aucun recoupement interne) | 996 |
+| Suggestions répétées avec valeurs contradictoires | 0 |
+
+Métadonnées : statut complete, 39 réponses data et 45 unavailable ; absence de données distincte d’une erreur de requête. Validation des nombres de lignes et cohérence des répétitions dans le lot. Pas de preuve de couverture universelle ; mode locale_omitted concordant avec l’UI sur A2.1. Les corpus associés des deux lots peuvent se recouper : ne pas additionner 586 et 954 pour annoncer un total unique global. Les deux listes de seeds sont distinctes : 64 recherches directes, 12 volumes positifs, 1 zéro retourné et 51 ND (79,7 %).
+
+| Seed | Impressions | BroadImpressions |
+|---|---:|---:|
+| how to play texas holdem | 280 | 411 |
+| poker positions | 21 | 87 |
+| simulateur poker | 20 | 20 |
+| poker for beginners | 0 | 593 |
+
+Les 38 autres seeds sont ND, notamment toutes les variantes de pratique du lot, les profils et styles adverses, hand reading/history/replay/analyzer, coaching/leaks, VPIP/PFR, aggression factor et progression. Onze des douze seeds FR sont ND. Le zéro de `poker for beginners` est une valeur numérique explicitement retournée avec un mot-clé valide ; ne pas l’assimiler à ND ni utiliser 593 broad comme volume exact. Le mot-clé distinct `how to play poker for beginners` a 593 impressions dans les associés.
+
+#### Suggestions utiles (sélection éditoriale, volumes associés non additionnables)
+
+| Expression | Impressions | Interprétation |
+|---|---:|---|
+| how to play poker | 8 177 | Débutants, généraliste |
+| poker hand rankings | 3 691 | Combinaisons, information |
+| poker terms | 2 685 | Glossaire, secondaire |
+| poker hand rankings chart | 1 109 | Aide visuelle, information |
+| texas holdem rules | 1 079 | Apprentissage ciblé |
+| how to play texas hold’em (apostrophe ASCII dans le CSV) | 705 | Variante du guide débutant |
+| how to play poker for beginners | 593 | Apprentissage débutant |
+| poker hand chart | 277 | Information, intention à qualifier |
+| poker gratuit | 10 237 | Jeu généraliste, qualification faible |
+| poker en ligne sans argent | 589 | Sans argent, mais online |
+| jouer au poker gratuitement | 531 | Jeu gratuit, potentiel secondaire |
+| jeux poker gratuit sans argent | 82 | Jeu gratuit, potentiel secondaire |
+
+Les suggestions spécialisées ne montrent pas de nouveau signal convaincant pour Read/Review/Improve ; plusieurs termes PFR sont hors contexte poker. Exemples de bruit : poki, play store, EPFO, yoga, handball. Les volumes confirmés parmi les suggestions du deuxième lot incluent poker simulator 2 554, poker practice 886, free poker practice 474, poker trainer 398. Pas de nouveau classement Top 10 dans ces exports.
+
+#### Matrice consolidée (recommandation à valider)
+
+| Page / intention | Mots-clés et repères Bing | Priorité / raison |
+|---|---|---|
+| Accueil EN, outil d’entraînement | poker trainer 398 ; poker practice 886 ; poker simulator 2 554 ; offline poker trainer ND | Très élevée ; adéquation au produit, qualificateurs offline/training ; conserver titre actuel provisoirement |
+| Guide C2, méthode de pratique gratuite hors ligne | free poker practice 474 ; practice poker 121 ; texas holdem practice 25 ; offline poker 528 / poker offline 1 378 (mixte) | Très élevée ; renforcer contenu existant, expliquer 300 mains complètes puis mode réduit |
+| Guide débutant proposé (après C2, approbation requise) | how to play poker for beginners 593 ; texas holdem rules 1 079 ; how to play texas holdem 280 direct ; poker positions 21 direct | Élevée comme expérience éditoriale, concurrence et conversion non mesurées ; orienter vers première session d’entraînement |
+| bots.html / C3, Read | Types et profils adverses ND | Forte valeur explicative et différenciante, demande non démontrée |
+| C4/C5, Improve | Stats, VPIP/PFR, leaks, progression ND | Valeur pédagogique et conversion potentielle, demande non démontrée |
+| C6/C7, Review | Hand review/history/replay/analysis ND | Valeur pédagogique et conversion potentielle, demande non démontrée |
+| Accueil FR et guide FR après B3/B4 | simulateur poker 20 ; entraînement au poker, poker hors ligne ND ; jouer au poker gratuitement 531 (associé) | Localisation maintenue ; formulations naturelles, pas de ciblage online ou argent réel |
+
+**Décision recommandée :** terminer la collecte Bing A2, ne pas développer Playwright ni lancer un nouveau lot. Dernière vérification Google Keyword Planner facultative, sans dépense, listes `keywords_google_en.txt` et `keywords_google_fr.txt` préparées ; examiner moyennes mensuelles et filtres, ne pas les additionner aux impressions Bing ni utiliser la concurrence Ads comme difficulté SEO. Séparer langue et territoire ; les résultats FR sans filtre Bing ne décrivent pas la France seule. Si inaccessible, documenter puis avancer. Priorité opérationnelle A1/A3 résiduels puis B1 ; C1/C2 avant le test débutant, guides différenciants maintenus. Aucun revenu, téléchargement attribué ni conversion mesuré ; pas de changement du site. Revue du code et commits non confirmés.
+
 ## 6. Baseline technique et commerciale à compléter (A2/A3)
 
 | Indicateur | Référence au 2026-12-13 | Prochaine collecte |
@@ -382,4 +526,8 @@ Pour chaque expérience, ajouter les dates réelles, métriques et critères de 
 
 - Rapport textuel Codex du 2026-12-13 sur A2.1 et son JSON de faisabilité mentionné mais non fourni (§5.6).
 
+- Première collecte groupée A2.2 du 2026-12-13 : `keyword_summary.csv`, `related_keywords.csv`, `metadata.json` ; rapport d’implémentation Codex (§5.7).
+
 Les captures et exports peuvent être conservés séparément dans un emplacement privé. Si le dépôt est public, vérifier que les chiffres commerciaux et rapports que l'on souhaite garder confidentiels n'y sont pas commités ; ne pas y ajouter de secrets ni de données personnelles.
+
+- Deuxième collecte groupée du 2026-12-13, 42 seeds (15:59:47–16:00:56 UTC) : `keyword_summary.csv`, `related_keywords.csv`, `metadata.json` (§5.8). Conserver séparément les exports des deux campagnes.

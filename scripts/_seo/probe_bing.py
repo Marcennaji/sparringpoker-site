@@ -9,10 +9,9 @@ from pathlib import Path
 import sys
 
 from bing_api import BingApi, DATA_STATUSES, ENDPOINT, TARGET_SITE, contains_key, result
+from local_output import KEY_ENV, ROOT, private_report_dir
 
 
-ROOT = Path(__file__).resolve().parents[2]
-KEY_ENV = "BING_WEBMASTER_API_KEY"
 START_DATE = "2026-09-12"
 END_DATE = "2026-12-10"
 NARROW_START = "2026-11-12"
@@ -238,17 +237,10 @@ def collect(client, timestamp):
     }
 
 
-def private_report_dir(path):
-    directory = path.expanduser().resolve()
-    if directory == ROOT or ROOT in directory.parents:
-        raise ValueError("The report directory must resolve outside the repository checkout.")
-    return directory
-
-
 def write_report(directory, report, timestamp, api_key):
-    directory = private_report_dir(directory)
+    directory = private_report_dir(directory, ROOT)
     directory.mkdir(parents=True, exist_ok=True)
-    directory = private_report_dir(directory)
+    directory = private_report_dir(directory, ROOT)
     path = directory / f"bing-feasibility-{timestamp:%Y%m%dT%H%M%S.%fZ}.json"
     payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if contains_key(payload, api_key):
@@ -282,7 +274,7 @@ def main(argv=None):
                         help="directory outside the checkout for the sanitized JSON report")
     args = parser.parse_args(argv)
     try:
-        directory = private_report_dir(args.report_dir)
+        directory = private_report_dir(args.report_dir, ROOT)
     except ValueError:
         parser.error("The report directory must resolve outside the repository checkout.")
     except (OSError, RuntimeError):

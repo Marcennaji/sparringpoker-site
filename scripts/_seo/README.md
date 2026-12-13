@@ -1,8 +1,42 @@
-# Bing Keyword Research feasibility probe
+# Bing Keyword Research
 
-This local A2.1 diagnostic checks the official Bing Webmaster Tools JSON API against the Keyword Research UI observations from September 12 to December 10, 2026. It uses Python 3.8 or later and the standard library. The live probe makes read-only HTTPS requests and leaves the decision about batch collection for review of the report.
+The batch collector and A2.1 feasibility probe use Python 3.8 or later and the standard library. Both make read-only HTTPS requests to the official Bing Webmaster Tools JSON API.
 
-## Run locally
+## Run a batch collection
+
+Edit `scripts/_seo/keywords.txt` or supply another UTF-8 file with one seed per line. Blank lines and lines beginning with `#` after trimming are ignored. Duplicate seeds are counted case-insensitively and the first occurrence determines spelling and order.
+
+Run the following PowerShell commands from the repository root for the first authenticated acceptance run. The masked prompt uses the same account key as the feasibility probe.
+
+```powershell
+$bingKey = Read-Host 'Bing Webmaster API key' -AsSecureString
+try {
+    $env:BING_WEBMASTER_API_KEY = [System.Net.NetworkCredential]::new('', $bingKey).Password
+    python -B .\scripts\_seo\bing_keyword_research.py --keywords .\scripts\_seo\keywords.txt --start-date 2026-09-12 --end-date 2026-12-10 --related --output-dir (Join-Path $env:USERPROFILE 'SparringPoker\seo-results')
+} finally {
+    Remove-Item Env:\BING_WEBMASTER_API_KEY -ErrorAction SilentlyContinue
+    $bingKey.Dispose()
+}
+```
+
+Add `--history` to collect the history available from Bing. Add `--country us` or `--language en-US` independently to filter the requests. Both parameters are omitted by default. This reproduced the global UI results for the A2.1 benchmark, and the metadata records it as `locale_omitted`. Worldwide coverage beyond that benchmark and date boundary inclusivity remain unverified. Bing provides no device filter through these methods. Related results can differ in size from the UI.
+
+The CLI makes one sequential request per enabled method and seed, plus up to two retries for transient failures. The 22-seed acceptance run schedules 44 requests, or 66 with history, before retries. It respects valid `Retry-After` delays of up to 30 seconds. A longer cooldown, persistent throttling, authentication or permission errors, and blocked redirects stop further requests. Keyword-specific failures are logged in metadata and collection continues. Exit `0` means all scheduled requests completed with data or a valid unavailable response, `1` means partial or failed collection, `2` means invalid input or configuration, and `130` means interrupted collection.
+
+### Batch outputs
+
+Each run creates a new `bing-keywords-*` directory under `--output-dir`, which defaults to `SparringPoker/seo-results` under your home directory. The output directory must resolve outside the checkout. CSV files use UTF-8, commas, standard CSV quoting, and CRLF line endings. Collection timestamps are UTC. In CSV, `0` indicates an explicit zero on a valid record, and a blank indicates an unavailable field. Use `impressions` for UI comparisons and retain `broad_impressions` as a separate Bing metric. No-data placeholders are left blank in the batch files.
+
+| File | Columns and contents |
+|---|---|
+| `keyword_summary.csv` | `requested_keyword`, `returned_keyword`, `impressions`, `broad_impressions`, `requested_start_date`, `requested_end_date`, `actual_start_date`, `actual_end_date`, `country`, `language`, `scope`, `collected_at_utc`, `source`, `status`, `error_code`, `error_detail`. One row per seed, including errors and skipped seeds. |
+| `related_keywords.csv` | `seed_keyword`, `related_keyword`, both impression fields, the four requested and actual date fields, `country`, `language`, `scope`, `source`, and `status`. Created with `--related`, with one row per returned seed-to-keyword relationship. |
+| `keyword_history.csv` | `requested_keyword`, `returned_keyword`, `observation_date`, `interval_start`, `interval_end`, both impression fields, `country`, `language`, `scope`, `source`, and `status`. Created with `--history` when dated observations are available. Observation gaps are preserved and interval boundaries stay blank. |
+| `metadata.json` | Schema and tool versions, actual nonsecret request parameters, scope, requested summary period, per-seed history coverage, duplicate count, per-request statuses and Bing/HTTP error codes, retry counts, output row counts, and overall status. |
+
+Bing supplies no actual date bounds in the verified summary and related responses, so those CSV fields stay blank. History follows the dates returned by Bing and can cover a different period from the summary. Review `metadata.json` first. A directory without that file represents an incomplete write. For acceptance, check the 22 summary rows, compare `impressions` with the A2.1 references, confirm that `offline poker trainer` remains blank if unavailable, and inspect the related file for the `poker trainer` relationships. Share the metadata and relevant CSVs for review.
+
+## Run the feasibility probe
 
 Verify `sparringpoker.com` in Bing Webmaster Tools. Open **Settings → API Access → API Key** and copy your existing key, or follow Bing's prompts to generate one. Enter it only at the masked prompt below. The key belongs to your Bing account and is separate from the public IndexNow key. [Microsoft API access guide](https://learn.microsoft.com/en-us/bingwebmaster/getting-access)
 

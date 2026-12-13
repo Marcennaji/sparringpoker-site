@@ -1,9 +1,11 @@
 """Read and normalize the documented Bing Webmaster JSON API responses."""
 
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 import json
 import re
+from time import sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote_plus, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -15,6 +17,8 @@ OPERATIONS = {"GetUserSites", "GetKeyword", "GetKeywordStats", "GetRelatedKeywor
 TIMEOUT = 15
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 DATA_STATUSES = {"data", "zero_impressions"}
+TRANSIENT_STATUSES = {"server_error", "network_error", "network_timeout", "rate_limited"}
+MAX_RETRY_DELAY = 30
 FAULT_STATUSES = {
     1: "server_error",
     3: "authentication_error",
@@ -169,17 +173,34 @@ class BingApi:
         self.api_key = api_key
         self.opener = build_opener(NoRedirect())
 
-    def get(self, method, parameters):
+    def get(self, method, parameters, retries=0):
         if method not in OPERATIONS:
             raise ValueError("Unknown Bing Webmaster operation")
         query = urlencode({**parameters, "apikey": self.api_key})
         request = Request(f"{ENDPOINT}/{method}?{query}", headers={"Accept": "application/json"}, method="GET")
+        attempts = 0
+        while True:
+            outcome, retry_after = self._send(method, request)
+            delay = retry_delay(retry_after, attempts)
+            if outcome["status"] not in TRANSIENT_STATUSES or attempts >= retries or delay > MAX_RETRY_DELAY:
+                if retries:
+                    outcome["retry_count"] = attempts
+                    outcome["retry_wait_exceeds_limit"] = outcome["status"] in TRANSIENT_STATUSES and delay > MAX_RETRY_DELAY
+                return outcome
+            sleep(delay)
+            attempts += 1
+
+    def _send(self, method, request):
+        retry_after = None
         try:
             with self.opener.open(request, timeout=TIMEOUT) as response:
                 status = response.status
                 body = response.read(MAX_RESPONSE_BYTES + 1)
+                retry_after = response.headers.get("Retry-After")
         except HTTPError as error:
             status = error.code
+            if error.headers is not None:
+                retry_after = error.headers.get("Retry-After")
             try:
                 body = error.read(MAX_RESPONSE_BYTES + 1) if error.fp is not None else b""
             except (OSError, HTTPException):
@@ -187,9 +208,25 @@ class BingApi:
             finally:
                 error.close()
         except TimeoutError:
-            return result("network_timeout")
+            return result("network_timeout"), None
         except URLError as error:
-            return result("network_timeout" if isinstance(error.reason, TimeoutError) else "network_error")
+            return result("network_timeout" if isinstance(error.reason, TimeoutError) else "network_error"), None
         except (OSError, HTTPException):
-            return result("network_error")
-        return normalize_response(method, status, body, self.api_key)
+            return result("network_error"), None
+        return normalize_response(method, status, body, self.api_key), retry_after
+
+
+def retry_delay(header, attempt):
+    if isinstance(header, str) and header:
+        try:
+            seconds = int(header)
+            if seconds >= 0:
+                return seconds
+        except ValueError:
+            try:
+                retry_at = parsedate_to_datetime(header)
+                if retry_at.tzinfo is not None:
+                    return max(0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return 2 ** attempt
