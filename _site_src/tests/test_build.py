@@ -7,6 +7,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+import xml.etree.ElementTree as ET
 
 import build
 
@@ -73,6 +74,47 @@ class SiteTests(unittest.TestCase):
         expected = {"index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
                     "privacy.html", "resources.html", "support.html", "articles/how-to-practice-poker-offline.html"}
         self.assertEqual(html, expected | {"fr/" + name for name in expected})
+
+    def test_sitemap_canonicals_dates_and_future_article(self):
+        pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
+        namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        sitemap = ET.fromstring(self.outputs["sitemap.xml"])
+        self.assertEqual([el.text for el in sitemap.findall("s:url/s:loc", namespace)], [
+            build.ORIGIN + build.page_path(route, lang) for route in pages for lang in build.LANGUAGES
+        ])
+        self.assertEqual(sitemap.findall("s:url/s:lastmod", namespace), [])
+        article = "/articles/future-article.html"
+        pages[article] = {"en": {**pages["/"]["en"], "lastmod": "2028-02-29"}, "fr": pages["/"]["fr"]}
+        build.validate_routes(pages)
+        sitemap = ET.fromstring(build.render_sitemap(pages))
+        en, fr = sitemap.findall("s:url", namespace)[-2:]
+        self.assertEqual(en.find("s:loc", namespace).text, build.ORIGIN + article)
+        self.assertEqual(en.find("s:lastmod", namespace).text, "2028-02-29")
+        self.assertEqual(fr.find("s:loc", namespace).text, build.ORIGIN + "/fr" + article)
+        self.assertIsNone(fr.find("s:lastmod", namespace))
+        for invalid in (None, "", "2026-02-29", "20261214", "2026-12-14T00:00:00Z", 20261214):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "Invalid lastmod"):
+                pages[article]["en"]["lastmod"] = invalid
+                build.validate_routes(pages)
+
+    def test_public_sitemap_adoption_check_and_overwrite_protection(self):
+        sitemap = {"sitemap.xml": self.outputs["sitemap.xml"]}
+        path = self.parent / "sitemap.xml"
+        self.assertEqual(len(build.public_plan(self.parent, sitemap)), 1)
+        self.assertFalse(path.exists())
+        path.write_bytes(b"unrelated sitemap")
+        for adopt in (False, True):
+            with self.assertRaisesRegex(ValueError, "Refusing to overwrite sitemap.xml"):
+                build.write_public(self.parent, sitemap, adopt_sitemap=adopt)
+        self.assertEqual(path.read_bytes(), b"unrelated sitemap")
+        legacy = subprocess.check_output(["git", "show", "2b685f8:sitemap.xml"], cwd=build.ROOT)
+        path.write_bytes(legacy)
+        with self.assertRaisesRegex(ValueError, "Refusing to overwrite sitemap.xml"):
+            build.write_public(self.parent, sitemap)
+        self.assertEqual(build.write_public(self.parent, sitemap, adopt_sitemap=True), 1)
+        path.write_bytes(sitemap["sitemap.xml"] + b"\n")
+        self.assertEqual(len(build.public_plan(self.parent, sitemap)), 1)
+        self.assertEqual(path.read_bytes(), sitemap["sitemap.xml"] + b"\n")
 
     def test_metadata_h1_links_fragments_and_installer(self):
         pages = json.loads((build.ROOT / "_site_src/pages.json").read_bytes())

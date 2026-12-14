@@ -6,3 +6,5 @@ exclude:
   # Keep the existing raw Keyword Planner exports out of the website artifact.
   - docs/google_keywords_en.csv
   - docs/google_keywords_fr.csv
+  - docs/SEO_ROADMAP.md
+  - docs/SEO_METRICS.md

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from datetime import date
 from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
@@ -24,6 +25,7 @@ LOCALIZED_ATTRIBUTES = ("src", "href", "alt", "aria-label")
 LOCALIZATION_PREFIXES = ("data-lang", "data-srcset-") + tuple(f"data-{name}-" for name in LOCALIZED_ATTRIBUTES)
 ASSET_FLAGS = {"/flag_en.png", "/flag_fr.png"}
 GENERATED_PREFIX = "<!-- Generated from _site_src/pages/"
+LEGACY_SITEMAP_SHA256 = "9e041f7fc76198d18a801bbcfb73c8ba514f532b2aab1e9907beca4aa1e4c5e4"
 LABELS = {
     "en": ("Skip to content", "Main navigation", "SparringPoker home", "Latest version", "Language",
            "SparringPoker offline Texas Hold’em training table"),
@@ -46,6 +48,8 @@ def output_name(url):
 
 
 def marker(name):
+    if name == "sitemap.xml":
+        return "<!-- Generated from _site_src/pages.json. Edit source and rebuild. -->"
     source = name[3:] if name.startswith("fr/") else name
     return f"{GENERATED_PREFIX}{source} for {name}. Edit source and rebuild. -->"
 
@@ -77,6 +81,27 @@ def validate_routes(pages):
             for field in ("title", "description"):
                 if not isinstance(translations[lang][field], str) or not translations[lang][field].strip():
                     raise ValueError(f"Missing {field} for {route} ({lang})")
+            if "lastmod" in translations[lang]:
+                value = translations[lang]["lastmod"]
+                try:
+                    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+                        raise ValueError
+                    date.fromisoformat(value)
+                except ValueError:
+                    raise ValueError(f"Invalid lastmod for {route} ({lang}); expected YYYY-MM-DD") from None
+
+
+def render_sitemap(pages):
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', marker("sitemap.xml"),
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for route, translations in pages.items():
+        for lang in LANGUAGES:
+            url = escape(ORIGIN + page_path(route, lang))
+            lines.extend(("  <url>", f"    <loc>{url}</loc>"))
+            if "lastmod" in translations[lang]:
+                lines.append(f'    <lastmod>{translations[lang]["lastmod"]}</lastmod>')
+            lines.append("  </url>")
+    return ("\n".join(lines + ["</urlset>"]) + "\n").encode("utf-8")
 
 
 def install_url(release):
@@ -235,7 +260,7 @@ def render_page(route, lang, source, pages, templates, schema, installer, asset_
         if lang == "fr":
             app["description"] = SCHEMA_DESCRIPTION_FR
         structured = '<script type="application/ld+json">' + json.dumps(app, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
-    fields = {key: escape(value, quote=True) for key, value in pages[route][lang].items()}
+    fields = {key: escape(pages[route][lang][key], quote=True) for key in ("title", "description")}
     return templates["page"].substitute(
         **fields, lang=lang, canonical=canonical, english=ORIGIN + route, french=ORIGIN + page_path(route, "fr"),
         image_alt=escape(image_alt, quote=True), locale="en_US" if lang == "en" else "fr_FR",
@@ -294,6 +319,9 @@ def validate_site(documents, assets, pages):
         route, lang = expected[url]
         if page.lang != lang or page.headings != 1:
             raise ValueError(f"Expected language {lang} and one H1 in {url}")
+        for crawler in ("robots", "googlebot", "bingbot"):
+            if any(set(re.split(r"[,\s]+", value.lower())) & {"noindex", "none"} for value in page.meta[crawler]):
+                raise ValueError(f"Sitemap page is marked non-indexable: {url}")
         canonical = ORIGIN + url
         head_links = [(attrs, link) for tag, attrs, link in page.links if tag == "link"]
         if [link for attrs, link in head_links if attrs.get("rel") == "canonical"] != [canonical]:
@@ -363,6 +391,7 @@ def build_files(root):
         outputs[name] = read(name)
     outputs.update({"assets/version.json": version, "assets/site.js": js, "assets/site.css": css})
     validate_site(outputs, {name for name in outputs if not name.endswith(".html")}, pages)
+    outputs["sitemap.xml"] = render_sitemap(pages)
     outputs[".preview-inputs.json"] = (json.dumps(inputs, sort_keys=True, indent=2) + "\n").encode("utf-8")
     return outputs
 
@@ -430,11 +459,13 @@ def obsolete_pages(root, expected):
     return sorted(obsolete)
 
 
-def public_plan(root, pages, adopt=False):
+def public_plan(root, pages, adopt=False, adopt_sitemap=False):
     obsolete = obsolete_pages(root, pages)
     if obsolete:
         raise ValueError("Obsolete generated pages require manual review: " + ", ".join(obsolete))
     legacy = read_json((root / "_site_src/legacy-english.json").read_bytes()) if adopt else {}
+    if adopt_sitemap:
+        legacy["sitemap.xml"] = LEGACY_SITEMAP_SHA256
     plan = []
     for name, data in pages.items():
         path = output_path(root, name)
@@ -444,13 +475,13 @@ def public_plan(root, pages, adopt=False):
                 continue
             if marker(name).encode() not in normalized(before).splitlines()[:3]:
                 if legacy.get(name) != sha256(normalized(before)).hexdigest():
-                    raise ValueError(f"Refusing to overwrite {name}. Adoption requires the reviewed English baseline.")
+                    raise ValueError(f"Refusing to overwrite {name}. Adoption requires the reviewed baseline.")
         plan.append((path, before, data))
     return plan
 
 
-def write_public(root, pages, adopt=False):
-    plan = public_plan(root, pages, adopt)
+def write_public(root, pages, adopt=False, adopt_sitemap=False):
+    plan = public_plan(root, pages, adopt, adopt_sitemap)
     staged = []
     try:
         for path, before, data in plan:
@@ -474,9 +505,10 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, help="fresh preview directory outside the checkout")
     parser.add_argument("--check", action="store_true", help="compare expected files without writing")
     parser.add_argument("--adopt-english", action="store_true", help="replace reviewed legacy English files once")
+    parser.add_argument("--adopt-sitemap", action="store_true", help="replace the reviewed legacy sitemap once")
     args = parser.parse_args(argv)
-    if args.adopt_english and (args.output_dir or args.check):
-        parser.error("--adopt-english applies only to writing the checkout")
+    if (args.adopt_english or args.adopt_sitemap) and (args.output_dir or args.check):
+        parser.error("Adoption applies only to writing the checkout")
     try:
         outputs = build_files(ROOT)
         if args.output_dir:
@@ -490,15 +522,15 @@ def main(argv=None):
                 write_preview(destination, outputs)
                 print(f"Built localized preview in {destination}")
         else:
-            pages = {name: data for name, data in outputs.items() if name.endswith(".html")}
+            pages = {name: data for name, data in outputs.items() if name.endswith(".html") or name == "sitemap.xml"}
             if args.check:
                 paths = public_plan(ROOT, pages)
                 if paths:
-                    raise ValueError("Missing or stale generated pages: " + ", ".join(str(p.relative_to(ROOT)) for p, _, _ in paths))
-                print(f"All {len(pages)} generated pages are current.")
+                    raise ValueError("Missing or stale generated outputs: " + ", ".join(str(p.relative_to(ROOT)) for p, _, _ in paths))
+                print(f"All {len(pages) - 1} generated pages and sitemap.xml are current.")
             else:
-                count = write_public(ROOT, pages, args.adopt_english)
-                print(f"Validated {len(pages)} localized pages and wrote {count} changed or missing outputs.")
+                count = write_public(ROOT, pages, args.adopt_english, args.adopt_sitemap)
+                print(f"Validated {len(pages) - 1} localized pages and sitemap.xml; wrote {count} changed or missing outputs.")
     except (OSError, RuntimeError, KeyError, TypeError, ValueError) as error:
         print(f"Site build failed: {error}", file=sys.stderr)
         return 1

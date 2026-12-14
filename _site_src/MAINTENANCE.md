@@ -12,12 +12,13 @@ The standard-library Python generator writes the localized HTML. GitHub Pages pu
 | `_site_src/pages/software-application.json` | Shared product facts for the homepage structured data. |
 | `assets/` | Shared styles, scripts, images, and release data. |
 
-The HTML at the site root, under `articles/`, and under `fr/` is generated. To change it, edit the source and regenerate. Each output identifies its source in an HTML comment.
+The HTML at the site root, under `articles/`, and under `fr/` and the root `sitemap.xml` are generated. To change them, edit the source and regenerate. Each output identifies its source in a comment.
 
 - **Metadata.** Edit the page's entry in `_site_src/pages.json`. Check the title and description in both languages.
 - **Release.** Update `latest_version`, `release_date`, and `windows.url` in `assets/version.json`. Use the version-matched HTTPS installer URL from the SparringPoker downloads repository. Update both language entries in `_site_src/pages/changelog.html`. The homepage installer link and its structured data use that release URL.
 - **Screenshots.** Add each image once under `assets/`. Update the image reference and include a complete `data-alt-en` and `data-alt-fr` pair when translating alt text. Use paired `data-src-en` and `data-src-fr` attributes if the image files differ, and update any matching full-size link.
 - **New article.** Add one bilingual fragment under `_site_src/pages/articles/` with one H1 per language. Add the English route under `/articles/` and both metadata sets to `_site_src/pages.json`. Regenerate and check both URLs, language links, and any new assets or fragments.
+- **Sitemap dates.** Each locale in `pages.json` can have a `lastmod` in `YYYY-MM-DD` format. Record the actual date a significant public change went live or a new page first became public. Update only the affected locales. Omit the field when the date is uncertain, as for the initial migration before its release. Confirmed dates can be recorded with the next meaningful update. Generation and routine release checks leave dates alone.
 
 ## Generate, check, and preview
 
@@ -26,7 +27,7 @@ python -B _site_src/build.py
 python -B _site_src/build.py --check
 ```
 
-Routine generation updates recognized outputs and creates missing ones. It reports obsolete routes for manual review. The one-time `--adopt-english` option applies to the original bilingual migration and requires a byte match against the reviewed baseline, allowing for Windows line endings.
+Routine generation updates recognized outputs and creates missing ones. It reports obsolete routes for manual review. Both `--check` and isolated previews include the sitemap. The one-time `--adopt-english` and `--adopt-sitemap` options apply to the original migration and require a byte match against the reviewed baseline, allowing for Windows line endings.
 
 ```powershell
 $preview = Join-Path $env:TEMP ('sparring-b3-preview-' + [guid]::NewGuid().ToString('N'))
@@ -50,12 +51,84 @@ git diff --check
 git status --short
 ```
 
-Review the source edits and generated diff together. Include the affected sources, shared assets and generated HTML in the same commit. For a packaging check, build the checkout root with the Pages-compatible Jekyll environment and serve its output directory locally. B3 uses the Pages `jekyll-build-pages:v1.0.13` image. The artifact excludes `_site_src/`, `scripts/`, and the two raw Keyword Planner CSV exports under `docs/`. Files in the public GitHub repository remain visible on GitHub.
+Review the source edits and generated diff together. Include any affected sources, shared assets, generated HTML and sitemap in the same commit. For a packaging check, build the checkout root with the Pages-compatible Jekyll environment and serve its output directory locally. The migration uses the Pages `jekyll-build-pages:v1.0.13` image. The artifact excludes `_site_src/`, `scripts/`, the raw Keyword Planner CSVs, and `docs/SEO_ROADMAP.md` and `docs/SEO_METRICS.md` and their rendered variants. Files in the public GitHub repository remain visible on GitHub.
 
-## Before publication and rollback
+## Publication and rollback
 
-1. Complete B4 on the local topic branch. Review localized navigation, the 18 canonical sitemap entries and their `lastmod` dates, robots directives, and IndexNow dry runs.
-2. Verify the configured Pages publishing source. Review a local artifact with all 18 pages, language links, metadata, assets, and development-file exclusions. Confirm freshness, passing tests, and a clean whitespace check.
-3. Keep B3 and B4 reviewable separately and publish the approved result together. Record the last known-good deployed revision before release. Verify the new deployment before considering any search-engine notification.
+These commands are for the maintainer after review. The last verified Pages workflow built from the root of `main`. Check the saved values in GitHub **Settings → Pages → Build and deployment → Source, Branch, Folder** before using the commands below. They assume **Deploy from a branch**, `main`, and `/(root)`. In Actions, open the last successful **Pages build and deployment** run for the live site and record its full commit SHA as the known-good deployed revision. The local branch tip, the remote branch tip, and the deployed SHA can differ.
 
-Before publication, leave the publishing branch at its known-good revision while resolving issues on the topic branch. After publication, a maintainer-approved rollback should revert the B3 and B4 release changes together in one update to the publishing branch. This restores the previous HTML, assets, language switch, sitemap and Pages configuration together. Rebuild and verify the restored artifact and the existing English URLs, then confirm the live deployment before sending notifications.
+1. On `seo/b3-b4-multilingual`, run the suites and freshness check above, verify the local Pages artifact, and commit the reviewed B4 files. Check the 18-entry dry run with `python -B scripts/indexnow.py --all --dry-run`.
+
+```powershell
+git switch seo/b3-b4-multilingual
+git add -- _config.yml _site_src/MAINTENANCE.md _site_src/build.py _site_src/tests/test_build.py scripts/indexnow.py scripts/test_indexnow.py sitemap.xml
+git diff --cached --check
+git diff --cached
+git commit -m "seo: generate multilingual sitemap and prepare Pages release"
+```
+
+2. Before merging, refresh the remote-tracking ref and inspect the branch and deployment differences. Replace the placeholder with the full verified deployment SHA.
+
+```powershell
+$deployed = 'KNOWN_GOOD_DEPLOYED_SHA'
+git fetch origin main
+git status --short --branch
+git log --oneline --left-right main...origin/main
+git diff --stat $deployed main
+git diff --stat $deployed origin/main
+git log --oneline main..seo/b3-b4-multilingual
+git diff --stat main...seo/b3-b4-multilingual
+```
+
+3. Use a clean worktree. Bring local `main` up to date by fast-forward only. If that reports divergence, reconcile the branch changes with the maintainer before release. Review any legitimate changes since the branch split, and check the merge result before publishing.
+
+```powershell
+git switch main
+git merge --ff-only origin/main
+# Continue only if the previous command succeeded.
+$preMerge = git rev-parse HEAD
+git merge --no-ff --no-commit seo/b3-b4-multilingual
+git diff --cached --stat
+git diff --cached
+```
+
+4. If there are conflicts, resolve them while preserving legitimate changes and rerun the suites, generator check, and local Pages artifact validation on the merged tree. Run the same validation for a conflict-free merge. If the merge is unsuitable, use `git merge --abort` before committing. After publication approval, commit the merge and publish the combined result in one push.
+
+```powershell
+git commit -m "Merge B3 and B4 multilingual site migration"
+$releaseMerge = git rev-parse HEAD
+git push origin main
+```
+
+5. In GitHub Actions, confirm that Pages successfully deployed `$releaseMerge`. On production, confirm the sitemap contains the 18 expected canonicals. Fetch all entries and check that each returns HTTP 200 without redirects. Check the English and French homes and guide pair for canonical tags, reciprocal hreflang, language links, and required assets. Confirm the existing public IndexNow key and the intended exclusions.
+
+```powershell
+[xml]$sitemap = (Invoke-WebRequest -UseBasicParsing https://sparringpoker.com/sitemap.xml).Content
+$urls = @($sitemap.SelectNodes('//*[local-name()="loc"]') | ForEach-Object InnerText)
+if ($urls.Count -ne 18 -or @($urls | Sort-Object -Unique).Count -ne 18) { throw 'Unexpected production sitemap' }
+foreach ($url in $urls) {
+    $result = Invoke-WebRequest -UseBasicParsing -Uri $url -MaximumRedirection 0
+    if ($result.StatusCode -ne 200) { throw "Unexpected response for $url" }
+}
+python -B scripts/indexnow.py --all --dry-run
+```
+
+6. After production verification and separate notification approval, send one batch with `python -B scripts/indexnow.py --all`. Review the existing `https://sparringpoker.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Reserve later notifications for meaningful changes.
+
+### Rollback
+
+Before a push, the deployed site is still the known-good release. After a successful deployment, revert the release merge in a new commit. This reverses B3 and B4 together while preserving published history. Confirm the merge SHA and compare the resulting tree with the known-good deployment before pushing. If other changes have landed, review the differences and preserve unrelated changes. Where the pre-merge branch differed from the deployed site, review any additional restores against the recorded deployment SHA before release.
+
+```powershell
+git switch main
+git fetch origin main
+git merge --ff-only origin/main
+# Continue only after a successful fast-forward and verification of the merge SHA.
+git revert -m 1 $releaseMerge
+git diff --stat $deployed HEAD
+git diff $deployed HEAD -- sitemap.xml robots.txt _config.yml CNAME
+# Review and verify the restored Pages artifact before publishing the revert.
+git push origin main
+```
+
+Confirm the rollback deployment and verify the restored English URLs, navigation, sitemap and assets in production before considering notifications.
