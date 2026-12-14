@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SparringPoker",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Android, Windows",
+  "url": "https://sparringpoker.com/",
+  "description": "Offline Texas Hold’em training for Android and Windows against adaptive, statistically calibrated rule-based bots, with Opponent Reading, hand replay, statistics, personalized coaching and Progress Tracking.",
+  "author": {
+    "@type": "Organization",
+    "name": "M87 DEV"
+  },
+  "downloadUrl": [
+    "https://apps.microsoft.com/detail/9PJ4DC13W0JP",
+    "https://play.google.com/store/apps/details?id=com.m87dev.sparringpoker"
+  ]
+}
