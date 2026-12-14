@@ -1,0 +1,5 @@
+# Keep rendered HTML and asset cache fingerprints stable across checkouts.
+/_site_src/pages/**/*.html text eol=lf
+/_site_src/templates/*.html text eol=lf
+/assets/site.css text eol=lf
+/assets/site.js text eol=lf
