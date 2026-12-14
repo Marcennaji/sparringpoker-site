@@ -1,26 +1,29 @@
-"""Build or check the four-page B3.1 preview outside the checkout."""
+"""Build or check localized static pages and isolated previews."""
 
 import argparse
+from collections import defaultdict
 from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import stat
 from string import Template
 import sys
+from tempfile import NamedTemporaryFile
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://sparringpoker.com"
-PILOT = ("/", "/articles/how-to-practice-poker-offline.html")
 LANGUAGES = ("en", "fr")
 VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
 LOCALIZED_ATTRIBUTES = ("src", "href", "alt", "aria-label")
 LOCALIZATION_PREFIXES = ("data-lang", "data-srcset-") + tuple(f"data-{name}-" for name in LOCALIZED_ATTRIBUTES)
 ASSET_FLAGS = {"/flag_en.png", "/flag_fr.png"}
+GENERATED_PREFIX = "<!-- Generated from _site_src/pages/"
 LABELS = {
     "en": ("Skip to content", "Main navigation", "SparringPoker home", "Latest version", "Language",
            "SparringPoker offline Texas Hold’em training table"),
@@ -42,6 +45,11 @@ def output_name(url):
     return (url + "index.html" if url.endswith("/") else url).lstrip("/")
 
 
+def marker(name):
+    source = name[3:] if name.startswith("fr/") else name
+    return f"{GENERATED_PREFIX}{source} for {name}. Edit source and rebuild. -->"
+
+
 def read_json(data):
     def unique_keys(pairs):
         values = {}
@@ -57,7 +65,7 @@ def read_json(data):
 def validate_routes(pages):
     destinations = set()
     for route, translations in pages.items():
-        if route != "/" and not re.fullmatch(r"/(?:[a-z0-9-]+/)*[a-z0-9-]+\.html", route):
+        if route != "/" and not re.fullmatch(r"/(?:articles/)?[a-z0-9-]+\.html", route):
             raise ValueError(f"Invalid English route: {route}")
         if route == "/index.html" or route.startswith("/fr/"):
             raise ValueError(f"Reserved English route: {route}")
@@ -200,7 +208,7 @@ class Localize(HTMLParser):
         self.emit(value + (";" if self.source[end:end + 1] == ";" else ""))
 
 
-def render_page(route, lang, source, pages, templates, schema, installer):
+def render_page(route, lang, source, pages, templates, schema, installer, asset_versions):
     skip, navigation, home_label, version_label, language_label, image_alt = LABELS[lang]
     home = route == "/"
     head = templates["header"].substitute(
@@ -233,7 +241,88 @@ def render_page(route, lang, source, pages, templates, schema, installer):
         image_alt=escape(image_alt, quote=True), locale="en_US" if lang == "en" else "fr_FR",
         alternate_locale="fr_FR" if lang == "en" else "en_US", structured_data=structured,
         skip=skip, header=head, body="".join(body.parts), footer="".join(localized_footer.parts),
+        generated=marker(output_name(page_path(route, lang))), **asset_versions,
     ), body.assets | localized_footer.assets
+
+
+class PageLinks(HTMLParser):
+    def __init__(self, content):
+        super().__init__()
+        self.lang = None
+        self.headings = 0
+        self.ids = set()
+        self.links = []
+        self.meta = defaultdict(list)
+        self.titles = []
+        self.title = None
+        self.feed(content.decode("utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, pairs):
+        attrs = dict(pairs)
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        if tag == "h1":
+            self.headings += 1
+        if tag == "title":
+            self.title = ""
+        if tag == "meta":
+            self.meta[attrs.get("name") or attrs.get("property")].append(attrs.get("content"))
+        if "id" in attrs:
+            if attrs["id"] in self.ids:
+                raise ValueError(f"Duplicate HTML id: {attrs['id']}")
+            self.ids.add(attrs["id"])
+        for key in ("href", "src"):
+            if attrs.get(key):
+                self.links.append((tag, attrs, attrs[key]))
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.titles.append(self.title)
+            self.title = None
+
+    def handle_data(self, data):
+        if self.title is not None:
+            self.title += data
+
+
+def validate_site(documents, assets, pages):
+    expected = {page_path(route, lang): (route, lang) for route in pages for lang in LANGUAGES}
+    markup = {url: PageLinks(documents[output_name(url)]) for url in expected}
+    seen = {"title": set(), "description": set()}
+    for url, page in markup.items():
+        route, lang = expected[url]
+        if page.lang != lang or page.headings != 1:
+            raise ValueError(f"Expected language {lang} and one H1 in {url}")
+        canonical = ORIGIN + url
+        head_links = [(attrs, link) for tag, attrs, link in page.links if tag == "link"]
+        if [link for attrs, link in head_links if attrs.get("rel") == "canonical"] != [canonical]:
+            raise ValueError(f"Incorrect canonical in {url}")
+        alternatives = [(attrs.get("hreflang"), link) for attrs, link in head_links if attrs.get("rel") == "alternate"]
+        target_alternates = [(code, ORIGIN + page_path(route, code)) for code in LANGUAGES]
+        if sorted(alternatives) != sorted(target_alternates + [("x-default", ORIGIN + route)]):
+            raise ValueError(f"Incorrect language alternates in {url}")
+        for field in seen:
+            value = pages[route][lang][field]
+            actual = page.titles if field == "title" else page.meta[field]
+            if value in seen[field] or any(values != [value] for values in (
+                actual, page.meta[f"og:{field}"], page.meta[f"twitter:{field}"],
+            )):
+                raise ValueError(f"Incorrect or duplicate {field} in {url}")
+            seen[field].add(value)
+        for tag, attrs, value in page.links:
+            target = urlsplit(urljoin(ORIGIN + url, value))
+            if target.netloc != "sparringpoker.com":
+                continue
+            destination = target.path
+            if destination in expected:
+                target_lang = attrs.get("hreflang") if tag == "a" else None
+                if tag == "a" and (target_lang or page.lang) != expected[destination][1]:
+                    raise ValueError(f"Incorrect locale in {url}: {value}")
+                if target.fragment and unquote(target.fragment) not in markup[destination].ids:
+                    raise ValueError(f"Missing fragment in {url}: {value}")
+            elif unquote(destination.lstrip("/")) not in assets:
+                raise ValueError(f"Missing internal URL in {url}: {value}")
 
 
 def build_files(root):
@@ -253,11 +342,14 @@ def build_files(root):
     schema = read_json(read("_site_src/pages/software-application.json"))
     templates = {name: Template(read(f"_site_src/templates/{name}.html").decode("utf-8"))
                  for name in ("page", "header", "footer")}
-    assets = {"assets/site.css", "assets/mobile.css", "assets/images/social-preview.jpg", "flag_en.png", "flag_fr.png"}
-    for route in PILOT:
+    css = read("assets/site.css")
+    js = read("assets/site.js")
+    asset_versions = {"styles_version": sha256(css).hexdigest()[:12], "script_version": sha256(js).hexdigest()[:12]}
+    assets = {"assets/mobile.css", "assets/images/social-preview.jpg", "flag_en.png", "flag_fr.png"}
+    for route in pages:
         source = read("_site_src/pages/" + output_name(route)).decode("utf-8")
         for lang in LANGUAGES:
-            document, used = render_page(route, lang, source, pages, templates, schema, installer)
+            document, used = render_page(route, lang, source, pages, templates, schema, installer, asset_versions)
             outputs[output_name(page_path(route, lang))] = document.encode("utf-8")
             assets.update(used)
     for name in sorted(assets):
@@ -269,9 +361,9 @@ def build_files(root):
         }:
             raise ValueError(f"Unsafe preview asset: {name}")
         outputs[name] = read(name)
-    outputs["assets/version.json"] = version
-    outputs["assets/site.js"] = read("_site_src/preview/site.js")
-    outputs[".pilot-inputs.json"] = (json.dumps(inputs, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    outputs.update({"assets/version.json": version, "assets/site.js": js, "assets/site.css": css})
+    validate_site(outputs, {name for name in outputs if not name.endswith(".html")}, pages)
+    outputs[".preview-inputs.json"] = (json.dumps(inputs, sort_keys=True, indent=2) + "\n").encode("utf-8")
     return outputs
 
 
@@ -319,25 +411,96 @@ def check_preview(root, outputs):
     return mismatches
 
 
+def normalized(data):
+    return data.replace(b"\r\n", b"\n")
+
+
+def obsolete_pages(root, expected):
+    candidates = list(root.glob("*.html"))
+    for directory in ("articles", "fr", "fr/articles"):
+        folder = output_path(root, directory)
+        candidates.extend(folder.glob("*.html"))
+    obsolete = []
+    for path in candidates:
+        name = path.relative_to(root).as_posix()
+        if name not in expected and not is_link(path) and path.is_file():
+            with path.open("rb") as stream:
+                if GENERATED_PREFIX.encode("utf-8") in stream.read(1024):
+                    obsolete.append(name)
+    return sorted(obsolete)
+
+
+def public_plan(root, pages, adopt=False):
+    obsolete = obsolete_pages(root, pages)
+    if obsolete:
+        raise ValueError("Obsolete generated pages require manual review: " + ", ".join(obsolete))
+    legacy = read_json((root / "_site_src/legacy-english.json").read_bytes()) if adopt else {}
+    plan = []
+    for name, data in pages.items():
+        path = output_path(root, name)
+        before = path.read_bytes() if path.exists() else None
+        if before is not None:
+            if normalized(before) == data:
+                continue
+            if marker(name).encode() not in normalized(before).splitlines()[:3]:
+                if legacy.get(name) != sha256(normalized(before)).hexdigest():
+                    raise ValueError(f"Refusing to overwrite {name}. Adoption requires the reviewed English baseline.")
+        plan.append((path, before, data))
+    return plan
+
+
+def write_public(root, pages, adopt=False):
+    plan = public_plan(root, pages, adopt)
+    staged = []
+    try:
+        for path, before, data in plan:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with NamedTemporaryFile(dir=path.parent, prefix=".site-", delete=False) as stream:
+                staged.append((path, before, Path(stream.name)))
+                stream.write(data)
+        for path, before, temporary in staged:
+            output_path(root, path.relative_to(root))
+            if (path.read_bytes() if path.exists() else None) != before:
+                raise ValueError(f"Output changed during generation: {path.relative_to(root)}")
+            os.replace(temporary, path)
+    finally:
+        for _, _, temporary in staged:
+            temporary.unlink(missing_ok=True)
+    return len(plan)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, required=True, help="preview directory outside the checkout")
+    parser.add_argument("--output-dir", type=Path, help="fresh preview directory outside the checkout")
     parser.add_argument("--check", action="store_true", help="compare expected files without writing")
+    parser.add_argument("--adopt-english", action="store_true", help="replace reviewed legacy English files once")
     args = parser.parse_args(argv)
+    if args.adopt_english and (args.output_dir or args.check):
+        parser.error("--adopt-english applies only to writing the checkout")
     try:
-        destination = preview_root(args.output_dir.expanduser(), ROOT)
         outputs = build_files(ROOT)
-        if args.check:
-            mismatches = check_preview(destination, outputs)
-            if mismatches:
-                print("Missing or stale preview files: " + ", ".join(mismatches), file=sys.stderr)
-                return 1
-            print("Preview is current.")
+        if args.output_dir:
+            destination = preview_root(args.output_dir.expanduser(), ROOT)
+            if args.check:
+                mismatches = check_preview(destination, outputs)
+                if mismatches:
+                    raise ValueError("Missing or stale preview files: " + ", ".join(mismatches))
+                print("Preview is current.")
+            else:
+                write_preview(destination, outputs)
+                print(f"Built localized preview in {destination}")
         else:
-            write_preview(destination, outputs)
-            print(f"Built four pilot pages in {destination}")
+            pages = {name: data for name, data in outputs.items() if name.endswith(".html")}
+            if args.check:
+                paths = public_plan(ROOT, pages)
+                if paths:
+                    raise ValueError("Missing or stale generated pages: " + ", ".join(str(p.relative_to(ROOT)) for p, _, _ in paths))
+                print(f"All {len(pages)} generated pages are current.")
+            else:
+                count = write_public(ROOT, pages, args.adopt_english)
+                print(f"Validated {len(pages)} localized pages and wrote {count} changed or missing outputs.")
     except (OSError, RuntimeError, KeyError, TypeError, ValueError) as error:
-        print(f"Pilot build failed: {error}", file=sys.stderr)
+        print(f"Site build failed: {error}", file=sys.stderr)
         return 1
     return 0
 

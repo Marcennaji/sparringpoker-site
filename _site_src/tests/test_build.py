@@ -1,8 +1,10 @@
 from collections import defaultdict
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -55,7 +57,7 @@ class LocalizationTests(unittest.TestCase):
                 self.localize(source)
 
 
-class PilotTests(unittest.TestCase):
+class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.outputs = build.build_files(build.ROOT)
@@ -65,19 +67,21 @@ class PilotTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.parent = Path(temporary.name).resolve()
 
-    def test_build_is_deterministic_and_emits_only_four_html_pages(self):
+    def test_build_is_deterministic_and_emits_all_eighteen_pages(self):
         self.assertEqual(self.outputs, build.build_files(build.ROOT))
         html = {name for name in self.outputs if name.endswith(".html")}
-        self.assertEqual(html, {"index.html", "fr/index.html", "articles/how-to-practice-poker-offline.html",
-                                "fr/articles/how-to-practice-poker-offline.html"})
+        expected = {"index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
+                    "privacy.html", "resources.html", "support.html", "articles/how-to-practice-poker-offline.html"}
+        self.assertEqual(html, expected | {"fr/" + name for name in expected})
 
     def test_metadata_h1_links_fragments_and_installer(self):
         pages = json.loads((build.ROOT / "_site_src/pages.json").read_bytes())
         release = json.loads((build.ROOT / "assets/version.json").read_bytes())
         installer = build.install_url(release)
-        for route in build.PILOT:
+        titles, descriptions = set(), set()
+        for route in pages:
             baseline_name = build.output_name(route)
-            baseline = (build.ROOT / baseline_name).read_bytes()
+            baseline = subprocess.check_output(["git", "show", "788157f:" + baseline_name], cwd=build.ROOT)
             baseline_doc = Document(baseline)
             for lang in build.LANGUAGES:
                 url = build.page_path(route, lang)
@@ -96,16 +100,29 @@ class PilotTests(unittest.TestCase):
                     self.assertEqual(alternates, {"en": build.ORIGIN + route, "fr": build.ORIGIN + "/fr" + route,
                                                   "x-default": build.ORIGIN + route})
                     meta = {a.get("property", a.get("name")): a.get("content") for a in parsed.tags["meta"]}
+                    self.assertEqual(meta["og:url"], canonical)
+                    self.assertEqual(meta["og:locale"], "en_US" if lang == "en" else "fr_FR")
+                    title = pages[route][lang]["title"]
+                    description = pages[route][lang]["description"]
+                    self.assertIn(f"<title>{build.escape(title, quote=True)}</title>".encode(), source)
+                    self.assertNotIn(title, titles)
+                    self.assertNotIn(description, descriptions)
+                    titles.add(title)
+                    descriptions.add(description)
                     for field in ("title", "description"):
                         self.assertEqual(meta["og:" + field], pages[route][lang][field])
                         self.assertEqual(meta["twitter:" + field], pages[route][lang][field])
                     self.assertEqual(meta["description"], pages[route][lang]["description"])
                     if lang == "en":
-                        self.assertIn(source.split(b"<title>")[1].split(b"</title>")[0], baseline)
+                        baseline_title = baseline.split(b"<title>")[1].split(b"</title>")[0].decode()
+                        self.assertEqual(unescape(baseline_title), title)
                         self.assertIn(pages[route][lang]["description"].encode(), baseline)
                     choices = [a for a in parsed.tags["a"] if "lang-btn" in a.get("class", "")]
                     self.assertEqual([a["href"] for a in choices], [route, "/fr" + route])
                     self.assertEqual([a["lang"] for a in choices if a.get("aria-current") == "page"], [lang])
+                    if lang == "fr":
+                        self.assertIn(b">Versions</span>", source)
+                        self.assertIn(b'aria-label="Historique des versions"', source)
                     if route == "/":
                         hrefs = {a.get("href") for a in parsed.tags["a"]}
                         self.assertIn(installer, hrefs)
@@ -123,7 +140,7 @@ class PilotTests(unittest.TestCase):
 
     def test_check_reports_all_used_input_changes_without_writing(self):
         checkout = self.parent / "checkout"
-        tracked = json.loads(self.outputs[".pilot-inputs.json"])
+        tracked = json.loads(self.outputs[".preview-inputs.json"])
         for name in tracked:
             target = checkout / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -133,12 +150,12 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(build.check_preview(preview, build.build_files(checkout)), [])
         before = {name: ((preview / name).read_bytes(), (preview / name).stat().st_mtime_ns) for name in self.outputs}
         for name in ("_site_src/pages/index.html", "_site_src/templates/header.html", "_site_src/pages.json",
-                     "assets/version.json", "assets/site.css", "_site_src/preview/site.js"):
+                     "_site_src/pages/bots.html", "assets/version.json", "assets/site.css", "assets/site.js"):
             with self.subTest(name=name):
                 path = checkout / name
                 original = path.read_bytes()
                 path.write_bytes(original + b"\n")
-                self.assertIn(".pilot-inputs.json", build.check_preview(preview, build.build_files(checkout)))
+                self.assertIn(".preview-inputs.json", build.check_preview(preview, build.build_files(checkout)))
                 path.write_bytes(original)
         self.assertEqual(before, {name: ((preview / name).read_bytes(), (preview / name).stat().st_mtime_ns)
                                   for name in self.outputs})
@@ -186,6 +203,48 @@ class PilotTests(unittest.TestCase):
         for url in ("", "http://github.com/download.exe", "https://example.com/v1.7.7/installer.exe"):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 build.install_url({"latest_version": "1.7.7", "windows": {"url": url}})
+
+    def test_public_adoption_protects_unrelated_or_edited_existing_files(self):
+        source = self.parent / "_site_src"
+        source.mkdir()
+        legacy = b"reviewed legacy bytes\n"
+        (source / "legacy-english.json").write_text(json.dumps({"index.html": build.sha256(legacy).hexdigest()}))
+        target = self.parent / "index.html"
+        target.write_bytes(legacy.replace(b"\n", b"\r\n"))
+        untouched = self.parent / "notes.html"
+        untouched.write_bytes(b"unrelated")
+        with self.assertRaisesRegex(ValueError, "Refusing to overwrite"):
+            build.write_public(self.parent, {"index.html": self.outputs["index.html"]})
+        with self.assertRaisesRegex(ValueError, "notes.html"):
+            build.write_public(self.parent, {"index.html": self.outputs["index.html"], "notes.html": b"other"}, True)
+        self.assertEqual(target.read_bytes().replace(b"\r\n", b"\n"), legacy)
+        self.assertEqual(untouched.read_bytes(), b"unrelated")
+        self.assertEqual(build.write_public(self.parent, {"index.html": self.outputs["index.html"]}, True), 1)
+        self.assertEqual(build.public_plan(self.parent, {"index.html": self.outputs["index.html"]}), [])
+
+    def test_public_check_shows_stale_missing_and_obsolete_outputs(self):
+        current = self.outputs["index.html"]
+        build.write_public(self.parent, {"index.html": current})
+        (self.parent / "index.html").write_bytes(current + b"\n")
+        expected = {"index.html": current, "fr/index.html": self.outputs["fr/index.html"]}
+        plan = build.public_plan(self.parent, expected)
+        self.assertEqual([path.relative_to(self.parent).as_posix() for path, _, _ in plan], list(expected))
+        self.assertEqual((self.parent / "index.html").read_bytes(), current + b"\n")
+        build.write_public(self.parent, expected)
+        with self.assertRaisesRegex(ValueError, "Obsolete generated pages"):
+            build.write_public(self.parent, {"index.html": current})
+        self.assertTrue((self.parent / "fr/index.html").is_file())
+
+    def test_final_link_validator_rejects_bad_fragments_assets_and_locale(self):
+        pages = json.loads((build.ROOT / "_site_src/pages.json").read_bytes())
+        assets = {name for name in self.outputs if not name.endswith(".html")}
+        for old, bad in ((b'href="/fr/#download"', b'href="/fr/#missing"'),
+                         (b'href="/fr/#download"', b'href="/#download"'),
+                         (b'src="/flag_en.png"', b'src="/flag_missing.png"')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                name = "fr/articles/how-to-practice-poker-offline.html"
+                self.assertIn(old, self.outputs[name])
+                build.validate_site({**self.outputs, name: self.outputs[name].replace(old, bad)}, assets, pages)
 
 
 if __name__ == "__main__":
