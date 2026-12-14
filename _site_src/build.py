@@ -33,9 +33,9 @@ LABELS = {
            "Table d’entraînement au Texas Hold’em hors ligne de SparringPoker"),
 }
 SCHEMA_DESCRIPTION_FR = (
-    "Entraînement au Texas Hold’em hors ligne sur Android et Windows contre des adversaires aux règles "
-    "calibrées statistiquement et au comportement adaptatif, avec lecture des adversaires, replay des mains, "
-    "statistiques, coaching personnalisé et suivi de progression."
+    "Entraînement au Texas Hold’em hors ligne sur Android et Windows. Les bots suivent des règles, jouent "
+    "selon des styles calibrés à partir de statistiques et peuvent adapter certaines décisions à votre jeu. "
+    "Lecture des adversaires, replay des mains, statistiques, coaching personnalisé et suivi des progrès."
 )
 
 

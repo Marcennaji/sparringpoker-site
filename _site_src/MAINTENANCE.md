@@ -20,6 +20,13 @@ The HTML at the site root, under `articles/`, and under `fr/` and the root `site
 - **New article.** Add one bilingual fragment under `_site_src/pages/articles/` with one H1 per language. Add the English route under `/articles/` and both metadata sets to `_site_src/pages.json`. Regenerate and check both URLs, language links, and any new assets or fragments.
 - **Sitemap dates.** Each locale in `pages.json` can have a `lastmod` in `YYYY-MM-DD` format. Record the actual date a significant public change went live or a new page first became public. Update only the affected locales. Omit the field when the date is uncertain, as for the initial migration before its release. Confirmed dates can be recorded with the next meaningful update. Generation and routine release checks leave dates alone.
 
+## Conventions pour les textes français
+
+- Écrivez comme à la table, en vouvoyant le lecteur. Gardez les termes courants du poker comme « un bot », « une range », « le board », « les blinds », « un stack », « un leak », « le showdown », « les streets », « un 3-bet », « un c-bet » et « un check-raise ». Préférez « cote du pot », « tirage » et, pour expliquer les règles, « tour d’enchères ». Gardez les noms de profils Ultra-Tight, Tight, Loose et Maniac.
+- Reprenez mot pour mot les libellés de la version française de l’application quand vous indiquez une commande ou un écran. « Profils cachés » désigne le mode, « lecture des adversaires » la compétence. En prose, préférez « revoir une main », « coaching personnalisé » et « suivi des progrès ». Dans le changelog, respectez le libellé et le contexte de la version concernée.
+- Distinguez les 300 premières mains gratuites avec toutes les fonctionnalités, le jeu gratuit après l’essai sur des tables 6-max et l’achat Premium unique, sans abonnement. L’import et l’export JSON des statistiques personnelles restent accessibles dans les trois cas. Les statistiques avancées et le coaching font partie des outils débloqués pendant l’essai et avec Premium.
+- Employez les apostrophes, guillemets et espaces insécables de la typographie française. Pour les captures localisées, utilisez des images de l’application réelle et vérifiez les textes alternatifs dans chaque langue.
+
 ## Generate, check, and preview
 
 ```powershell

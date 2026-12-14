@@ -6,7 +6,7 @@
     },
     "fr": {
       "title": "SparringPoker — Entraînement au poker hors ligne sur Android et Windows",
-      "description": "Entraînez-vous au poker hors ligne sur Android et Windows. Analysez vos mains, suivez vos progrès. 300 premières mains gratuites avec toutes les fonctionnalités."
+      "description": "Entraînez-vous au poker hors ligne sur Android et Windows. Revoyez vos mains et suivez vos progrès. 300 premières mains gratuites avec toutes les fonctionnalités."
     }
   },
   "/bots.html": {
@@ -26,7 +26,7 @@
     },
     "fr": {
       "title": "Entraînement au poker en images — SparringPoker",
-      "description": "Découvrez en images les statistiques de poker, le coaching personnalisé, la lecture des adversaires, la revue des mains et le suivi de progression."
+      "description": "Découvrez en images comment lire vos adversaires, revoir vos mains, consulter vos statistiques et suivre vos progrès avec le coaching personnalisé."
     }
   },
   "/faq.html": {
@@ -36,7 +36,7 @@
     },
     "fr": {
       "title": "FAQ SparringPoker — Jeu gratuit, Premium et mode hors ligne",
-      "description": "Découvrez ce qui reste gratuit après les 300 premières mains, comment accéder au Premium sans abonnement et comment jouer hors ligne."
+      "description": "Que reste-t-il gratuit après 300 mains ? Découvrez comment jouer hors ligne, sauvegarder vos statistiques et acheter Premium sans abonnement."
     }
   },
   "/changelog.html": {
@@ -56,7 +56,7 @@
     },
     "fr": {
       "title": "Confidentialité des données — SparringPoker",
-      "description": "Vos mains, cartes, décisions et statistiques restent sur votre appareil. Certaines versions peuvent envoyer des mesures d’usage minimales, sans identifiant persistant."
+      "description": "Découvrez quelles données de poker restent sur votre appareil, quelles mesures d’usage peuvent être envoyées et ce que vous pouvez choisir de partager."
     }
   },
   "/resources.html": {
