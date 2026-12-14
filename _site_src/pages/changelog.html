@@ -1,0 +1,406 @@
+<main class="page-main" id="main-content"><section class="page-hero"><div class="page-kicker" data-lang="en">Product history</div><div class="page-kicker" data-lang="fr">Notes de version</div><h1 data-lang="en">Changelog</h1><h1 data-lang="fr">Historique des versions</h1><p class="lead" data-lang="en">Published changes to SparringPoker, from coaching improvements to bot calibration and gameplay fixes.</p><p class="lead" data-lang="fr">Retrouvez les nouveautés, les ajustements apportés aux bots et les correctifs de chaque version.</p><div class="actions"><a class="btn secondary small" href="/"><span data-lang="en">← Back to overview</span><span data-lang="fr">← Retour à l’accueil</span></a></div></section><div><div class="release">
+<div class="release-header">
+<span class="release-version">v1.7.7</span>
+<time class="release-date" datetime="2026-11-29">2026-11-29</time>
+</div>
+<ul>
+<li data-lang="en"><strong>Clearer live tables.</strong> Your cards, revealed opponents’ cards, and community cards resize to fit. Action badges and showdown text wrap as needed to keep cards and amounts readable.</li>
+<li data-lang="fr"><strong>Tables plus lisibles.</strong> Vos cartes, les cartes dévoilées par vos adversaires et le board s’adaptent à l’espace disponible. Au showdown, les actions et les résultats peuvent s’afficher sur plusieurs lignes pour laisser les cartes et les montants lisibles.</li>
+<li data-lang="en"><strong>More room on small screens.</strong> There’s more space for chips committed to the current bet. The bet and Next Hand controls are easier to read, and the bet slider uses shorter percentage labels.</li>
+<li data-lang="fr"><strong>Plus de place sur les petits écrans.</strong> Les jetons misés disposent de plus d’espace. Les commandes de mise et de passage à la main suivante sont plus lisibles, et les pourcentages du curseur de mise sont abrégés.</li>
+<li data-lang="en"><strong>Easier-to-read replays.</strong> Hole cards are larger when space allows, and action badges over the cards fit on one or two lines. Names, chip stacks, and the dealer button fit better on small screens, and all-in labels display correctly in English, French, and Spanish.</li>
+<li data-lang="fr"><strong>Replay plus lisible.</strong> Les cartes privatives s’agrandissent quand la place le permet. Les badges d’action tiennent sur une ou deux lignes. Les noms, les stacks et le bouton du donneur s’affichent mieux sur les petits écrans. Les libellés de mise à tapis ont été corrigés en anglais, en français et en espagnol.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.7.6</span>
+<time class="release-date" data-lang="en" datetime="2026-11-22">2026-11-22 · Standalone Windows installer</time>
+<time class="release-date" data-lang="fr" datetime="2026-11-22">2026-11-22 · Installateur Windows autonome</time>
+</div>
+<ul>
+<li data-lang="en"><strong>Clearer bets and pot:</strong> each player's chips committed during the current betting round now appear as a chip stack with the amount shown beside it. A total-pot label replaces the chips in the middle of the table. The same display is used in hand replays, with labels in English, French, and Spanish.</li>
+<li data-lang="fr"><strong>Mises et pot plus lisibles.</strong> Les jetons engagés par chaque joueur au tour d’enchères en cours s’affichent en pile, avec leur montant. Au centre, un libellé indique le montant total du pot. Le replay reprend cet affichage avec des libellés en anglais, en français et en espagnol.</li>
+<li data-lang="en"><strong>Easier-to-follow actions:</strong> player action badges stay visible briefly after each action. Their display time adjusts to your selected game speed, helping you follow fast play without slowing the game down.</li>
+<li data-lang="fr"><strong>Actions plus faciles à suivre.</strong> Les badges restent brièvement à l’écran après chaque action. La durée d’affichage s’ajuste à la vitesse choisie pour que les parties rapides restent lisibles sans ralentir le jeu.</li>
+<li data-lang="en"><strong>More accurate hand replays:</strong> newly saved hands more reliably reproduce pots, bets, remaining chips, community cards, and whether players have folded or gone all-in, through to the final pot payouts. This includes blinds paid with fewer chips than required and boards dealt after players go all-in. Older hand histories remain supported.</li>
+<li data-lang="fr"><strong>Replay plus fidèle.</strong> Sur les nouvelles mains enregistrées, le replay restitue mieux les pots, les mises, les stacks, le board et l’état des joueurs couchés ou à tapis jusqu’au partage des gains. Il tient notamment compte des blinds payées avec un stack insuffisant et des cartes distribuées après les mises à tapis. Les anciens historiques restent compatibles.</li>
+<li data-lang="en"><strong>Replay layout:</strong> improved controls, player placement, and chip-stack positioning on small screens and in compact desktop windows.</li>
+<li data-lang="fr"><strong>Présentation du replay.</strong> Les commandes, les places des joueurs et les piles de jetons s’affichent mieux sur les petits écrans et dans les petites fenêtres sur ordinateur.</li>
+<li data-lang="en"><strong>More accurate pot odds:</strong> bots better weigh the extra chips needed to call against the pot they can actually win, including short all-in calls, side pots, and chips no opponent has matched. Analysis of past actions also uses the amount needed to call at the time of each decision.</li>
+<li data-lang="fr"><strong>Cote du pot plus précise.</strong> Les bots comparent mieux le montant à payer au pot qu’ils peuvent réellement gagner, même avec un call à tapis pour un montant inférieur à la mise, des pots secondaires ou des mises non suivies. L’analyse des actions passées tient elle aussi compte du montant à payer au moment de chaque décision.</li>
+<li data-lang="en"><strong>Better adaptation to opponents:</strong> all bot personalities take opponents' playing tendencies into account more consistently after the flop, better identify who is driving the betting, and remain more cautious in pots with several players. Calls with draws and semi-bluffs better reflect the bot's own chances of improving, the price to continue, and the community cards.</li>
+<li data-lang="fr"><strong>Meilleure adaptation aux adversaires.</strong> Tous les profils tiennent davantage compte des tendances adverses postflop, repèrent mieux qui a pris l’initiative et jouent plus prudemment dans les pots multiway. Leurs calls avec un tirage et leurs semi-bluffs tiennent mieux compte de leurs outs, de la cote du pot et du board.</li>
+<li data-lang="en"><strong>More cautious turn play:</strong> when an opponent check-raises the flop and keeps betting on a turn that makes a flush possible, bots defend one-pair hands more cautiously if they have no flush draw of their own.</li>
+<li data-lang="fr"><strong>Plus de prudence au turn.</strong> Face à un adversaire qui check-raise le flop puis mise sur un turn qui fait rentrer une couleur, les bots défendent plus prudemment une paire sans tirage couleur.</li>
+<li data-lang="en"><strong>More disciplined river play:</strong> after betting for value and facing a raise, bots avoid unnecessary reraises unless they hold the best possible hand. They also more often check back vulnerable one-pair hands after strong aggression on the flop and turn, rather than trying to get a little extra value.</li>
+<li data-lang="fr"><strong>Plus de discipline à la river.</strong> Quand un adversaire relance leur mise de value, les bots évitent les surrelances inutiles sans les nuts. Après une forte agression au flop et au turn, ils checkent aussi plus souvent en position avec une paire fragile au lieu de tenter une mise pour se faire payer par moins bien.</li>
+<li data-lang="en"><strong>Readable desktop buttons:</strong> bet, raise, call, and all-in button text now adjusts in size, with amounts moved to a second line when needed to keep labels from being cut off.</li>
+<li data-lang="fr"><strong>Boutons plus lisibles sur ordinateur.</strong> Le texte de « Miser », « Relancer », « Suivre » et « Tapis » s’ajuste à la place disponible. Le montant passe sur une seconde ligne si nécessaire.</li>
+<li data-lang="en"><strong>Android release preparation:</strong> creating Android installation files now limits memory spikes on computers with many processor cores.</li>
+<li data-lang="fr"><strong>Préparation des versions Android.</strong> La création des fichiers d’installation limite les pics de mémoire sur les machines équipées de nombreux cœurs de processeur.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.7.5</span>
+<span class="release-date" data-lang="en">2026-11-07</span>
+<span class="release-date" data-lang="fr">2026-11-07</span>
+</div>
+<ul>
+<li data-lang="en"><strong>Poker rules:</strong> enforced No-Limit Texas Hold'em betting legality for opening bets, minimum raises, incomplete all-ins, player-relative reopening rights, action order, and out-of-turn action rejection.</li>
+<li data-lang="fr"><strong>Règles de mise.</strong> Le Texas Hold’em No-Limit applique strictement les règles sur les mises d’ouverture, les relances minimales et les tapis incomplets. Le moteur vérifie pour chaque joueur si les enchères sont rouvertes, respecte l’ordre de parole et rejette les actions hors tour.</li>
+<li data-lang="en"><strong>Betting and settlement fixes:</strong> corrected blind progression, legal wager limits, checked chip arithmetic, unmatched contributions, and main/side-pot settlement across supported 2–9 player tables.</li>
+<li data-lang="fr"><strong>Mises et partage des pots.</strong> Correction de la progression des blinds et des limites de mise. Les calculs de jetons, les contributions non suivies et la répartition du pot principal et des pots secondaires sont vérifiés sur les tables de 2 à 9 joueurs.</li>
+<li data-lang="en"><strong>Engine stability:</strong> fixed an out-of-bounds memory access when generating showdown summaries for five-high (A-2-3-4-5) straights and straight flushes.</li>
+<li data-lang="fr"><strong>Stabilité du moteur.</strong> Correction d’un accès mémoire hors limites lors de la génération du résumé du showdown pour les quintes et quintes flush hauteur cinq (A-2-3-4-5).</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.7.4</span>
+<span class="release-date" data-lang="en">2026-10-21</span>
+<span class="release-date" data-lang="fr">2026-10-21</span>
+</div>
+<ul>
+<li data-lang="en"><strong>Minimal usage telemetry</strong> is now enabled across all distribution channels: Google Play, Microsoft Store, and the direct Windows installer. It sends only a limited set of usage milestones, with no persistent user or installation identifier and no poker data such as cards, hand histories, decisions, statistics, or results. See the <a href="privacy.html">Privacy Policy</a> for details.</li>
+<li data-lang="fr">Une <strong>télémétrie d’usage minimale</strong> est activée dans cette version sur Google Play, Microsoft Store et l’édition Windows autonome. Elle couvre un nombre limité d’événements d’usage, sans identifiant persistant d’utilisateur ou d’installation. Elle n’inclut ni les cartes, ni les historiques de mains, ni les décisions, ni les statistiques de poker, ni les résultats. Voir la <a href="privacy.html">politique de confidentialité</a>.</li>
+<li data-lang="en">Hidden Profiles mode now uses stable randomized avatar colors and more compact stack badges, making opponents easier to distinguish while keeping their identities concealed.</li>
+<li data-lang="fr">En mode « Profils cachés », les avatars utilisent des couleurs tirées au hasard qui restent stables. Le montant du stack s’affiche de façon plus compacte. Vous distinguez mieux les adversaires sans voir leur nom ni leur profil.</li>
+<li data-lang="en">SparringPoker is now published for Windows through the Microsoft Store.</li>
+<li data-lang="fr">L’édition Windows de SparringPoker est désormais disponible sur le Microsoft Store.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.7.2</span>
+<span class="release-date" data-lang="en">2026-10-06</span>
+<span class="release-date" data-lang="fr">2026-10-06</span>
+</div>
+<ul>
+<li data-lang="en"><strong>Improved Progress Tracking:</strong> Coaching now evaluates your progress using sample sizes tailored to each statistic, such as total hands, 3-bet opportunities, blind-defense situations, flops and turns reached, and other relevant poker events. This makes comparisons between periods more meaningful and prevents conclusions from being drawn when a statistic is based on too little data. The interface also clearly shows when more observations are needed before a reliable comparison can be made.</li>
+<li data-lang="fr"><strong>Suivi des progrès.</strong> Le coaching utilise un échantillon adapté à chaque statistique, par exemple le nombre de mains, les occasions de 3-bet, les situations de défense des blinds ou le nombre de flops et de turns atteints. Les comparaisons entre périodes deviennent plus fiables. L’interface indique quand il manque encore des observations pour conclure.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.7.1</span>
+<span class="release-date" data-lang="en">2026-09-29</span>
+<span class="release-date" data-lang="fr">2026-09-29</span>
+</div>
+<ul>
+<li data-lang="en">Improved Heads-Up gameplay for Tight and Ultra-Tight bots, with smarter preflop, draw, bluff, and river decisions.</li>
+<li data-lang="fr">Les bots Tight et Ultra-Tight jouent mieux en Heads-Up. Les ajustements portent notamment sur le préflop, les tirages, les bluffs et le jeu à la river.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.7.0</span>
+<span class="release-date">2026-09-22</span>
+</div>
+<ul>
+<li data-lang="en"><strong>Progress Tracking:</strong> compare recent play with earlier periods to see how your game is changing over time and identify the next area that deserves attention.</li>
+<li data-lang="fr"><strong>Suivi des progrès.</strong> Comparez vos mains récentes aux précédentes pour repérer les changements et choisir les points à travailler ensuite.</li>
+<li data-lang="en"><strong>Opponent Reading:</strong> practice inferring how opponents play without seeing their strategic profile up front; reveal it when you are ready to check your read.</li>
+<li data-lang="fr"><strong>Lecture des adversaires.</strong> En mode « Profils cachés », faites-vous une idée de leur style à partir de leur jeu, puis révélez leur profil pour vérifier votre lecture.</li>
+<li data-lang="en">Both new training features are available during the full-feature 300-hand trial and remain part of the complete Premium training toolkit afterwards.</li>
+<li data-lang="fr">Ces deux outils sont disponibles pendant les 300 premières mains, puis avec Premium.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.6.4</span>
+<span class="release-date">2026-09-15</span>
+</div>
+<ul>
+<li data-lang="en">New replay coaching feature: <strong>"AI review of my decisions"</strong> prepares the selected hand for analysis by ChatGPT, Claude, or another AI service. The generated prompt reviews only the human player's voluntary decisions and includes the table context and observed opponent statistics that were available when the hand began.</li>
+<li data-lang="fr">Dans le replay, la nouvelle commande <strong>« Analyse IA de mes décisions »</strong> prépare un prompt pour ChatGPT, Claude ou un autre service d’IA. Il porte sur les décisions volontaires du joueur humain et contient le contexte de la table et les statistiques adverses disponibles au début de la main.</li>
+<li data-lang="en">AI review prompts are hindsight-safe: each decision is presented without later actions, future board cards, opponent hole cards, winners, results, or ending stacks. Desktop copies the prompt to the clipboard; Android can open ChatGPT or Claude directly and falls back to the standard share chooser. The complete/debug hand export remains available separately.</li>
+<li data-lang="fr">Pour chaque décision, le prompt masque les actions suivantes, les cartes à venir du board, les cartes adverses, les gagnants, le résultat et les stacks de fin de main. Sur ordinateur, il est copié dans le presse-papiers. Sur Android, vous pouvez ouvrir directement ChatGPT ou Claude, ou passer par le menu de partage standard si nécessaire. L’export complet de la main pour le débogage reste disponible à part.</li>
+<li data-lang="en">Gameplay: extensively recalibrated preflop play. Bots now use corrected, monotonic hand-ranking tables and the live player count, with more realistic early-position opens, blind-vs-blind play, big-blind defense, 3-bet/4-bet responses, cold-calls, and emergency short-stack jams.</li>
+<li data-lang="fr">Recalibrage préflop. Les bots utilisent des classements de mains corrigés, sans inversion de rang, et tiennent compte du nombre réel de joueurs. Les ouvertures en début de parole, le jeu blind contre blind, la défense de grosse blind, les réponses aux 3-bets et 4-bets, les cold calls et les tapis avec un stack très court sont plus réalistes.</li>
+<li data-lang="en">Gameplay: improved draw decisions across flop and turn. Bots now distinguish hero-specific outs from board-only improvements, use pot and implied odds in deep-stack spots, continue strong draws against multi-raise pressure when correctly priced, and fold weak or unprofitable draws.</li>
+<li data-lang="fr">Meilleur jeu des tirages au flop et au turn. Les bots distinguent leurs propres outs des améliorations dues au seul board. Ils tiennent compte de la cote du pot et de la cote implicite avec des stacks profonds. Face à plusieurs relances, ils continuent avec un bon tirage si le prix le justifie et foldent les tirages faibles ou trop chers.</li>
+<li data-lang="en">Gameplay: refined postflop discipline. Bots suppress pure-air continuation bets in multiway pots, fold out-of-position air without adequate odds, handle one-pair hands under repeated aggression more accurately, avoid unnecessary low-SPR pot control with overpairs, and defend made hands and full houses against small river bets without bypassing stack-off protections.</li>
+<li data-lang="fr">Ajustements postflop. Les bots évitent les c-bets en bluff sans jeu ni tirage dans les pots multiway et foldent plus souvent hors de position sans main ni cotes suffisantes. Ils défendent mieux leurs paires face à une agression répétée, évitent le pot control inutile avec une overpaire à faible SPR et défendent leurs mains faites, dont les fulls, face aux petites mises river sans contourner les règles qui évitent les tapis injustifiés.</li>
+<li data-lang="en">Engine fix: all-in hands now deal the complete board before showdown even when an exact-stack blind, bet, or raise consumes the player's remaining chips.</li>
+<li data-lang="fr">Dans les coups à tapis, toutes les cartes du board sont distribuées avant le showdown, y compris si une blind, une mise ou une relance du montant exact du stack prend les derniers jetons d’un joueur.</li>
+<li data-lang="en">Engine fix: players can no longer make an unmatched raise or aggressive all-in when every opponent is already all-in; legal calls, folds, and short all-in calls remain available.</li>
+<li data-lang="fr">Quand tous les adversaires sont à tapis, il n’est plus possible de relancer ou de pousser un tapis que personne ne peut suivre. Les calls, les folds et les calls à tapis incomplets restent possibles si les règles l’autorisent.</li>
+<li data-lang="en">Statistics fix: corrected incremental VPIP/PFR tracking, direct responses to 3-bets (fold/call/4-bet), and persistence of showdowns reached through automatic all-in runouts.</li>
+<li data-lang="fr">Correction du suivi du VPIP et du PFR au fil des mains, des réponses directes aux 3-bets (fold, call ou 4-bet) et de l’enregistrement des showdowns après distribution automatique du board lors d’un tapis.</li>
+<li data-lang="en">Coaching accuracy: aggression factor now reflects postflop actions with its own reliability sample, and aggregate tendencies that require hand-level context are shown as <strong>review</strong> items rather than definitive leaks.</li>
+<li data-lang="fr">Le facteur d’agression reflète les actions postflop et dispose de son propre échantillon de fiabilité. Une tendance statistique qui nécessite de revoir les mains une à une est signalée comme un point <strong>à vérifier</strong>.</li>
+<li data-lang="en">Bot calibration was accepted after two independent production runs of 840,000 hands each across all Full Ring, Short Handed, and Heads-Up strategy slots, with all reconciliation and strategy gates passing.</li>
+<li data-lang="fr">Calibrage validé lors de deux simulations de production indépendantes de 840 000 mains chacune, sur toutes les combinaisons de profils et de formats Full Ring, Short Handed et Heads-Up. Tous les contrôles de rapprochement des résultats et de stratégie ont été validés.</li>
+<li data-lang="en">Translations: completed French and Spanish text for AI decision review and the refined coaching feedback.</li>
+<li data-lang="fr">Les textes de l’analyse IA et les conseils de coaching retravaillés sont disponibles en français et en espagnol.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.6.2</span>
+<span class="release-date">2026-08-21</span>
+</div>
+<ul>
+<li data-lang="en">New "How to improve" coach: your statistics are turned into clear, prioritized advice on
+        what to fix next. Each coaching area is shown as an actionable leak, positive reinforcement when you play it
+        well, or a preview of what will be assessed once you've played enough hands.</li>
+<li data-lang="fr">Le nouvel écran « Comment progresser » s’appuie sur vos statistiques pour vous aider à choisir une priorité. Pour chaque domaine, il présente un leak à travailler, un point fort ou un aperçu de ce qui pourra être évalué après davantage de mains.</li>
+<li data-lang="en">Redesigned statistics: tap any stat for a plain-language explanation, with per-stat sample
+        sizes and reliability indicators so you know when a stat is backed by enough hands to trust.</li>
+<li data-lang="fr">Touchez une statistique pour lire son explication. La taille de l’échantillon et les indicateurs de fiabilité vous aident à voir si vous disposez d’assez de données.</li>
+<li data-lang="en">Engine: reworked blind progression to give each game mode a more distinct pacing and
+        behavior.</li>
+<li data-lang="fr">La progression des blinds a été revue pour donner un rythme distinct à chaque mode de jeu.</li>
+<li data-lang="en">Gameplay fixes: the Tight bot now folds a flop check-raise with top pair / weak kicker,
+        checks the turn after the flush completes and the board pairs, and folds a turn all-in with weak two pair on a
+        flush/paired board instead of stacking off.</li>
+<li data-lang="fr">Le bot Tight folde désormais top paire avec un kicker faible face à un check-raise au flop. Il checke le turn quand la couleur rentre et que le board se paire, et folde deux petites paires face à un tapis au turn sur ce type de board.</li>
+<li data-lang="en">UI: folded players are now more clearly dimmed (including their name and stack badge), making
+        the active players easier to follow.</li>
+<li data-lang="fr">Les joueurs couchés, leurs noms et leurs stacks sont davantage estompés pour faire ressortir les joueurs encore dans le coup.</li>
+<li data-lang="en">Fix: exported hand history now includes the full hand number instead of only the current
+        session's count.</li>
+<li data-lang="fr">L’export de l’historique indique le numéro complet de la main, au lieu du compteur de la session en cours.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.5.0</span>
+<span class="release-date">2026-07-04</span>
+</div>
+<ul>
+<li data-lang="en">Major AI improvement: Enhanced player profiling and range estimation system. Bots now
+        more accurately narrow opponent ranges based on player tendencies (tight/loose/aggressive/passive), multi-street
+        betting patterns, and confidence scoring. This significantly improves decision-making accuracy, especially
+        against tight players showing passive resistance.</li>
+<li data-lang="fr">Les bots affinent leur lecture des ranges adverses selon le profil observé (serré, large, agressif ou passif), les mises sur plusieurs streets et le degré de confiance dans ces indices. Ils prennent notamment de meilleures décisions contre les joueurs serrés qui restent dans le coup sans prendre l’initiative.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.4.5</span>
+<span class="release-date">2026-06-25</span>
+</div>
+<ul>
+<li data-lang="en">Android: fixed statistics export file corruption when overwriting existing files.</li>
+<li data-lang="fr">Sur Android, remplacer un fichier de statistiques existant ne corrompt plus l’export.</li>
+<li data-lang="en">Multiple bot decision-making improvements: better handling of micro all-ins, full houses on
+        paired boards, position-aware 3-bet defense, and multi-street aggression patterns.</li>
+<li data-lang="fr">Meilleure gestion des très petits tapis, des fulls sur board pairé, de la défense face aux 3-bets selon la position et de l’agression sur plusieurs streets.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.4.4</span>
+<span class="release-date">2026-06-15</span>
+</div>
+<ul>
+<li data-lang="en">Gameplay fix: early-position bots (UTG, Middle) now correctly fold weak off-suit broadways
+        (KTo, QTo, JTo) when facing a 3-bet from late position. The 3-bet defense multiplier was reduced from ×0.85 to
+        ×0.35, bringing the calling range down to ~10% (88+, ATs+, KJs+, AJo+) to avoid dominated spots.</li>
+<li data-lang="fr">En début de parole (UTG, Middle), les bots foldent les broadways offsuit faibles (KTo, QTo, JTo) face à un 3-bet venu de position tardive. Le multiplicateur de défense passe de ×0,85 à ×0,35 et ramène la range de call à environ 10 % (88+, ATs+, KJs+, AJo+) pour éviter les mains dominées.</li>
+<li data-lang="en">Gameplay fix: early-position bots now correctly handle multiway 3-bet pots (3-bet plus
+        cold-caller). The cold-caller guard applies an additional ×0.85 tightening on top of the early-position penalty,
+        preventing incorrect calls with hands like A8s in squeeze situations while still allowing the call when the
+        3-bettor is a known wide aggressor.</li>
+<li data-lang="fr">En début de parole, les bots tiennent mieux compte du cold caller dans les pots 3-bet multiway. Un coefficient supplémentaire de ×0,85 resserre la range en plus de l’ajustement de position. Cela évite de payer un squeeze avec une main comme A8s tout en laissant la possibilité de call face à un 3-betteur connu pour jouer large.</li>
+<li data-lang="en">Gameplay fix: Cutoff now correctly folds weak suited one-gappers (57s, 86s) when facing a 3-bet from the Button while out of position. The same ×0.35 positional tightening now applies to CO vs BTN 3-bet defense.</li>
+<li data-lang="fr">Au cutoff, les bots foldent les suited one-gappers faibles (57s, 86s) face à un 3-bet du bouton, lorsqu’ils sont hors de position. Le même coefficient de ×0,35 s’applique désormais à la défense du CO face au BTN.</li>
+<li data-lang="en">Gameplay fix: bots now use texture-aware raise sizing on the turn. Wet boards (flush/straight
+        draws present) trigger pot-sized raises to deny draws correct odds; dry boards use 2.5× the bet. This replaces
+        the old flat 60% pot sizing that was giving opponents profitable draw calls.</li>
+<li data-lang="fr">Au turn, la taille de relance dépend du board. Sur un board riche en tirages couleur ou quinte, les bots relancent à hauteur du pot pour couper la cote des tirages. Sur un board sec, ils relancent à 2,5 fois la mise. L’ancienne taille fixe de 60 % du pot laissait trop souvent une cote favorable.</li>
+<li data-lang="en">Gameplay fix: bots no longer make thin value-raises on the river when a flush completes and
+        they don't hold it. The range evaluator was underweighting flush-completing hands, inflating win equity to ~90%
+        and causing incorrect raises with hands like two pair or trips on 3-flush boards.</li>
+<li data-lang="fr">À la river, les bots ne font plus de relance pour thin value sans couleur quand un tirage couleur rentre. L’estimateur sous-évaluait les couleurs dans la range adverse et gonflait l’équité jusqu’à environ 90 %. Deux paires ou un brelan pouvaient ainsi relancer à tort sur un board à trois cartes de la même couleur.</li>
+<li data-lang="en">Gameplay fix: bots with strong semi-bluff equity (e.g. AcKc on dry boards in 3-bet pots) now
+        c-bet deterministically in position instead of checking randomly. A new semi-bluff guard ensures hands with real
+        equity always c-bet, while pure air retains standard frequency-based bluffing.</li>
+<li data-lang="fr">En position, les bots font désormais systématiquement un c-bet quand leur main a une forte équité de semi-bluff, comme AcKc sur un board sec dans un pot 3-bet. Sans main ni tirage, ils continuent à bluffer selon leurs fréquences habituelles.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.4.3</span>
+<span class="release-date">2026-06-13</span>
+</div>
+<ul>
+<li data-lang="en">Gameplay fix: bots (Loose, Maniac) no longer make thin value bets on the river when the turn
+        was checked through. Bets with borderline range equity (50–65 %) are now correctly suppressed in those spots.
+      </li>
+<li data-lang="fr">Après un turn checké par tous les joueurs, Loose et Maniac ne tentent plus de thin value à la river dans les situations où l’équité de leur range est limite (50 à 65 %).</li>
+<li data-lang="en">Gameplay fix: bots in position with strong range equity (≥ 70 %) now bet the turn
+        deterministically, eliminating inconsistent aggression in clearly profitable spots.</li>
+<li data-lang="fr">En position, les bots misent désormais systématiquement au turn quand leur range atteint au moins 70 % d’équité.</li>
+<li data-lang="en">Gameplay fix: two pair on a paired board no longer triggers pot-control on the turn — two pair
+        is a strong made hand that bets for value and protection.</li>
+<li data-lang="fr">Au turn, les bots ne ralentissent plus avec deux paires sur un board pairé dans les situations visées. Ils misent pour value et pour protéger leur main.</li>
+<li data-lang="en">Gameplay fix: added a pot-odds floor to postflop calling thresholds, preventing stacked exploit
+        discounts from collapsing call thresholds to near-zero.</li>
+<li data-lang="fr">Ajout d’un seuil minimal de call postflop fondé sur la cote du pot. Les ajustements cumulés ne peuvent plus ramener le seuil à presque zéro.</li>
+<li data-lang="en">UI fix: fixed a bug where player widgets could appear duplicated when restarting a game
+        session from the table screen.</li>
+<li data-lang="fr">Les éléments d’interface des joueurs ne s’affichent plus en double quand on relance une partie depuis la table.</li>
+<li data-lang="en">UI: statistics reliability gauge label clarified to "Reliable for preflop stats".</li>
+<li data-lang="fr">La jauge de fiabilité affiche désormais « Fiable pour les stats préflop ».</li>
+<li data-lang="en">Mobile: the back-swipe gesture on the poker table now only triggers when the swipe starts
+        within the left edge of the screen (15 % strip), matching the standard Android back-gesture. Random horizontal
+        drags elsewhere on the table no longer accidentally exit the current game.</li>
+<li data-lang="fr">Sur la table, le geste de retour ne se déclenche que si le balayage part des 15 % les plus à gauche de l’écran, comme pour le geste de retour d’Android. Un glissement horizontal ailleurs ne ferme plus la partie par erreur.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.4.2</span>
+<span class="release-date">2026-06-07</span>
+</div>
+<ul>
+<li data-lang="en">Gameplay fix: bots with short stacks (≤ 5 BB) now correctly shove all-in preflop instead of
+        making an undersized raise that leaves an incoherent stack behind.</li>
+<li data-lang="fr">Avec un stack de 5 BB ou moins, les bots font désormais tapis préflop dans les situations visées, au lieu de relancer trop petit et de laisser quelques jetons derrière.</li>
+<li data-lang="en">Gameplay fix: UltraTight bot no longer calls the turn with a single pair on a three-flush board
+        when the opponent’s estimated range is flush-heavy; it folds correctly when range equity falls below threshold.
+      </li>
+<li data-lang="fr">L’Ultra-Tight ne paie plus au turn avec une seule paire sur un board à trois cartes de même couleur quand la range adverse contient beaucoup de couleurs. Il folde si son équité passe sous le seuil.</li>
+<li data-lang="en">Gameplay fix: UltraTight bot no longer bets the river for thin value when its range equity is
+        below 60%; it checks behind in those spots.</li>
+<li data-lang="fr">À la river, l’Ultra-Tight checke en position au lieu de tenter une mise pour se faire payer par moins bien si l’équité de sa range est inférieure à 60 %.</li>
+<li data-lang="en">Mobile: swipe left or right anywhere on the poker table or replay screen to go back to the
+        previous screen.</li>
+<li data-lang="fr">Sur mobile, balayez vers la gauche ou la droite où que vous soyez sur la table ou dans le replay pour revenir à l’écran précédent.</li>
+<li data-lang="en">Mobile: the replay screen now shows a prominent “Share to AI” button to send any hand directly
+        to your AI assistant for analysis.</li>
+<li data-lang="fr">Sur mobile, le bouton « Analyser avec l’IA » permet de partager une main depuis le replay avec votre assistant IA.</li>
+<li data-lang="en">Mobile: the app now checks for new versions and shows a banner with a direct link to the Play
+        Store when an update is available.</li>
+<li data-lang="fr">Sur mobile, l’application vérifie si une mise à jour est disponible. Si c’est le cas, une bannière donne accès au Play Store.</li>
+<li data-lang="en">UI on the Replay hand: opponent names and chip counts are now correctly visible at the top of
+        the replay screen on
+        all phone screen sizes.</li>
+<li data-lang="fr">Dans le replay, les noms et les stacks des adversaires s’affichent correctement en haut de l’écran, quelle que soit la taille du téléphone.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.4.1</span>
+<span class="release-date">2026-06-02</span>
+</div>
+<ul>
+<li data-lang="en">Bug fix: the Loose bot no longer incorrectly folds premium hands (AKo, AQo) against a 3-bet. An
+        extra range-tightening pass on top of the correct MDF calculation was causing those hands to fall outside both
+        the call and 4-bet ranges and fold by default.</li>
+<li data-lang="fr">Le bot Loose ne folde plus à tort AKo ou AQo face à un 3-bet. Un resserrement supplémentaire après le calcul de la fréquence minimale de défense (MDF) retirait ces mains des ranges de call et de 4-bet.</li>
+<li data-lang="en">Misc UI improvements.</li>
+<li data-lang="fr">Diverses améliorations de l’interface.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.4.0</span>
+<span class="release-date">2026-05-27</span>
+</div>
+<ul>
+<li data-lang="en">Bot statistics screen: Import / Export buttons are now always visible at the top of the
+        overlay, directly accessible on phone without scrolling.</li>
+<li data-lang="fr">Les commandes d’import et d’export restent visibles en haut de l’écran de statistiques des bots, même sur téléphone, sans avoir à faire défiler l’écran.</li>
+<li data-lang="en">Bot statistics screen: the player profile label and all leak detector insight comments are now
+        fully translated in French and Spanish.</li>
+<li data-lang="fr">L’écran de statistiques des bots affiche désormais en français et en espagnol le libellé du profil et tous les commentaires du détecteur de leaks.</li>
+<li data-lang="en">Bot calibration: fixed an over-calling tendency for the Loose bot in Heads-Up — tightened turn
+        and river calling thresholds to eliminate the chip-bleed at showdown.</li>
+<li data-lang="fr">En Heads-Up, le bot Loose payait trop souvent au turn et à la river. Nous avons resserré ses seuils de call pour corriger les pertes observées au showdown.</li>
+<li data-lang="en">Bot statistics regenerated from scratch across all twelve gamestyle × format slots.</li>
+<li data-lang="fr">Les statistiques des bots ont été recalculées depuis zéro pour les douze combinaisons de style et de format.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.3.1</span>
+<span class="release-date">2026-05-14</span>
+</div>
+<ul>
+<li data-lang="en">Further bot calibration refinements, validated across a full-power seeding (~500,000 hands per
+        gamestyle). All gamestyles remain clean against the in-game leak detector on every table format.</li>
+<li data-lang="fr">Nouveaux ajustements du calibrage, validés sur un cycle complet d’environ 500 000 mains par style. Le détecteur de leaks intégré n’a relevé aucun leak pour les profils évalués dans les formats de table testés.</li>
+<li data-lang="en">Fixed a turn check-raise exploit on Full Ring: the Loose bot was building large pots with
+        medium-strength hands on draw-heavy boards and losing them at showdown.</li>
+<li data-lang="fr">En Full Ring, le bot Loose ne fait plus grossir le pot à tort par un check-raise au turn avec une main moyenne sur un board riche en tirages, une ligne qui lui coûtait des jetons au showdown.</li>
+<li data-lang="en">Fixed a preflop scenario: UTG now correctly folds A8s to a 3-bet when a cold-caller is present
+        on Short Handed tables.</li>
+<li data-lang="fr">En Short Handed, le bot en UTG folde désormais A8s face à un 3-bet lorsqu’un autre joueur a cold call.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.3.0</span>
+<span class="release-date">2026-05-09</span>
+</div>
+<ul>
+<li data-lang="en">Bot calibration cycle complete. All four gamestyles (Ultra-Tight, Tight, Loose, Maniac) are now
+        clean against the in-game leak detector on every table format.</li>
+<li data-lang="fr">Fin du cycle de calibrage. Le détecteur de leaks intégré n’a relevé aucun leak chez les quatre profils testés (Ultra-Tight, Tight, Loose et Maniac), quel que soit le format de table testé.</li>
+<li data-lang="en">Fixed bots over-folding to 3-bets and Maniac over-c-betting the flop.</li>
+<li data-lang="fr">Les bots foldaient trop souvent face aux 3-bets et le Maniac faisait trop de c-bets au flop. Ces fréquences ont été corrigées.</li>
+<li data-lang="en">Heads-Up big-blind defence improved.</li>
+<li data-lang="fr">Amélioration de la défense de grosse blind en Heads-Up.</li>
+<li data-lang="en">Validated across three full-power seedings (~500,000 hands per gamestyle).</li>
+<li data-lang="fr">Validation sur trois cycles complets d’environ 500 000 mains par style.</li>
+<li data-lang="en">Stability fix in the range estimator.</li>
+<li data-lang="fr">Correction d’un problème de stabilité dans l’estimateur de ranges.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.2.6</span>
+<span class="release-date">2026-04-29</span>
+</div>
+<ul>
+<li data-lang="en">Major bot rebalancing across all table formats. Bot vs bot statistics regenerated from millions
+        of simulated hands.</li>
+<li data-lang="fr">Rééquilibrage des bots sur tous les formats de table. Les statistiques des confrontations entre bots ont été recalculées à partir de millions de mains simulées.</li>
+<li data-lang="en">Fixed two long-standing exploitable leaks: the Loose bot was bleeding chips on Short Handed
+        tables, and the Maniac bot was bleeding on both Full Ring and Short Handed.</li>
+<li data-lang="fr">Correction de deux leaks observés dans la durée. Le Loose perdait des jetons en Short Handed et le Maniac en Full Ring comme en Short Handed.</li>
+<li data-lang="en">All four gamestyles now play their archetype competitively without a structural exploit on any
+        table format.</li>
+<li data-lang="fr">Les quatre profils conservent leurs styles distincts et les tests de calibrage n’ont plus relevé de faiblesse structurelle dans les formats testés.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.2.5</span>
+<span class="release-date">2026-04-27</span>
+</div>
+<ul>
+<li data-lang="en">Smarter bot decisions when stacks get short (going all-in if the raise amount would pot-commit
+        the player).</li>
+<li data-lang="fr">Avec un stack court, les bots vont désormais à tapis lorsqu’une relance engagerait déjà leur stack.</li>
+<li data-lang="en">Improved defense ranges versus oversized opening raises.</li>
+<li data-lang="fr">Amélioration des ranges de défense face aux ouvertures surdimensionnées.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.2.4</span>
+<span class="release-date">2026-04-25</span>
+</div>
+<ul>
+<li data-lang="en">Added rolling window (25 hands) for replay.</li>
+<li data-lang="fr">Le replay conserve une fenêtre glissante de 25 mains.</li>
+<li data-lang="en">Gameplay fixes.</li>
+<li data-lang="fr">Correctifs de jeu.</li>
+</ul>
+</div>
+<div class="release">
+<div class="release-header">
+<span class="release-version">v1.2.3</span>
+<span class="release-date">2026-04-10</span>
+</div>
+<ul>
+<li data-lang="en">First published release.</li>
+<li data-lang="fr">Première version publique.</li>
+</ul>
+</div></div></main>

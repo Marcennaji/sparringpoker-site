@@ -1,0 +1,11 @@
+# Local development tooling is kept in Git and excluded from the Pages artifact.
+exclude:
+  - scripts/
+  # Preserve the Pages default when supplying a custom exclusion list.
+  - CNAME
+  # Keep the existing raw Keyword Planner exports out of the website artifact.
+  - docs/google_keywords_en.csv
+  - docs/google_keywords_fr.csv
+  - docs/SEO_ROADMAP.md
+  - docs/SEO_METRICS.md
+  - AUDIT_LOCALISATION_FR_2026-12-14.md

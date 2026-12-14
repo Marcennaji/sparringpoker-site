@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 from urllib.error import HTTPError
-from urllib.parse import quote, urlsplit, urlunsplit
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
@@ -33,6 +33,11 @@ RESPONSE_MESSAGES = {
 }
 
 
+def is_development_path(path):
+    parts = path.split("/")
+    return parts[0].lower() in NON_SITE_DIRS or any(part.startswith((".", "_")) for part in parts)
+
+
 def site_url(url):
     """Validate a URL and normalize its scheme, host and empty path."""
     if re.search(r"[^A-Za-z0-9._~:/?@!$&'()*+,;=%-]|%(?![0-9A-Fa-f]{2})", url):
@@ -40,6 +45,9 @@ def site_url(url):
     parts = urlsplit(url)
     if parts.scheme not in {"http", "https"} or parts.netloc.lower() != HOST:
         raise ValueError(f"Expected an absolute URL on {HOST}: {url!r}")
+    path = unquote(parts.path).replace("\\", "/").lstrip("/")
+    if is_development_path(path):
+        raise ValueError(f"Development URL cannot be submitted: {url!r}")
     return urlunsplit((parts.scheme, HOST, parts.path or "/", parts.query, ""))
 
 
@@ -97,7 +105,7 @@ def changed_urls(root, reference):
         for path in paths:
             parts = path.split("/")
             top = parts[0].lower()
-            if top in NON_SITE_DIRS or any(part.startswith((".", "_")) for part in parts):
+            if is_development_path(path):
                 continue
             extension = PurePosixPath(path).suffix.lower()
             if top == "assets" and extension in {".html", ".md", ".rst", ".txt"}:

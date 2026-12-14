@@ -92,6 +92,42 @@ class IndexNowTests(unittest.TestCase):
                 self.assertIn("Error", stderr)
                 opener.assert_not_called()
 
+    def test_development_urls_are_rejected_in_explicit_and_sitemap_modes(self):
+        for path in ("/_site_src/pages/index.html", "/%5fsite_src/pages/index.html",
+                     "/%64ocs/SEO_METRICS.html", "/%2fscripts%2findexnow.py", "/fr/%2e%2e/docs/page.html",
+                     "/tests/test_example.html", "/fr/.preview/index.html"):
+            url = indexnow.ORIGIN + path
+            with self.subTest(path=path), patch.object(indexnow, "submit") as submit:
+                status, _, error = self.run_cli("--url", url, "--dry-run")
+                self.assertEqual(status, 1)
+                self.assertIn("Development URL", error)
+                (self.root / "sitemap.xml").write_text(
+                    f'<urlset xmlns="{indexnow.SITEMAP_NAMESPACE["sm"]}"><url><loc>{url}</loc></url></urlset>',
+                    encoding="utf-8",
+                )
+                status, _, error = self.run_cli("--all", "--dry-run")
+                self.assertEqual(status, 1)
+                self.assertIn("Development URL", error)
+                submit.assert_not_called()
+
+    def test_localized_article_and_former_public_routes_in_dry_run(self):
+        diff = ("A\0articles/new-article.html\0A\0fr/articles/new-article.html\0"
+                "A\0_site_src/pages/articles/new-article.html\0D\0fr/articles/deleted.html\0"
+                "R100\0fr/articles/old.html\0fr/articles/renamed.html\0M\0assets/site.css\0").encode()
+        with patch.object(indexnow, "git", side_effect=[b"a" * 40 + b"\n", diff]), patch.object(indexnow, "submit") as submit:
+            status, stdout, error = self.run_cli("--since", "HEAD~1", "--dry-run")
+            self.assertEqual(status, 0)
+            self.assertIn("Shared assets changed", error)
+            self.assertEqual(json.loads(stdout[stdout.index("{"):])["urlList"], [
+                indexnow.ORIGIN + path for path in ("/articles/new-article.html", "/fr/articles/deleted.html",
+                                                   "/fr/articles/new-article.html", "/fr/articles/old.html",
+                                                   "/fr/articles/renamed.html")
+            ])
+            status, stdout, _ = self.run_cli("--url", indexnow.ORIGIN + "/fr/articles/deleted.html", "--dry-run")
+            self.assertEqual(status, 0)
+            self.assertIn("/fr/articles/deleted.html", stdout)
+            submit.assert_not_called()
+
     def test_no_change_and_asset_only_behavior(self):
         self.key.unlink()
         for assets in ([], ["assets/site.css"]):
