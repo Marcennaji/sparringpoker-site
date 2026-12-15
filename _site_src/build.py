@@ -19,6 +19,7 @@ from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://sparringpoker.com"
+SOCIAL_IMAGE = "assets/images/social-preview.jpg"
 LANGUAGES = ("en", "fr")
 VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
 LOCALIZED_ATTRIBUTES = ("src", "href", "alt", "aria-label")
@@ -36,6 +37,11 @@ SCHEMA_DESCRIPTION_FR = (
     "Entraînement au Texas Hold’em hors ligne sur Android et Windows. Les bots suivent des règles, jouent "
     "selon des styles calibrés à partir de statistiques et peuvent adapter certaines décisions à votre jeu. "
     "Lecture des adversaires, replay des mains, statistiques, coaching personnalisé et suivi des progrès."
+)
+FREE_OFFER_DESCRIPTION_FR = (
+    "Téléchargement gratuit. Toutes les fonctionnalités sont accessibles pendant les 300 premières mains. "
+    "Ensuite, le jeu reste gratuit sans limite de durée avec des options réduites. Un achat Premium unique "
+    "et facultatif débloque toutes les fonctionnalités."
 )
 
 
@@ -73,6 +79,9 @@ def validate_routes(pages):
             raise ValueError(f"Invalid English route: {route}")
         if route == "/index.html" or route.startswith("/fr/"):
             raise ValueError(f"Reserved English route: {route}")
+        page_type = translations.get("type", "website")
+        if page_type not in ("website", "article") or (route == "/" and page_type == "article"):
+            raise ValueError(f"Invalid page type for {route}: {page_type}")
         for lang in LANGUAGES:
             name = output_name(page_path(route, lang)).casefold()
             if name in destinations:
@@ -236,6 +245,8 @@ class Localize(HTMLParser):
 def render_page(route, lang, source, pages, templates, schema, installer, asset_versions):
     skip, navigation, home_label, version_label, language_label, image_alt = LABELS[lang]
     home = route == "/"
+    page_type = pages[route].get("type", "website")
+    metadata = pages[route][lang]
     head = templates["header"].substitute(
         tag="nav" if home else "header", navigation_label=f' aria-label="{navigation}"' if home else "",
         home_label=f' aria-label="{home_label}"' if home else "", home=page_path("/", lang),
@@ -251,36 +262,59 @@ def render_page(route, lang, source, pages, templates, schema, installer, asset_
         '<a href="/resources.html"><span data-lang="en">Poker resources</span>'
         '<span data-lang="fr">Ressources poker</span></a>' if home else ""
     ))
-    body = Localize(source, route, lang, pages, installer)
+    localized_body = Localize(source, route, lang, pages, installer)
+    body = "".join(localized_body.parts)
     localized_footer = Localize(footer, route, lang, pages, installer)
     canonical = ORIGIN + page_path(route, lang)
-    structured = ""
+    social_image = f"{ORIGIN}/{SOCIAL_IMAGE}"
+    structured = None
     if home:
-        app = {**schema, "url": canonical, "downloadUrl": [*schema["downloadUrl"], installer]}
+        structured = {**schema, "url": canonical, "downloadUrl": [*schema["downloadUrl"], installer]}
         if lang == "fr":
-            app["description"] = SCHEMA_DESCRIPTION_FR
-        structured = '<script type="application/ld+json">' + json.dumps(app, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
-    fields = {key: escape(pages[route][lang][key], quote=True) for key in ("title", "description")}
+            structured["description"] = SCHEMA_DESCRIPTION_FR
+            structured["offers"] = {**schema["offers"], "description": FREE_OFFER_DESCRIPTION_FR}
+    elif page_type == "article":
+        headings = PageLinks(body).headings
+        if len(headings) != 1 or not headings[0]:
+            raise ValueError(f"Expected one nonempty H1 in {canonical}")
+        structured = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": headings[0],
+            "description": metadata["description"],
+            "inLanguage": lang,
+            "url": canonical,
+            "mainEntityOfPage": canonical,
+            "publisher": {"@type": "Organization", "name": "M87 DEV"},
+            "image": social_image,
+        }
+    structured_data = ""
+    if structured is not None:
+        payload = json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c")
+        structured_data = f'<script type="application/ld+json">{payload}</script>'
+    fields = {key: escape(metadata[key], quote=True) for key in ("title", "description")}
     return templates["page"].substitute(
         **fields, lang=lang, canonical=canonical, english=ORIGIN + route, french=ORIGIN + page_path(route, "fr"),
-        image_alt=escape(image_alt, quote=True), locale="en_US" if lang == "en" else "fr_FR",
-        alternate_locale="fr_FR" if lang == "en" else "en_US", structured_data=structured,
-        skip=skip, header=head, body="".join(body.parts), footer="".join(localized_footer.parts),
+        page_type=page_type, social_image=social_image, image_alt=escape(image_alt, quote=True),
+        locale="en_US" if lang == "en" else "fr_FR",
+        alternate_locale="fr_FR" if lang == "en" else "en_US", structured_data=structured_data,
+        skip=skip, header=head, body=body, footer="".join(localized_footer.parts),
         generated=marker(output_name(page_path(route, lang))), **asset_versions,
-    ), body.assets | localized_footer.assets
+    ), localized_body.assets | localized_footer.assets
 
 
 class PageLinks(HTMLParser):
     def __init__(self, content):
         super().__init__()
         self.lang = None
-        self.headings = 0
+        self.headings = []
+        self.heading = None
         self.ids = set()
         self.links = []
         self.meta = defaultdict(list)
         self.titles = []
         self.title = None
-        self.feed(content.decode("utf-8"))
+        self.feed(content)
         self.close()
 
     def handle_starttag(self, tag, pairs):
@@ -288,7 +322,7 @@ class PageLinks(HTMLParser):
         if tag == "html":
             self.lang = attrs.get("lang")
         if tag == "h1":
-            self.headings += 1
+            self.heading = ""
         if tag == "title":
             self.title = ""
         if tag == "meta":
@@ -302,22 +336,27 @@ class PageLinks(HTMLParser):
                 self.links.append((tag, attrs, attrs[key]))
 
     def handle_endtag(self, tag):
+        if tag == "h1" and self.heading is not None:
+            self.headings.append(" ".join(self.heading.split()))
+            self.heading = None
         if tag == "title":
             self.titles.append(self.title)
             self.title = None
 
     def handle_data(self, data):
+        if self.heading is not None:
+            self.heading += data
         if self.title is not None:
             self.title += data
 
 
 def validate_site(documents, assets, pages):
     expected = {page_path(route, lang): (route, lang) for route in pages for lang in LANGUAGES}
-    markup = {url: PageLinks(documents[output_name(url)]) for url in expected}
+    markup = {url: PageLinks(documents[output_name(url)].decode("utf-8")) for url in expected}
     seen = {"title": set(), "description": set()}
     for url, page in markup.items():
         route, lang = expected[url]
-        if page.lang != lang or page.headings != 1:
+        if page.lang != lang or len(page.headings) != 1:
             raise ValueError(f"Expected language {lang} and one H1 in {url}")
         for crawler in ("robots", "googlebot", "bingbot"):
             if any(set(re.split(r"[,\s]+", value.lower())) & {"noindex", "none"} for value in page.meta[crawler]):
@@ -373,7 +412,7 @@ def build_files(root):
     css = read("assets/site.css")
     js = read("assets/site.js")
     asset_versions = {"styles_version": sha256(css).hexdigest()[:12], "script_version": sha256(js).hexdigest()[:12]}
-    assets = {"assets/mobile.css", "assets/images/social-preview.jpg", "flag_en.png", "flag_fr.png"}
+    assets = {"assets/mobile.css", SOCIAL_IMAGE, "flag_en.png", "flag_fr.png"}
     for route in pages:
         source = read("_site_src/pages/" + output_name(route)).decode("utf-8")
         for lang in LANGUAGES:

@@ -7,7 +7,7 @@ The standard-library Python generator writes the localized HTML. GitHub Pages pu
 | File | What to edit |
 |---|---|
 | `_site_src/pages/` | One bilingual editorial fragment per page. Use `data-lang="en"` and `data-lang="fr"` on localized elements. Unmarked elements are shared. |
-| `_site_src/pages.json` | English routes and the English and French title and description for each page. These values also supply social metadata. |
+| `_site_src/pages.json` | English routes, page types, and the English and French title and description for each page. These values also supply social metadata. |
 | `_site_src/templates/` | Shared HTML head, header, language links, and footer. |
 | `_site_src/pages/software-application.json` | Shared product facts for the homepage structured data. |
 | `assets/` | Shared styles, scripts, images, and release data. |
@@ -17,7 +17,8 @@ The HTML at the site root, under `articles/`, and under `fr/` and the root `site
 - **Metadata.** Edit the page's entry in `_site_src/pages.json`. Check the title and description in both languages.
 - **Release.** Update `latest_version`, `release_date`, and `windows.url` in `assets/version.json`. Use the version-matched HTTPS installer URL from the SparringPoker downloads repository. Update both language entries in `_site_src/pages/changelog.html`. The homepage installer link and its structured data use that release URL.
 - **Screenshots.** Add each image once under `assets/`. Update the image reference and include a complete `data-alt-en` and `data-alt-fr` pair when translating alt text. Use paired `data-src-en` and `data-src-fr` attributes if the image files differ, and update any matching full-size link.
-- **New article.** Add one bilingual fragment under `_site_src/pages/articles/` with one H1 per language. Add the English route under `/articles/` and both metadata sets to `_site_src/pages.json`. Regenerate and check both URLs, language links, and any new assets or fragments.
+- **New article.** Add one bilingual fragment under `_site_src/pages/articles/` with one H1 per language. Add the English route under `/articles/` to `_site_src/pages.json` with `"type": "article"` alongside the `en` and `fr` metadata. The generator uses the localized H1 and description for Article JSON-LD and sets `og:type=article`. Check that the shared preview image represents the article. Regenerate and check both URLs, language links, and assets.
+- **Verified article details.** When a guide needs additional metadata, use explicit per-locale manifest fields for the confirmed byline, actual public publication and substantive modification dates in ISO 8601 format, or a representative article-specific image under `assets/`. Extend the Article renderer and its tests when those fields are needed. Confirm dates from publication records and use crawlable image URLs.
 - **Sitemap dates.** Each locale in `pages.json` can have a `lastmod` in `YYYY-MM-DD` format. Record the actual date a significant public change went live or a new page first became public. Update only the affected locales. Omit the field when the date is uncertain, as for the initial migration before its release. Confirmed dates can be recorded with the next meaningful update. Generation and routine release checks leave dates alone.
 
 ## Conventions pour les textes français

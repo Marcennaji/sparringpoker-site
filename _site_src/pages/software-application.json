@@ -13,5 +13,10 @@
   "downloadUrl": [
     "https://apps.microsoft.com/detail/9PJ4DC13W0JP",
     "https://play.google.com/store/apps/details?id=com.m87dev.sparringpoker"
-  ]
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "description": "Free download. All features are available for the first 300 hands. After that, you can keep playing free indefinitely with reduced features. An optional one-time Premium purchase unlocks all features."
+  }
 }

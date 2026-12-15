@@ -1,7 +1,7 @@
 # SparringPoker — SEO Metrics
 
-- Version : 1.7
-- Création / dernière mise à jour : 2026-12-13
+- Version : 1.8
+- Création : 2026-12-13 ; dernière mise à jour : 2026-12-15
 - Site : https://sparringpoker.com/
 - Document associé : [SEO_ROADMAP.md](SEO_ROADMAP.md)
 
@@ -595,6 +595,13 @@ Objectifs provisoires évoqués lors du diagnostic précédent, à réviser apr�
 | C1–C7 (prévu) | Guides originaux attirent des visiteurs qualifiés hors marque | ND | Guide non indexé selon Google Pages, indexé par Bing ; performances individuelles ND | ND | À lancer après A2 |
 
 Pour chaque expérience, ajouter les dates réelles, métriques et critères de succès avant le déploiement ; noter les autres changements susceptibles d'influencer les résultats. Si le volume demeure trop faible, prolonger l'observation plutôt que conclure sur du bruit.
+
+### Repère de publication du 15 décembre 2026
+
+- Publication confirmée par le mainteneur ; [workflow Pages réussi](https://github.com/Marcennaji/sparringpoker-site/actions/runs/49607956170) sur `810fbe347c2b98791d9193a14038acbf6516fd88` le 2026-12-15 (17:53:48 UTC, heure de mise à jour du workflow). Le sitemap du commit distant contient 18 canoniques EN/FR. Contrôle public indépendant incomplet (ancienne version d'accueil renvoyée par l'outil web ; accès FR et sitemap non obtenus). Aucune mesure nouvelle de Search Console ou Bing, et aucune notification IndexNow réelle confirmée.
+- Changements concomitants : métadonnées B1, migration B3/B4, relecture française, positionnement produit et affichage des prix Premium de référence (France 8,49 € / USA 7,99 USD). Impossible d'isoler leurs effets respectifs avec les données agrégées seules. Les 18 URL au sitemap ne constituent pas 18 URL indexées.
+- Hypothèse commerciale (non mesurée) : affichage du prix et caractère unique de l'achat réduisent l'incertitude et améliorent la qualification des installations. Suivre installations, achats Premium, chiffre d'affaires et revenu par utilisateur lorsque disponibles, en tenant compte des canaux et pays ; pas d'attribution automatique au site.
+- Repères de suivi proposés : vers le 2027-01-14 (J+30), 2027-02-13 (J+60), 2027-03-15 (J+90). Utiliser des fenêtres complètes comparables de 28 jours et indiquer les autres publications (B5, nouveaux articles, etc.). Observer également l'indexation des nouvelles URL françaises ; contrôler le sitemap existant sans considérer une soumission comme une indexation. Les données de référence §2 et §3 restent inchangées.
 
 ## 9. Sources des relevés
 

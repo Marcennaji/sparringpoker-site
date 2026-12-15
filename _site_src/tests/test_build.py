@@ -75,7 +75,7 @@ class SiteTests(unittest.TestCase):
                     "privacy.html", "resources.html", "support.html", "articles/how-to-practice-poker-offline.html"}
         self.assertEqual(html, expected | {"fr/" + name for name in expected})
 
-    def test_sitemap_canonicals_dates_and_future_article(self):
+    def test_sitemap_canonicals_and_dates(self):
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         sitemap = ET.fromstring(self.outputs["sitemap.xml"])
@@ -84,7 +84,8 @@ class SiteTests(unittest.TestCase):
         ])
         self.assertEqual(sitemap.findall("s:url/s:lastmod", namespace), [])
         article = "/articles/future-article.html"
-        pages[article] = {"en": {**pages["/"]["en"], "lastmod": "2028-02-29"}, "fr": pages["/"]["fr"]}
+        pages[article] = {"type": "article", "en": {**pages["/"]["en"], "lastmod": "2028-02-29"},
+                          "fr": pages["/"]["fr"]}
         build.validate_routes(pages)
         sitemap = ET.fromstring(build.render_sitemap(pages))
         en, fr = sitemap.findall("s:url", namespace)[-2:]
@@ -169,24 +170,97 @@ class SiteTests(unittest.TestCase):
                         hrefs = {a.get("href") for a in parsed.tags["a"]}
                         self.assertIn(installer, hrefs)
                         self.assertIn(installer.encode(), baseline)
-                        original_app = self.schema(baseline)
-                        localized_app = self.schema(source)
+                        original_app, = self.schemas(baseline)
+                        localized_app, = self.schemas(source)
                         self.assertEqual(localized_app["url"], canonical)
                         self.assertEqual(
-                            {k: v for k, v in localized_app.items() if k not in {"url", "description"}},
+                            {k: v for k, v in localized_app.items() if k not in {"url", "description", "offers"}},
                             {k: v for k, v in original_app.items() if k not in {"url", "description"}},
                         )
 
-    def schema(self, source):
-        return json.loads(source.split(b'<script type="application/ld+json">')[1].split(b"</script>")[0])
+    def schemas(self, source):
+        return [build.read_json(block.split(b"</script>", 1)[0])
+                for block in source.split(b'<script type="application/ld+json">')[1:]]
 
-    def test_check_reports_all_used_input_changes_without_writing(self):
+    def test_localized_structured_data_and_open_graph_type(self):
+        guide = "articles/how-to-practice-poker-offline.html"
+        headlines = {"en": "How to practice poker offline — without risking real money",
+                     "fr": "Comment s’entraîner au poker hors ligne — sans risquer d’argent réel"}
+        for name, source in self.outputs.items():
+            if not name.endswith(".html"):
+                continue
+            with self.subTest(page=name):
+                lang = "fr" if name.startswith("fr/") else "en"
+                page = name[3:] if lang == "fr" else name
+                metadata = {attrs.get("property") or attrs.get("name"): attrs["content"]
+                            for attrs in Document(source).tags["meta"] if "content" in attrs}
+                schemas = self.schemas(source)
+                self.assertEqual(metadata["og:type"], "article" if page == guide else "website")
+                if page == guide:
+                    self.assertIn(f"<h1>{headlines[lang]}</h1>".encode(), source)
+                    self.assertEqual(schemas, [{
+                        "@context": "https://schema.org", "@type": "Article",
+                        "headline": headlines[lang], "description": metadata["description"],
+                        "inLanguage": lang, "url": metadata["og:url"], "mainEntityOfPage": metadata["og:url"],
+                        "publisher": {"@type": "Organization", "name": "M87 DEV"}, "image": metadata["og:image"],
+                    }])
+                elif page == "index.html":
+                    app, = schemas
+                    self.assertEqual(app["@type"], "SoftwareApplication")
+                    offer = app["offers"]
+                    self.assertEqual(set(offer), {"@type", "price", "description"})
+                    self.assertEqual(offer["@type"], "Offer")
+                    self.assertIs(type(offer["price"]), int)
+                    self.assertEqual(offer["price"], 0)
+                    free_mode, purchase = {
+                        "en": ("free indefinitely with reduced features", "optional one-time Premium purchase"),
+                        "fr": ("gratuit sans limite de durée avec des options réduites", "achat Premium unique"),
+                    }[lang]
+                    self.assertIn(free_mode, offer["description"])
+                    self.assertIn(purchase, offer["description"])
+                else:
+                    self.assertEqual(schemas, [])
+
+    def copy_build_inputs(self):
         checkout = self.parent / "checkout"
         tracked = json.loads(self.outputs[".preview-inputs.json"])
         for name in tracked:
             target = checkout / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(build.ROOT / name, target)
+        return checkout
+
+    def test_future_article_is_generated_from_its_manifest_entry(self):
+        checkout = self.copy_build_inputs()
+        route = "/articles/future-article.html"
+        manifest = checkout / "_site_src/pages.json"
+        pages = build.read_json(manifest.read_bytes())
+        pages[route] = {
+            "type": "article",
+            "en": {"title": "Future article", "description": "A future guide in English."},
+            "fr": {"title": "Futur article", "description": "Un futur guide en français."},
+        }
+        manifest.write_text(json.dumps(pages), encoding="utf-8")
+        (checkout / "_site_src/pages/articles/future-article.html").write_text(
+            '<main id="main-content"><h1 data-lang="en">Practice &amp; <em>review</em></h1>'
+            '<h1 data-lang="fr">Jouer <em>puis revoir</em></h1></main>',
+            encoding="utf-8",
+        )
+        outputs = build.build_files(checkout)
+        for lang, headline in (("en", "Practice & review"), ("fr", "Jouer puis revoir")):
+            with self.subTest(lang=lang):
+                path = build.page_path(route, lang)
+                source = outputs[build.output_name(path)]
+                self.assertIn(b'<meta property="og:type" content="article">', source)
+                article, = self.schemas(source)
+                self.assertEqual(article["@type"], "Article")
+                self.assertEqual(article["headline"], headline)
+                self.assertEqual(article["description"], pages[route][lang]["description"])
+                self.assertEqual(article["inLanguage"], lang)
+                self.assertEqual(article["mainEntityOfPage"], build.ORIGIN + path)
+
+    def test_check_reports_all_used_input_changes_without_writing(self):
+        checkout = self.copy_build_inputs()
         preview = self.parent / "preview"
         build.write_preview(preview, self.outputs)
         self.assertEqual(build.check_preview(preview, build.build_files(checkout)), [])
@@ -242,6 +316,9 @@ class SiteTests(unittest.TestCase):
         for route in ("/index.html", "/../index.html", "/fr/bots.html", "/FAQ.html"):
             with self.subTest(route=route), self.assertRaises(ValueError):
                 build.validate_routes({**pages, route: pages["/"]})
+        for route, page_type in (("/", "article"), ("/bots.html", "Article")):
+            with self.subTest(route=route, page_type=page_type), self.assertRaisesRegex(ValueError, "Invalid page type"):
+                build.validate_routes({**pages, route: {**pages[route], "type": page_type}})
         for url in ("", "http://github.com/download.exe", "https://example.com/v1.7.7/installer.exe"):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 build.install_url({"latest_version": "1.7.7", "windows": {"url": url}})
