@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://sparringpoker.com"
 SOCIAL_IMAGE = "assets/images/social-preview.jpg"
 LANGUAGES = ("en", "fr")
+GUIDES_ROUTE = "/articles/"
+GUIDE_CARDS_SLOT = "<!-- guide cards -->"
 VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
 LOCALIZED_ATTRIBUTES = ("src", "href", "alt", "aria-label")
 LOCALIZATION_PREFIXES = ("data-lang", "data-srcset-") + tuple(f"data-{name}-" for name in LOCALIZED_ATTRIBUTES)
@@ -75,20 +77,27 @@ def read_json(data):
 def validate_routes(pages):
     destinations = set()
     for route, translations in pages.items():
-        if route != "/" and not re.fullmatch(r"/(?:articles/)?[a-z0-9-]+\.html", route):
-            raise ValueError(f"Invalid English route: {route}")
-        if route == "/index.html" or route.startswith("/fr/"):
+        if route in ("/index.html", "/articles/index.html") or route.startswith("/fr/"):
             raise ValueError(f"Reserved English route: {route}")
+        if route not in ("/", GUIDES_ROUTE) and not re.fullmatch(r"/(?:articles/)?[a-z0-9-]+\.html", route):
+            raise ValueError(f"Invalid English route: {route}")
         page_type = translations.get("type", "website")
-        if page_type not in ("website", "article") or (route == "/" and page_type == "article"):
+        if page_type not in ("website", "article") or (
+            page_type == "article" and (route in ("/", GUIDES_ROUTE) or
+                                        (route.startswith(GUIDES_ROUTE) and GUIDES_ROUTE not in pages))
+        ):
             raise ValueError(f"Invalid page type for {route}: {page_type}")
+        fields = ("title", "description")
+        if page_type == "article" and route.startswith(GUIDES_ROUTE):
+            fields += ("card_title", "card_summary")
         for lang in LANGUAGES:
             name = output_name(page_path(route, lang)).casefold()
             if name in destinations:
                 raise ValueError(f"Output collision: {name}")
             destinations.add(name)
-            for field in ("title", "description"):
-                if not isinstance(translations[lang][field], str) or not translations[lang][field].strip():
+            for field in fields:
+                value = translations[lang].get(field)
+                if not isinstance(value, str) or not value.strip():
                     raise ValueError(f"Missing {field} for {route} ({lang})")
             if "lastmod" in translations[lang]:
                 value = translations[lang]["lastmod"]
@@ -127,7 +136,7 @@ def install_url(release):
 class Localize(HTMLParser):
     """Keep raw text and unmodified tags while selecting marked HTML subtrees."""
 
-    def __init__(self, source, route, lang, routes, installer):
+    def __init__(self, source, route, lang, routes, installer, breadcrumbs=""):
         super().__init__(convert_charrefs=False)
         self.source = source
         self.lines = [0] + [match.end() for match in re.finditer("\n", source)]
@@ -135,6 +144,7 @@ class Localize(HTMLParser):
         self.lang = lang
         self.routes = routes
         self.installer = installer
+        self.breadcrumbs = breadcrumbs
         self.stack = []
         self.parts = []
         self.assets = set()
@@ -202,6 +212,8 @@ class Localize(HTMLParser):
                           for key, value in attrs.items()]
                 raw = f"<{tag}{''.join(fields)}{'/' if self_closing else ''}>"
             self.parts.append(raw)
+            if tag == "main" and attrs.get("id") == "main-content" and self.breadcrumbs:
+                self.parts.append(self.breadcrumbs)
         if tag not in VOID_TAGS:
             self.stack.append((tag, language))
 
@@ -242,11 +254,50 @@ class Localize(HTMLParser):
         self.emit(value + (";" if self.source[end:end + 1] == ";" else ""))
 
 
+def guide_cards(pages, lang, template):
+    label = "Lire le guide" if lang == "fr" else "Read the guide"
+    return "\n".join(
+        template.substitute(
+            url=page_path(route, lang), title=escape(page[lang]["card_title"]),
+            summary=escape(page[lang]["card_summary"]), label=label,
+        ).strip()
+        for route, page in pages.items()
+        if route.startswith(GUIDES_ROUTE) and page.get("type") == "article"
+    )
+
+
+def guide_breadcrumbs(route, lang, metadata):
+    label, home = ("Fil d’Ariane", "Accueil") if lang == "fr" else ("Breadcrumb", "Home")
+    trail = [(home, page_path("/", lang)), ("Guides", page_path(GUIDES_ROUTE, lang))]
+    if route != GUIDES_ROUTE:
+        trail.append((metadata["card_title"], page_path(route, lang)))
+    markup = [f'<nav class="breadcrumbs" aria-label="{label}"><ol role="list">']
+    for index, (name, path) in enumerate(trail):
+        separator = '<span aria-hidden="true">›</span> ' if index else ""
+        crumb = (f'<span aria-current="page">{escape(name)}</span>' if index == len(trail) - 1
+                 else f'<a href="{path}">{escape(name)}</a>')
+        markup.append(f"<li>{separator}{crumb}</li>")
+    markup.append("</ol></nav>")
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "name": name, "item": ORIGIN + path}
+            for position, (name, path) in enumerate(trail, 1)
+        ],
+    }
+    return "\n" + "\n".join(markup) + "\n", schema
+
+
 def render_page(route, lang, source, pages, templates, schema, installer, asset_versions):
     skip, navigation, home_label, version_label, language_label, image_alt = LABELS[lang]
     home = route == "/"
     page_type = pages[route].get("type", "website")
     metadata = pages[route][lang]
+    hub = route == GUIDES_ROUTE
+    breadcrumbs, breadcrumb_schema = "", None
+    if hub or (route.startswith(GUIDES_ROUTE) and page_type == "article"):
+        breadcrumbs, breadcrumb_schema = guide_breadcrumbs(route, lang, metadata)
     head = templates["header"].substitute(
         tag="nav" if home else "header", navigation_label=f' aria-label="{navigation}"' if home else "",
         home_label=f' aria-label="{home_label}"' if home else "", home=page_path("/", lang),
@@ -254,6 +305,7 @@ def render_page(route, lang, source, pages, templates, schema, installer, asset_
                else '<span class="brand-mark">♠</span> SparringPoker <span class="brand-mark">♥</span>'),
         version_label=version_label, changelog=page_path("/changelog.html", lang),
         version_id=' id="version-badge"' if home else "", language_label=language_label,
+        guides=page_path(GUIDES_ROUTE, lang), guides_current=' aria-current="page"' if hub else "",
         en_path=route, fr_path=page_path(route, "fr"), en_active=" active" if lang == "en" else "",
         fr_active=" active" if lang == "fr" else "", en_current=' aria-current="page"' if lang == "en" else "",
         fr_current=' aria-current="page"' if lang == "fr" else "",
@@ -262,8 +314,12 @@ def render_page(route, lang, source, pages, templates, schema, installer, asset_
         '<a href="/resources.html"><span data-lang="en">Poker resources</span>'
         '<span data-lang="fr">Ressources poker</span></a>' if home else ""
     ))
-    localized_body = Localize(source, route, lang, pages, installer)
+    localized_body = Localize(source, route, lang, pages, installer, breadcrumbs)
     body = "".join(localized_body.parts)
+    if hub:
+        if body.count(GUIDE_CARDS_SLOT) != 1:
+            raise ValueError(f"Expected one guide cards slot in {route} ({lang})")
+        body = body.replace(GUIDE_CARDS_SLOT, guide_cards(pages, lang, templates["guide-card"]))
     localized_footer = Localize(footer, route, lang, pages, installer)
     canonical = ORIGIN + page_path(route, lang)
     social_image = f"{ORIGIN}/{SOCIAL_IMAGE}"
@@ -288,10 +344,11 @@ def render_page(route, lang, source, pages, templates, schema, installer, asset_
             "publisher": {"@type": "Organization", "name": "M87 DEV"},
             "image": social_image,
         }
-    structured_data = ""
-    if structured is not None:
-        payload = json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c")
-        structured_data = f'<script type="application/ld+json">{payload}</script>'
+    structured_data = "\n".join(
+        '<script type="application/ld+json">' +
+        json.dumps(item, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        for item in (structured, breadcrumb_schema) if item is not None
+    )
     fields = {key: escape(metadata[key], quote=True) for key in ("title", "description")}
     return templates["page"].substitute(
         **fields, lang=lang, canonical=canonical, english=ORIGIN + route, french=ORIGIN + page_path(route, "fr"),
@@ -408,7 +465,7 @@ def build_files(root):
     installer = install_url(read_json(version))
     schema = read_json(read("_site_src/pages/software-application.json"))
     templates = {name: Template(read(f"_site_src/templates/{name}.html").decode("utf-8"))
-                 for name in ("page", "header", "footer")}
+                 for name in ("page", "header", "footer", "guide-card")}
     css = read("assets/site.css")
     js = read("assets/site.js")
     asset_versions = {"styles_version": sha256(css).hexdigest()[:12], "script_version": sha256(js).hexdigest()[:12]}

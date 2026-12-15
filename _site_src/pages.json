@@ -79,15 +79,29 @@
       "description": "Contactez l’assistance de SparringPoker pour une question de licence, un problème d’installation ou un bug en cours de jeu."
     }
   },
+  "/articles/": {
+    "en": {
+      "title": "Poker Training Guides — SparringPoker",
+      "description": "Learn how to improve at Texas Hold’em with practical guides on poker statistics, opponent reading, hand analysis and effective poker training."
+    },
+    "fr": {
+      "title": "Guides d’entraînement au poker — SparringPoker",
+      "description": "Progressez au Texas Hold’em grâce à nos guides pratiques sur les statistiques de poker, la lecture des adversaires, l’analyse des mains et les méthodes d’entraînement."
+    }
+  },
   "/articles/how-to-practice-poker-offline.html": {
     "type": "article",
     "en": {
       "title": "How to Practice Poker Offline — SparringPoker",
-      "description": "Learn how to practice poker without risking real money, use statistics to identify weaknesses and improve your decisions against different opponent types."
+      "description": "Learn how to practice poker without risking real money, use statistics to identify weaknesses and improve your decisions against different opponent types.",
+      "card_title": "How to practice poker offline",
+      "card_summary": "Discover how to structure your practice sessions, use your statistics and improve against different opponent styles without risking real money."
     },
     "fr": {
       "title": "Comment s’entraîner au poker hors ligne — SparringPoker",
-      "description": "Apprenez à vous entraîner au poker sans risquer d’argent réel. Utilisez vos statistiques pour repérer vos points faibles et ajuster vos décisions face à différents adversaires."
+      "description": "Apprenez à vous entraîner au poker sans risquer d’argent réel. Utilisez vos statistiques pour repérer vos points faibles et ajuster vos décisions face à différents adversaires.",
+      "card_title": "Comment s’entraîner au poker hors ligne",
+      "card_summary": "Découvrez comment structurer vos séances, exploiter vos statistiques et progresser face à différents styles d’adversaires, sans risquer d’argent réel."
     }
   }
 }

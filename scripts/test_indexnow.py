@@ -52,6 +52,7 @@ class IndexNowTests(unittest.TestCase):
         for path, expected in {
             "index.html": "/",
             "articles/index.html": "/articles/",
+            "fr/articles/index.html": "/fr/articles/",
             "articles/Pratique du pokér.html": "/articles/Pratique%20du%20pok%C3%A9r.html",
         }.items():
             with self.subTest(path=path):
@@ -61,6 +62,7 @@ class IndexNowTests(unittest.TestCase):
         revision = "a" * 40
         diff = (
             "A\0articles/new.html\0M\0index.html\0R100\0articles/old.html\0articles/renamed.html\0"
+            "A\0articles/index.html\0M\0fr/articles/index.html\0"
             "D\0removed.html\0M\0assets/site.css\0M\0assets/site.js\0M\0flag_en.png\0"
             "M\0docs/guide.html\0A\0scripts/example.html\0D\0app-doc/example.html\0"
             "M\0.github/example.html\0M\0sitemap.xml\0M\0robots.txt\0M\0assets/README.md\0"
@@ -73,9 +75,10 @@ class IndexNowTests(unittest.TestCase):
                  "--diff-filter=ADMRT", revision, "HEAD", "--"),
         ])
         self.assertEqual(urls, [
-            "https://sparringpoker.com/", "https://sparringpoker.com/articles/new.html",
+            "https://sparringpoker.com/", "https://sparringpoker.com/articles/",
+            "https://sparringpoker.com/articles/new.html",
             "https://sparringpoker.com/articles/old.html", "https://sparringpoker.com/articles/renamed.html",
-            "https://sparringpoker.com/removed.html",
+            "https://sparringpoker.com/fr/articles/", "https://sparringpoker.com/removed.html",
         ])
         self.assertEqual(assets, ["assets/site.css", "assets/site.js", "flag_en.png"])
 

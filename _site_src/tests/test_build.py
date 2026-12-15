@@ -68,24 +68,34 @@ class SiteTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.parent = Path(temporary.name).resolve()
 
-    def test_build_is_deterministic_and_emits_all_eighteen_pages(self):
+    def test_build_is_deterministic_and_emits_all_twenty_pages(self):
         self.assertEqual(self.outputs, build.build_files(build.ROOT))
         html = {name for name in self.outputs if name.endswith(".html")}
         expected = {"index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
-                    "privacy.html", "resources.html", "support.html", "articles/how-to-practice-poker-offline.html"}
+                    "privacy.html", "resources.html", "support.html", "articles/index.html",
+                    "articles/how-to-practice-poker-offline.html"}
         self.assertEqual(html, expected | {"fr/" + name for name in expected})
 
     def test_sitemap_canonicals_and_dates(self):
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         sitemap = ET.fromstring(self.outputs["sitemap.xml"])
-        self.assertEqual([el.text for el in sitemap.findall("s:url/s:loc", namespace)], [
+        locations = [el.text for el in sitemap.findall("s:url/s:loc", namespace)]
+        self.assertEqual(len(set(locations)), 20)
+        for prefix in ("", "/fr"):
+            self.assertIn(build.ORIGIN + prefix + "/articles/", locations)
+            self.assertNotIn(build.ORIGIN + prefix + "/articles/index.html", locations)
+        self.assertEqual(locations, [
             build.ORIGIN + build.page_path(route, lang) for route in pages for lang in build.LANGUAGES
         ])
         self.assertEqual(sitemap.findall("s:url/s:lastmod", namespace), [])
         article = "/articles/future-article.html"
-        pages[article] = {"type": "article", "en": {**pages["/"]["en"], "lastmod": "2028-02-29"},
-                          "fr": pages["/"]["fr"]}
+        pages[article] = {
+            "type": "article",
+            "en": {**pages["/"]["en"], "card_title": "Future article", "card_summary": "An English guide.",
+                   "lastmod": "2028-02-29"},
+            "fr": {**pages["/"]["fr"], "card_title": "Futur article", "card_summary": "Un guide en français."},
+        }
         build.validate_routes(pages)
         sitemap = ET.fromstring(build.render_sitemap(pages))
         en, fr = sitemap.findall("s:url", namespace)[-2:]
@@ -119,12 +129,14 @@ class SiteTests(unittest.TestCase):
 
     def test_metadata_h1_links_fragments_and_installer(self):
         pages = json.loads((build.ROOT / "_site_src/pages.json").read_bytes())
+        legacy = json.loads((build.ROOT / "_site_src/legacy-english.json").read_bytes())
         release = json.loads((build.ROOT / "assets/version.json").read_bytes())
         installer = build.install_url(release)
         titles, descriptions = set(), set()
         for route in pages:
             baseline_name = build.output_name(route)
-            baseline = subprocess.check_output(["git", "show", "788157f:" + baseline_name], cwd=build.ROOT)
+            baseline = (subprocess.check_output(["git", "show", "788157f:" + baseline_name], cwd=build.ROOT)
+                        if baseline_name in legacy else b"")
             baseline_doc = Document(baseline)
             for lang in build.LANGUAGES:
                 url = build.page_path(route, lang)
@@ -156,7 +168,7 @@ class SiteTests(unittest.TestCase):
                         self.assertEqual(meta["og:" + field], pages[route][lang][field])
                         self.assertEqual(meta["twitter:" + field], pages[route][lang][field])
                     self.assertEqual(meta["description"], pages[route][lang]["description"])
-                    if lang == "en":
+                    if lang == "en" and baseline:
                         baseline_title = baseline.split(b"<title>")[1].split(b"</title>")[0].decode()
                         self.assertEqual(unescape(baseline_title), title)
                         self.assertIn(pages[route][lang]["description"].encode(), baseline)
@@ -194,7 +206,7 @@ class SiteTests(unittest.TestCase):
                 page = name[3:] if lang == "fr" else name
                 metadata = {attrs.get("property") or attrs.get("name"): attrs["content"]
                             for attrs in Document(source).tags["meta"] if "content" in attrs}
-                schemas = self.schemas(source)
+                schemas = [item for item in self.schemas(source) if item["@type"] != "BreadcrumbList"]
                 self.assertEqual(metadata["og:type"], "article" if page == guide else "website")
                 if page == guide:
                     self.assertIn(f"<h1>{headlines[lang]}</h1>".encode(), source)
@@ -221,6 +233,39 @@ class SiteTests(unittest.TestCase):
                 else:
                     self.assertEqual(schemas, [])
 
+    def assert_breadcrumbs(self, source, label, trail):
+        body = source.decode("utf-8")
+        nav = body.split(f'<nav class="breadcrumbs" aria-label="{label}">')[1].split("</nav>")[0]
+        self.assertEqual(len(Document(nav.encode()).tags["li"]), len(trail))
+        for name, path in trail[:-1]:
+            self.assertIn(f'<a href="{path}">{name}</a>', nav)
+        self.assertNotIn("href=", nav.split("<li>")[-1])
+        self.assertIn(f'<span aria-current="page">{trail[-1][0]}</span>', nav)
+        schema, = (item for item in self.schemas(source) if item["@type"] == "BreadcrumbList")
+        self.assertEqual(schema, {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": position, "name": unescape(name), "item": build.ORIGIN + path}
+                for position, (name, path) in enumerate(trail, 1)
+            ],
+        })
+
+    def test_breadcrumbs_match_localized_hub_and_article_navigation(self):
+        guide = "articles/how-to-practice-poker-offline.html"
+        for prefix, label, home, title in (
+            ("", "Breadcrumb", "Home", "How to practice poker offline"),
+            ("fr/", "Fil d’Ariane", "Accueil", "Comment s’entraîner au poker hors ligne"),
+        ):
+            trail = [(home, "/" + prefix), ("Guides", "/" + prefix + "articles/")]
+            self.assert_breadcrumbs(self.outputs[prefix + "articles/index.html"], label, trail)
+            self.assert_breadcrumbs(self.outputs[prefix + guide], label, trail + [(title, "/" + prefix + guide)])
+        for name, source in self.outputs.items():
+            path = name[3:] if name.startswith("fr/") else name
+            if name.endswith(".html") and not path.startswith("articles/"):
+                self.assertNotIn(b'class="breadcrumbs"', source)
+                self.assertNotIn("BreadcrumbList", [item["@type"] for item in self.schemas(source)])
+
     def copy_build_inputs(self):
         checkout = self.parent / "checkout"
         tracked = json.loads(self.outputs[".preview-inputs.json"])
@@ -237,8 +282,10 @@ class SiteTests(unittest.TestCase):
         pages = build.read_json(manifest.read_bytes())
         pages[route] = {
             "type": "article",
-            "en": {"title": "Future article", "description": "A future guide in English."},
-            "fr": {"title": "Futur article", "description": "Un futur guide en français."},
+            "en": {"title": "Future article", "description": "A future guide in English.",
+                   "card_title": "Review & practice", "card_summary": "An English card summary."},
+            "fr": {"title": "Futur article", "description": "Un futur guide en français.",
+                   "card_title": "Revoir puis jouer", "card_summary": "Un résumé en français."},
         }
         manifest.write_text(json.dumps(pages), encoding="utf-8")
         (checkout / "_site_src/pages/articles/future-article.html").write_text(
@@ -247,17 +294,30 @@ class SiteTests(unittest.TestCase):
             encoding="utf-8",
         )
         outputs = build.build_files(checkout)
-        for lang, headline in (("en", "Practice & review"), ("fr", "Jouer puis revoir")):
+        for lang, headline, label, home, title in (
+            ("en", "Practice & review", "Breadcrumb", "Home", "Review &amp; practice"),
+            ("fr", "Jouer puis revoir", "Fil d’Ariane", "Accueil", "Revoir puis jouer"),
+        ):
             with self.subTest(lang=lang):
                 path = build.page_path(route, lang)
                 source = outputs[build.output_name(path)]
                 self.assertIn(b'<meta property="og:type" content="article">', source)
-                article, = self.schemas(source)
+                article, = (item for item in self.schemas(source) if item["@type"] == "Article")
                 self.assertEqual(article["@type"], "Article")
                 self.assertEqual(article["headline"], headline)
                 self.assertEqual(article["description"], pages[route][lang]["description"])
                 self.assertEqual(article["inLanguage"], lang)
                 self.assertEqual(article["mainEntityOfPage"], build.ORIGIN + path)
+                hub = build.page_path("/articles/", lang)
+                self.assert_breadcrumbs(source, label, [
+                    (home, build.page_path("/", lang)), ("Guides", hub), (title, path),
+                ])
+                cards = outputs[build.output_name(hub)].decode("utf-8")
+                self.assertIn(f"<h2>{title}</h2>", cards)
+                self.assertIn(pages[route][lang]["card_summary"], cards)
+                first_guide = "how-to-practice-poker-offline.html"
+                self.assertLess(cards.index(f'href="{hub}{first_guide}"'), cards.index(f'href="{path}"'))
+                self.assertIn(f"<loc>{build.ORIGIN}{path}</loc>".encode(), outputs["sitemap.xml"])
 
     def test_check_reports_all_used_input_changes_without_writing(self):
         checkout = self.copy_build_inputs()
@@ -316,9 +376,20 @@ class SiteTests(unittest.TestCase):
         for route in ("/index.html", "/../index.html", "/fr/bots.html", "/FAQ.html"):
             with self.subTest(route=route), self.assertRaises(ValueError):
                 build.validate_routes({**pages, route: pages["/"]})
-        for route, page_type in (("/", "article"), ("/bots.html", "Article")):
+        for route, page_type in (("/", "article"), ("/articles/", "article"), ("/bots.html", "Article")):
             with self.subTest(route=route, page_type=page_type), self.assertRaisesRegex(ValueError, "Invalid page type"):
                 build.validate_routes({**pages, route: {**pages[route], "type": page_type}})
+        for route in ("/articles/index.html", "/fr/articles/index.html"):
+            for entries in ({route: pages["/"], **pages}, {**pages, route: pages["/"]}):
+                with self.subTest(route=route), self.assertRaisesRegex(ValueError, "Reserved English route"):
+                    build.validate_routes(entries)
+        article = pages["/articles/how-to-practice-poker-offline.html"]
+        for lang in build.LANGUAGES:
+            for field in ("card_title", "card_summary"):
+                value = article[lang].pop(field)
+                with self.subTest(lang=lang, field=field), self.assertRaisesRegex(ValueError, f"Missing {field}"):
+                    build.validate_routes(pages)
+                article[lang][field] = value
         for url in ("", "http://github.com/download.exe", "https://example.com/v1.7.7/installer.exe"):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 build.install_url({"latest_version": "1.7.7", "windows": {"url": url}})
