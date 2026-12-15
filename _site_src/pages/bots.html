@@ -6,8 +6,8 @@
 <h1 data-lang="fr">Entraînez-vous face à des adversaires aux styles bien distincts</h1>
 <p class="lead" data-lang="en">SparringPoker is an offline Texas Hold’em trainer for Android and Windows. Its statistically calibrated, rule-based bots play four distinct styles and adjust some decisions based on your observed tendencies.</p>
 <p class="lead" data-lang="fr">SparringPoker est une application d’entraînement au Texas Hold’em hors ligne pour Android et Windows. Ses bots suivent des règles et jouent selon quatre styles calibrés à partir de statistiques. Certaines décisions peuvent évoluer en fonction des tendances qu’ils observent dans votre jeu.</p>
-<p class="lead" data-lang="en">Practice realistic decisions, then review your play with statistics and personalized coaching. SparringPoker leaves equilibrium calculations to GTO solvers. Optional hand review prepares a prompt for an external AI assistant.</p>
-<p class="lead" data-lang="fr">Travaillez vos décisions à la table, puis revenez sur votre jeu avec vos statistiques et le coaching personnalisé. Pour un avis extérieur, vous pouvez préparer un prompt à partager avec un assistant IA. Le calcul de stratégies d’équilibre reste le terrain des solveurs GTO.</p>
+<p class="lead" data-lang="en">Learn to recognize different playing styles, adapt your decisions at the table and review your play with statistics and personalized coaching.</p>
+<p class="lead" data-lang="fr">Apprenez à reconnaître les différents styles de jeu, adaptez vos décisions à la table, puis analysez votre jeu grâce à vos statistiques et au coaching personnalisé.</p>
 <div class="actions">
 <a class="btn small" href="/#download"><span data-lang="en">Try all 4 styles free for 300 hands</span><span data-lang="fr">Essayer les quatre styles pendant 300 mains</span></a>
 <a class="btn secondary small" href="/"><span data-lang="en">← Back to overview</span><span data-lang="fr">← Retour à l’accueil</span></a>
@@ -106,10 +106,10 @@
 <div class="section-kicker" data-lang="fr">Validation</div>
 <h2 data-lang="en">How the bots are kept credible</h2>
 <h2 data-lang="fr">Comment nous testons le jeu des bots</h2>
-<p data-lang="en">A poker bot can look convincing for a few hands while still containing serious strategic or situational weaknesses. SparringPoker therefore validates its opponents at several complementary levels.</p>
-<p data-lang="fr">Quelques mains peuvent donner une impression trompeuse. Pour repérer les faiblesses des bots dans des situations précises, nous combinons plusieurs types de tests.</p>
+<p data-lang="en">We combine four complementary testing methods to preserve each opponent’s playing style and identify unintended strategic weaknesses.</p>
+<p data-lang="fr">Nous combinons quatre méthodes de test complémentaires pour préserver la cohérence de chaque style de jeu et repérer les faiblesses stratégiques non intentionnelles.</p>
 </div>
-<div class="cards-3">
+<div class="cards-4">
 <article class="card">
 <div class="step" data-lang="en">01 · AUTOMATED TESTING</div><div class="step" data-lang="fr">01 · TESTS AUTOMATISÉS</div>
 <strong class="card-title" data-lang="en">Catch logic regressions</strong>
@@ -125,11 +125,18 @@
 <p data-lang="fr">Les bots disputent de nombreuses mains entre eux en Heads-Up, Short Handed et Full Ring. Nous examinons leur VPIP, leur PFR, leur taux de 3-bet, leur agressivité, leurs c-bets et leur jeu au showdown.</p>
 </article>
 <article class="card">
-<div class="step" data-lang="en">03 · EDGE-CASE REPLAYS</div><div class="step" data-lang="fr">03 · REJOUER LES CAS DIFFICILES</div>
-<strong class="card-title" data-lang="en">Keep difficult fixes from coming back</strong>
+<div class="step" data-lang="en">03 · EDGE-CASE TESTS</div><div class="step" data-lang="fr">03 · TESTS DE CAS PARTICULIERS</div>
+<strong class="card-title" data-lang="en">Prevent fixed issues from recurring</strong>
 <strong class="card-title" data-lang="fr">Vérifier qu’un problème corrigé ne revient pas</strong>
 <p data-lang="en">Specific difficult situations discovered during development or simulation can be captured and replayed independently. Once corrected, they can remain in the regression suite so later changes do not silently reintroduce the same problem.</p>
 <p data-lang="fr">Nous pouvons enregistrer un coup difficile rencontré pendant le développement ou en simulation, puis le rejouer à part. Après correction, le garder dans la suite de tests aide à repérer une régression.</p>
+</article>
+<article class="card">
+<div class="step" data-lang="en">04 · AI-ASSISTED SCENARIO TESTING</div><div class="step" data-lang="fr">04 · TESTS DE SCÉNARIOS ASSISTÉS PAR IA</div>
+<strong class="card-title" data-lang="en">Put strategies to the test</strong>
+<strong class="card-title" data-lang="fr">Mettre les stratégies à l’épreuve</strong>
+<p data-lang="en">AI models help us identify particularly challenging strategic situations. We then create targeted test scenarios to challenge bot decisions and uncover potential weaknesses. AI is used during development and testing, not to run the bots during play.</p>
+<p data-lang="fr">Des modèles d’IA nous aident à identifier des situations stratégiques particulièrement délicates. Nous concevons ensuite des scénarios de test ciblés pour mettre à l’épreuve les décisions des bots et détecter d’éventuelles faiblesses. L’IA intervient dans le développement et les tests, pas dans le fonctionnement des bots pendant les parties.</p>
 </article>
 </div>
 </section>
@@ -139,8 +146,8 @@
 <p class="muted" style="margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px"><span data-lang="en">What validation is looking for</span><span data-lang="fr">Objectifs de validation</span></p>
 <h2 data-lang="en">The differences should be intentional</h2>
 <h2 data-lang="fr">Préserver les différences entre les profils</h2>
-<p data-lang="en">The purpose of calibration is not to make four bots that all converge toward the same strategy. It is to make sure their differences remain meaningful and coherent.</p>
-<p data-lang="fr">Nous vérifions que le calibrage conserve les différences voulues entre les quatre styles.</p>
+<p data-lang="en">Our goal is not to make all four bots play alike, but to preserve the coherence of each playing style while detecting unintended strategic weaknesses.</p>
+<p data-lang="fr">Notre objectif n’est pas de rendre tous les bots identiques, mais de préserver la cohérence de chaque style de jeu tout en détectant les faiblesses stratégiques non intentionnelles.</p>
 <ul>
 <li data-lang="en">Tighter and looser archetypes should remain meaningfully distinguishable.</li>
 <li data-lang="fr">Les profils serrés et les profils qui jouent plus large doivent rester distincts.</li>
@@ -153,14 +160,6 @@
 <li data-lang="en">Difficult individual situations should continue to produce sensible decisions after future changes.</li>
 <li data-lang="fr">Les décisions prises dans les cas difficiles doivent rester cohérentes après les modifications.</li>
 </ul>
-</div>
-<div class="box">
-<h2 data-lang="en">Why the Maniac is allowed to lose</h2>
-<h2 data-lang="fr">Pourquoi le Maniac peut être perdant</h2>
-<p data-lang="en">The Maniac is intentionally over-aggressive and may be a structural long-term loser against stronger strategies. That is part of the archetype, not a calibration failure.</p>
-<p data-lang="fr">Le Maniac joue volontairement très agressif. Face à de meilleures stratégies, il peut être perdant à long terme. Cela correspond au style que nous voulons reproduire.</p>
-<p data-lang="en">What the validation process is intended to catch are <strong>unintended</strong> weaknesses — behaviour that does not belong to the opponent's design.</p>
-<p data-lang="fr">Nous cherchons à repérer les faiblesses <strong>non intentionnelles</strong>, celles qui ne correspondent pas au style prévu.</p>
 </div>
 </div>
 </section>
@@ -189,12 +188,12 @@
 <div>
 <div class="section-kicker" data-lang="en">A focused training partner</div>
 <div class="section-kicker" data-lang="fr">Un outil d’entraînement</div>
-<h2 data-lang="en">What SparringPoker is — and what it is not</h2>
+<h2 data-lang="en">From poker theory to practice</h2>
 <h2 data-lang="fr">À quoi sert SparringPoker ?</h2>
-<p data-lang="en">SparringPoker is an offline training partner designed to expose you to repeated poker decisions against varied opponent styles. It is <strong>not a GTO solver</strong>, an online poker room or a real-money gambling application.</p>
-<p data-lang="fr">SparringPoker vous permet de travailler vos décisions hors ligne contre des profils variés. Ce n’est <strong>ni un solveur GTO</strong>, ni une salle de poker en ligne, ni une application de jeu d’argent réel.</p>
-<p data-lang="en">The goal is not to claim that every bot decision is theoretically perfect. The goal is to provide coherent, varied opponents that create credible situations in which to practise your own decision-making.</p>
-<p data-lang="fr">Les bots reproduisent des styles cohérents pour vous confronter à des coups crédibles. Leurs décisions ne sont pas toutes optimales, comme celles de joueurs réels.</p>
+<p data-lang="en">SparringPoker is designed to help you practice decisions against opponents with varied playing styles. While a GTO solver helps you study poker theory, SparringPoker puts you in realistic game situations to apply that knowledge and adapt your strategy to your opponents.</p>
+<p data-lang="fr">SparringPoker est conçu pour vous entraîner à prendre des décisions face à des adversaires aux styles variés. Là où un solveur GTO vous aide à étudier la théorie, SparringPoker vous place en situation de jeu pour mettre vos connaissances en pratique et apprendre à adapter votre stratégie à vos adversaires.</p>
+<p data-lang="en">The bots are designed to offer credible, varied decisions rather than theoretically perfect play. You train offline with virtual chips, without risking real money.</p>
+<p data-lang="fr">Les bots reproduisent des styles cohérents pour vous confronter à des coups crédibles, sans prétendre jouer chaque main de manière optimale. Vous vous entraînez hors ligne avec des jetons virtuels, sans risquer d’argent réel.</p>
 <p><a href="/articles/how-to-practice-poker-offline.html"><span data-lang="en">See how to put offline practice into a routine</span><span data-lang="fr">Découvrez comment organiser vos séances hors ligne</span></a></p>
 </div>
 <a class="cta secondary" href="screenshots.html"><span data-lang="en">See the app in action</span><span data-lang="fr">Voir l’application en action</span></a>

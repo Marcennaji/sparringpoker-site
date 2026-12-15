@@ -55,7 +55,7 @@
 
 <p class="lead">SparringPoker est une application d’entraînement au Texas Hold’em hors ligne pour Android et Windows. Ses bots suivent des règles et jouent selon quatre styles calibrés à partir de statistiques. Certaines décisions peuvent évoluer en fonction des tendances qu’ils observent dans votre jeu.</p>
 
-<p class="lead">Travaillez vos décisions à la table, puis revenez sur votre jeu avec vos statistiques et le coaching personnalisé. Pour un avis extérieur, vous pouvez préparer un prompt à partager avec un assistant IA. Le calcul de stratégies d’équilibre reste le terrain des solveurs GTO.</p>
+<p class="lead">Apprenez à reconnaître les différents styles de jeu, adaptez vos décisions à la table, puis analysez votre jeu grâce à vos statistiques et au coaching personnalisé.</p>
 <div class="actions">
 <a class="btn small" href="/fr/#download"><span>Essayer les quatre styles pendant 300 mains</span></a>
 <a class="btn secondary small" href="/fr/"><span>← Retour à l’accueil</span></a>
@@ -155,9 +155,9 @@
 
 <h2>Comment nous testons le jeu des bots</h2>
 
-<p>Quelques mains peuvent donner une impression trompeuse. Pour repérer les faiblesses des bots dans des situations précises, nous combinons plusieurs types de tests.</p>
+<p>Nous combinons quatre méthodes de test complémentaires pour préserver la cohérence de chaque style de jeu et repérer les faiblesses stratégiques non intentionnelles.</p>
 </div>
-<div class="cards-3">
+<div class="cards-4">
 <article class="card">
 <div class="step">01 · TESTS AUTOMATISÉS</div>
 
@@ -173,11 +173,18 @@
 <p>Les bots disputent de nombreuses mains entre eux en Heads-Up, Short Handed et Full Ring. Nous examinons leur VPIP, leur PFR, leur taux de 3-bet, leur agressivité, leurs c-bets et leur jeu au showdown.</p>
 </article>
 <article class="card">
-<div class="step">03 · REJOUER LES CAS DIFFICILES</div>
+<div class="step">03 · TESTS DE CAS PARTICULIERS</div>
 
 <strong class="card-title">Vérifier qu’un problème corrigé ne revient pas</strong>
 
 <p>Nous pouvons enregistrer un coup difficile rencontré pendant le développement ou en simulation, puis le rejouer à part. Après correction, le garder dans la suite de tests aide à repérer une régression.</p>
+</article>
+<article class="card">
+<div class="step">04 · TESTS DE SCÉNARIOS ASSISTÉS PAR IA</div>
+
+<strong class="card-title">Mettre les stratégies à l’épreuve</strong>
+
+<p>Des modèles d’IA nous aident à identifier des situations stratégiques particulièrement délicates. Nous concevons ensuite des scénarios de test ciblés pour mettre à l’épreuve les décisions des bots et détecter d’éventuelles faiblesses. L’IA intervient dans le développement et les tests, pas dans le fonctionnement des bots pendant les parties.</p>
 </article>
 </div>
 </section>
@@ -188,7 +195,7 @@
 
 <h2>Préserver les différences entre les profils</h2>
 
-<p>Nous vérifions que le calibrage conserve les différences voulues entre les quatre styles.</p>
+<p>Notre objectif n’est pas de rendre tous les bots identiques, mais de préserver la cohérence de chaque style de jeu tout en détectant les faiblesses stratégiques non intentionnelles.</p>
 <ul>
 
 <li>Les profils serrés et les profils qui jouent plus large doivent rester distincts.</li>
@@ -201,14 +208,6 @@
 
 <li>Les décisions prises dans les cas difficiles doivent rester cohérentes après les modifications.</li>
 </ul>
-</div>
-<div class="box">
-
-<h2>Pourquoi le Maniac peut être perdant</h2>
-
-<p>Le Maniac joue volontairement très agressif. Face à de meilleures stratégies, il peut être perdant à long terme. Cela correspond au style que nous voulons reproduire.</p>
-
-<p>Nous cherchons à repérer les faiblesses <strong>non intentionnelles</strong>, celles qui ne correspondent pas au style prévu.</p>
 </div>
 </div>
 </section>
@@ -240,9 +239,9 @@
 
 <h2>À quoi sert SparringPoker ?</h2>
 
-<p>SparringPoker vous permet de travailler vos décisions hors ligne contre des profils variés. Ce n’est <strong>ni un solveur GTO</strong>, ni une salle de poker en ligne, ni une application de jeu d’argent réel.</p>
+<p>SparringPoker est conçu pour vous entraîner à prendre des décisions face à des adversaires aux styles variés. Là où un solveur GTO vous aide à étudier la théorie, SparringPoker vous place en situation de jeu pour mettre vos connaissances en pratique et apprendre à adapter votre stratégie à vos adversaires.</p>
 
-<p>Les bots reproduisent des styles cohérents pour vous confronter à des coups crédibles. Leurs décisions ne sont pas toutes optimales, comme celles de joueurs réels.</p>
+<p>Les bots reproduisent des styles cohérents pour vous confronter à des coups crédibles, sans prétendre jouer chaque main de manière optimale. Vous vous entraînez hors ligne avec des jetons virtuels, sans risquer d’argent réel.</p>
 <p><a href="/fr/articles/how-to-practice-poker-offline.html"><span>Découvrez comment organiser vos séances hors ligne</span></a></p>
 </div>
 <a class="cta secondary" href="/fr/screenshots.html"><span>Voir l’application en action</span></a>

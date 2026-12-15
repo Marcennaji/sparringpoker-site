@@ -54,7 +54,7 @@
 
 <p class="lead">SparringPoker is an offline Texas Hold’em trainer for Android and Windows. Its statistically calibrated, rule-based bots play four distinct styles and adjust some decisions based on your observed tendencies.</p>
 
-<p class="lead">Practice realistic decisions, then review your play with statistics and personalized coaching. SparringPoker leaves equilibrium calculations to GTO solvers. Optional hand review prepares a prompt for an external AI assistant.</p>
+<p class="lead">Learn to recognize different playing styles, adapt your decisions at the table and review your play with statistics and personalized coaching.</p>
 
 <div class="actions">
 <a class="btn small" href="/#download"><span>Try all 4 styles free for 300 hands</span></a>
@@ -154,10 +154,10 @@
 
 <h2>How the bots are kept credible</h2>
 
-<p>A poker bot can look convincing for a few hands while still containing serious strategic or situational weaknesses. SparringPoker therefore validates its opponents at several complementary levels.</p>
+<p>We combine four complementary testing methods to preserve each opponent’s playing style and identify unintended strategic weaknesses.</p>
 
 </div>
-<div class="cards-3">
+<div class="cards-4">
 <article class="card">
 <div class="step">01 · AUTOMATED TESTING</div>
 <strong class="card-title">Catch logic regressions</strong>
@@ -173,10 +173,17 @@
 
 </article>
 <article class="card">
-<div class="step">03 · EDGE-CASE REPLAYS</div>
-<strong class="card-title">Keep difficult fixes from coming back</strong>
+<div class="step">03 · EDGE-CASE TESTS</div>
+<strong class="card-title">Prevent fixed issues from recurring</strong>
 
 <p>Specific difficult situations discovered during development or simulation can be captured and replayed independently. Once corrected, they can remain in the regression suite so later changes do not silently reintroduce the same problem.</p>
+
+</article>
+<article class="card">
+<div class="step">04 · AI-ASSISTED SCENARIO TESTING</div>
+<strong class="card-title">Put strategies to the test</strong>
+
+<p>AI models help us identify particularly challenging strategic situations. We then create targeted test scenarios to challenge bot decisions and uncover potential weaknesses. AI is used during development and testing, not to run the bots during play.</p>
 
 </article>
 </div>
@@ -187,7 +194,7 @@
 <p class="muted" style="margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px"><span>What validation is looking for</span></p>
 <h2>The differences should be intentional</h2>
 
-<p>The purpose of calibration is not to make four bots that all converge toward the same strategy. It is to make sure their differences remain meaningful and coherent.</p>
+<p>Our goal is not to make all four bots play alike, but to preserve the coherence of each playing style while detecting unintended strategic weaknesses.</p>
 
 <ul>
 <li>Tighter and looser archetypes should remain meaningfully distinguishable.</li>
@@ -201,14 +208,6 @@
 <li>Difficult individual situations should continue to produce sensible decisions after future changes.</li>
 
 </ul>
-</div>
-<div class="box">
-<h2>Why the Maniac is allowed to lose</h2>
-
-<p>The Maniac is intentionally over-aggressive and may be a structural long-term loser against stronger strategies. That is part of the archetype, not a calibration failure.</p>
-
-<p>What the validation process is intended to catch are <strong>unintended</strong> weaknesses — behaviour that does not belong to the opponent's design.</p>
-
 </div>
 </div>
 </section>
@@ -237,11 +236,11 @@
 <div>
 <div class="section-kicker">A focused training partner</div>
 
-<h2>What SparringPoker is — and what it is not</h2>
+<h2>From poker theory to practice</h2>
 
-<p>SparringPoker is an offline training partner designed to expose you to repeated poker decisions against varied opponent styles. It is <strong>not a GTO solver</strong>, an online poker room or a real-money gambling application.</p>
+<p>SparringPoker is designed to help you practice decisions against opponents with varied playing styles. While a GTO solver helps you study poker theory, SparringPoker puts you in realistic game situations to apply that knowledge and adapt your strategy to your opponents.</p>
 
-<p>The goal is not to claim that every bot decision is theoretically perfect. The goal is to provide coherent, varied opponents that create credible situations in which to practise your own decision-making.</p>
+<p>The bots are designed to offer credible, varied decisions rather than theoretically perfect play. You train offline with virtual chips, without risking real money.</p>
 
 <p><a href="/articles/how-to-practice-poker-offline.html"><span>See how to put offline practice into a routine</span></a></p>
 </div>
