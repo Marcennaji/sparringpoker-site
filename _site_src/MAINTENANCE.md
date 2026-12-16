@@ -119,7 +119,7 @@ git push origin main
 ```powershell
 [xml]$sitemap = (Invoke-WebRequest -UseBasicParsing https://sparringpoker.com/sitemap.xml).Content
 $urls = @($sitemap.SelectNodes('//*[local-name()="loc"]') | ForEach-Object InnerText)
-if ($urls.Count -ne 18 -or @($urls | Sort-Object -Unique).Count -ne 18) { throw 'Unexpected production sitemap' }
+if ($urls.Count -ne 20 -or @($urls | Sort-Object -Unique).Count -ne 20) { throw 'Unexpected production sitemap' }
 foreach ($url in $urls) {
     $result = Invoke-WebRequest -UseBasicParsing -Uri $url -MaximumRedirection 0
     if ($result.StatusCode -ne 200) { throw "Unexpected response for $url" }
