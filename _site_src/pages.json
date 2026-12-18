@@ -118,6 +118,21 @@
       "card_title": "Comprendre ses statistiques de poker",
       "card_summary": "Comprenez le VPIP, le PFR et les autres statistiques. Apprenez à repérer vos points faibles, à analyser vos décisions et à définir vos objectifs d’entraînement."
     }
+  },
+  "/articles/poker-player-types.html": {
+    "type": "article",
+    "en": {
+      "title": "Poker Player Types: TAG, LAG and Maniac | SparringPoker",
+      "description": "Learn to identify poker playing styles, interpret opponent tendencies and adapt your decisions with practical Texas Hold’em training exercises.",
+      "card_title": "Learn to read your poker opponents",
+      "card_summary": "Recognize poker player types, refine your reads and adapt your decisions. Practice with concrete examples and SparringPoker’s Opponent Reading mode."
+    },
+    "fr": {
+      "title": "Profils de joueurs au poker : TAG, LAG et Maniac | SparringPoker",
+      "description": "Apprenez à reconnaître les différents styles de jeu au poker, à interpréter les comportements adverses et à adapter vos décisions grâce à des exercices pratiques.",
+      "card_title": "Apprendre à lire ses adversaires",
+      "card_summary": "Apprenez à reconnaître les profils de joueurs, à affiner votre lecture et à adapter vos décisions grâce à des exercices et au mode « Profils cachés »."
+    }
   }
 }
 
