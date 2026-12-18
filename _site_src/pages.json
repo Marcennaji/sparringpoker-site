@@ -133,6 +133,21 @@
       "card_title": "Apprendre à lire ses adversaires",
       "card_summary": "Apprenez à reconnaître les profils de joueurs, à affiner votre lecture et à adapter vos décisions grâce à des exercices et au mode « Profils cachés »."
     }
+  },
+  "/articles/poker-hand-analysis.html": {
+    "type": "article",
+    "en": {
+      "title": "Poker Hand Analysis: How to Review Your Hands | SparringPoker",
+      "description": "Learn how to analyze your Texas Hold’em hands, evaluate decisions without outcome bias and turn hand reviews into practical training goals.",
+      "card_title": "Learn to review your poker hands",
+      "card_summary": "Review your decisions street by street, avoid outcome bias and build a practical 15-minute hand review routine, with optional AI-assisted analysis."
+    },
+    "fr": {
+      "title": "Analyse de mains de poker : méthode et exercices | SparringPoker",
+      "description": "Apprenez à analyser vos mains de Texas Hold’em, à évaluer vos décisions sans biais de résultat et à transformer vos erreurs en objectifs d’entraînement.",
+      "card_title": "Apprendre à analyser ses mains",
+      "card_summary": "Analysez vos décisions street par street, évitez le biais de résultat et adoptez une routine de revue en 15 minutes, avec une analyse IA facultative."
+    }
   }
 }
 
