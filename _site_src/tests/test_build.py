@@ -82,6 +82,7 @@ class LocalizationTests(unittest.TestCase):
     def test_rejects_ambiguous_or_unsupported_markup_in_both_languages(self):
         for source in ('<p data-lang="es"></p>', '<div data-lang="en"><i data-lang="fr"></i></div>',
                        '<img data-alt-en="No counterpart">', '<img data-srcset-en="unsupported">', '<img data-alt-es="Otra">',
+                       '<img data-width-en="100">', '<img data-height-fr="100">',
                        '<p data-alt-en="One" data-alt-en="Two"></p>', '<div><em></div>',
                        '<!DOCTYPE html>', '<a data-windows-installer href="#different">Download</a>'):
             with self.subTest(source=source), self.assertRaises(ValueError):
@@ -348,6 +349,31 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual([a["href"] for a in cards], ["/" + prefix + page for page in order])
                 self.assertEqual([a["aria-label"] for a in cards],
                                  [f"{label} – {ARTICLE_COPY[page][lang][1]}" for page in order])
+
+    def test_homepage_screenshots_have_localized_sources_dimensions_and_enlargement(self):
+        directory = "/assets/images/screenshots/tablette/"
+        stems = ("tablet main table", "tablet how to improve", "tablet opponent reading",
+                 "tablet how to improve detailed", "tablet replay screen")
+        for prefix, suffix in (("", ""), ("fr/", "-fr")):
+            with self.subTest(page=prefix + "index.html"):
+                document = Document(self.outputs[prefix + "index.html"])
+                screenshots = [img for img in document.tags["img"] if img["src"].startswith(directory)]
+                expected = [directory + stem + suffix + ".png" for stem in stems]
+                self.assertEqual([img["src"] for img in screenshots], expected)
+                for image in screenshots:
+                    data = self.outputs[image["src"].lstrip("/")]
+                    self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                    self.assertEqual(data[12:16], b"IHDR")
+                    dimensions = (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+                    self.assertEqual((int(image["width"]), int(image["height"])), dimensions)
+                    self.assertTrue(image["alt"].strip())
+                self.assertEqual(screenshots[0]["fetchpriority"], "high")
+                self.assertTrue(all(image.get("loading") == "lazy" for image in screenshots[1:]))
+                enlargement = [a for a in document.tags["a"] if a.get("href", "").startswith(directory)]
+                self.assertEqual([a["href"] for a in enlargement], [expected[3], expected[3]])
+                for link in enlargement:
+                    self.assertEqual(link["target"], "_blank")
+                    self.assertTrue({"noopener", "noreferrer"} <= set(link["rel"].split()))
 
     def copy_build_inputs(self):
         checkout = self.parent / "checkout"

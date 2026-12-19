@@ -27,8 +27,9 @@ a{color:var(--gold-2);text-decoration:none} a:hover{text-decoration:underline} i
 /* Step 3 accessibility and interaction polish */
 .skip-link{position:fixed;left:12px;top:10px;z-index:9999;transform:translateY(-150%);padding:10px 14px;border-radius:10px;background:#f2d66c;color:#161509;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .skip-link:focus{transform:translateY(0);text-decoration:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:8px}
 .lang-btn:focus-visible{outline-offset:2px}
+main p a:not(.cta,.btn,.download-btn),main li a:not(nav a,.cta,.btn,.download-btn),main figcaption a{text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:620px){.download-btn{min-height:58px}.download-panel{padding:21px}}
 .is-android-phone .windows-only{display:none!important}
 .is-android-phone .download-platforms{grid-template-columns:1fr}
