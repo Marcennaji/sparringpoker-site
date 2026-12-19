@@ -104,21 +104,6 @@
       "card_summary": "Choisissez des adversaires crédibles, apprenez à lire leurs profils et à analyser vos décisions. Une routine de 30 minutes et un programme sur sept jours pour progresser sans argent réel."
     }
   },
-  "/articles/poker-statistics-vpip-pfr-leaks.html": {
-    "type": "article",
-    "en": {
-      "title": "Poker Statistics: VPIP, PFR and Leaks | SparringPoker",
-      "description": "Learn what VPIP, PFR and other poker statistics measure, how to assess sample reliability and how to identify and work on leaks in your Texas Hold’em game.",
-      "card_title": "Understanding your poker statistics",
-      "card_summary": "Understand VPIP, PFR and other key poker stats. Learn to identify potential leaks, review your decisions and turn statistical insights into practical training."
-    },
-    "fr": {
-      "title": "Statistiques poker : VPIP, PFR et identification des leaks | SparringPoker",
-      "description": "Comprenez le VPIP, le PFR et les autres statistiques de poker, évaluez leur fiabilité et apprenez à identifier et corriger vos points faibles au Texas Hold’em.",
-      "card_title": "Comprendre ses statistiques de poker",
-      "card_summary": "Comprenez le VPIP, le PFR et les autres statistiques. Apprenez à repérer vos points faibles, à analyser vos décisions et à définir vos objectifs d’entraînement."
-    }
-  },
   "/articles/poker-player-types.html": {
     "type": "article",
     "en": {
@@ -147,6 +132,21 @@
       "description": "Apprenez à analyser vos mains de Texas Hold’em, à évaluer vos décisions sans biais de résultat et à transformer vos erreurs en objectifs d’entraînement.",
       "card_title": "Apprendre à analyser ses mains",
       "card_summary": "Analysez vos décisions street par street, évitez le biais de résultat et adoptez une routine de revue en 15 minutes, avec une analyse IA facultative."
+    }
+  },
+  "/articles/poker-statistics-vpip-pfr-leaks.html": {
+    "type": "article",
+    "en": {
+      "title": "Poker Statistics: VPIP, PFR and Leaks | SparringPoker",
+      "description": "Learn what VPIP, PFR and other poker statistics measure, how to assess sample reliability and how to identify and work on leaks in your Texas Hold’em game.",
+      "card_title": "Understanding your poker statistics",
+      "card_summary": "Understand VPIP, PFR and other key poker stats. Learn to identify potential leaks, review your decisions and turn statistical insights into practical training."
+    },
+    "fr": {
+      "title": "Statistiques poker : VPIP, PFR et identification des leaks | SparringPoker",
+      "description": "Comprenez le VPIP, le PFR et les autres statistiques de poker, évaluez leur fiabilité et apprenez à identifier et corriger vos points faibles au Texas Hold’em.",
+      "card_title": "Comprendre ses statistiques de poker",
+      "card_summary": "Comprenez le VPIP, le PFR et les autres statistiques. Apprenez à repérer vos points faibles, à analyser vos décisions et à définir vos objectifs d’entraînement."
     }
   }
 }

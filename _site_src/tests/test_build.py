@@ -334,6 +334,21 @@ class SiteTests(unittest.TestCase):
                         self.assertNotRegex("".join(item.text).strip(), r"^\d+\s*[.)]", link["href"])
                     self.assertEqual(parsed.tags["a"][-1]["href"], "#questions")
 
+    def test_guides_hub_cards_follow_training_order(self):
+        order = (
+            "articles/how-to-practice-poker-offline.html",
+            "articles/poker-player-types.html",
+            "articles/poker-hand-analysis.html",
+            "articles/poker-statistics-vpip-pfr-leaks.html",
+        )
+        for lang, prefix, label in (("en", "", "Read the guide"), ("fr", "fr/", "Lire le guide")):
+            with self.subTest(lang=lang):
+                hub = Document(self.outputs[prefix + "articles/index.html"])
+                cards = [a for a in hub.tags["a"] if "guide-card-link" in a.get("class", "").split()]
+                self.assertEqual([a["href"] for a in cards], ["/" + prefix + page for page in order])
+                self.assertEqual([a["aria-label"] for a in cards],
+                                 [f"{label} – {ARTICLE_COPY[page][lang][1]}" for page in order])
+
     def copy_build_inputs(self):
         checkout = self.parent / "checkout"
         tracked = json.loads(self.outputs[".preview-inputs.json"])
