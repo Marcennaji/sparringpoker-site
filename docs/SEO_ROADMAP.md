@@ -1,10 +1,10 @@
 # SparringPoker — SEO Roadmap
 
-- Version : 1.16
-- Création : 2026-12-13 ; dernière mise à jour : 2026-12-15
+- Version : 1.17
+- Création : 2026-12-13 ; dernière mise à jour : 2026-12-19
 - Périmètre : https://sparringpoker.com/ (Android et Windows)
 - Document associé : [SEO_METRICS.md](SEO_METRICS.md)
-- Étapes actives : **C2 — enrichissement du guide existant**, puis C4 ; C1 et B6 validées techniquement sur rapport, commit et publication C1 à confirmer. B5 publiée selon le mainteneur ; B1/B3/B4 publiées le 2026-12-15. Contrôles de production et notifications IndexNow à confirmer ; A1/A3 non bloquants ; B2 conditionnelle.
+- Étapes actives : **préparation de publication puis C9 — mesure**. C1, C2, C3, C4, C6 et le maillage interne C8 sont validés localement en EN/FR. C5 reportée, C7 intégrée à C6 ; production de nouveaux guides suspendue. La publication du lot de 26 URL, l'indexation et les résultats restent à confirmer. B5 publiée selon le mainteneur ; B1/B3/B4 publiées le 2026-12-15. A1/A3 non bloquants ; B2 conditionnelle.
 
 ## 1. Objectif et périmètre
 
@@ -120,21 +120,55 @@ Ordre opérationnel validé le 2026-12-13 : B1 dès maintenant ; B3 puis B4 (pub
 
 ## 5. Phase C — Enrichissement éditorial
 
-Ordre proposé après A2 (à valider) : C1/C2 d’abord, puis C4 (statistiques VPIP/PFR et correction des faiblesses) comme premier test spécialisé ; C3 et C6 ensuite, puis C5/C7. Google fournit un signal de demande pour Read/Review/Improve malgré les ND Bing : voir METRICS §5.9. Guide débutant Texas Hold’em orienté premier entraînement : proposition supplémentaire à fort volume potentiel, à tester sans retarder les guides à forte adéquation produit ; non encore approuvée. Ne pas renuméroter C3–C9. Difficulté SEO et conversion inconnues ; maintenir les quatre piliers et la localisation FR. Pour chaque guide : intention distincte, contenu original, exemples vérifiables, illustrations légères si utiles, traduction FR, intégration à la navigation et au sitemap, liens internes pertinents, CTA honnête et non intrusif. Vérifier la lisibilité mobile et prévoir une mesure des impressions/clics sur l'URL. Ne pas présenter les observations des bots comme des résultats universels de poker ; distinguer simulation, hypothèse et observation.
+Ordre historiquement proposé après A2 : C1/C2, C4, C3/C6, puis C5/C7. Google fournit un signal de demande pour Read/Review/Improve malgré les ND Bing (METRICS §5.9). Décision du 2026-12-19 : les quatre piliers disposent désormais de guides bilingues dédiés ; ordre pédagogique du hub **Practice (C2) → Read (C3) → Review (C6) → Improve (C4)**. Suspendre les nouveaux guides, y compris la proposition pour débutants, jusqu'au bilan SEO. Conserver les identifiants C1–C9. Difficulté SEO et conversion restent inconnues. Les critères éditoriaux demeurent : intention distincte, contenu original, exemples vérifiables, localisation, navigation et sitemap, liens pertinents, CTA honnête, lisibilité mobile et mesure par URL. Distinguer simulation, hypothèse et observation.
 
 - [x] **C1 — Créer la rubrique Poker Training Guides (validation technique ; publication à confirmer).** Canoniques `/articles/` et `/fr/articles/` ; sorties `articles/index.html` et `fr/articles/index.html`. Organisation progressive selon les quatre piliers ; une carte initiale, sans rubriques vides.
   - Préparation après B5 : proposer `/articles/` et `/fr/articles/` comme canoniques, conserver la route existante du guide ; une source bilingue et deux sorties statiques, navigation localisée, génération via le manifeste, métadonnées propres au hub, `og:type=website` pour la rubrique, Article pour le guide, fils d’Ariane visibles et BreadcrumbList cohérents sur le guide. Une seule carte tant qu’il n’existe qu’un guide, sans liens fictifs ni rubriques vides ; design mobile existant, aucun nouvel outil. Vérifier la compatibilité des routes répertoire avec le générateur et IndexNow. Plan et textes à valider avant implémentation.
   - Rapport final C1 (2026-12-15) : source bilingue `_site_src/pages/articles/index.html`, template `guide-card.html`, liste automatique en ordre du manifeste à partir des entrées `type: article` avec titres/résumés localisés explicites `card_title` et `card_summary`. Navigation Guides dans le header et le footer, lien vers la rubrique depuis les accueils, ressources externes conservées séparément. Fils d’Ariane visibles et BreadcrumbList localisés sur le hub et les guides ; Article et SoftwareApplication inchangés. Maintenance documentée ; aucun changement Python individuel requis pour un futur guide respectant le contrat du manifeste.
   - Validation rapportée par Codex : 54 tests réussis, `--check` et `git diff --check` réussis ; 20 canoniques uniques, hreflang, liens localisés et breadcrumbs cohérents. Corps des deux guides inchangés hors breadcrumbs. Chrome : 80 contrôles réussis, clavier et navigation sans JavaScript validés EN/FR. Image Jekyll `jekyll-build-pages:v1.0.13` retrouvée : 20 HTML identiques octet pour octet, 20 routes HTTP 200 sans redirection dans l’artefact local, exclusions de développement validées. IndexNow dry-run : 20 URL, deux chemins de hub simulés correctement convertis en canoniques avec slash final. Aucune soumission réelle ni publication C1 confirmée.
   - Acceptation technique sur rapport, sans réexécution indépendante. Commit proposé : `seo: add bilingual poker training guides hub`. Vérifier les nouveaux hubs et le sitemap public après publication, puis soumettre les 20 URL une fois si approprié (navigation commune modifiée). B6 clôturée techniquement ; passer à C2, avec validation du contenu éditorial avant intégration.
-- [ ] **C2 — Enrichir le guide existant.** Conserver `/articles/how-to-practice-poker-offline.html` ; ajouter une routine pratique, exemples et liens avec Opponent Reading, Replay, coaching et Progress Tracking. Éviter les doublons avec de futurs guides.
-- [ ] **C3 — Guide Opponent Reading.** « How to Identify Different Poker Player Types » : profils, observations, limites des échantillons, exercice de lecture sans profil révélé.
-- [ ] **C4 — Guide d'analyse des faiblesses.** Titre de travail proposé : « Poker Statistics Explained: VPIP, PFR and How to Find Leaks » ; interpréter les statistiques réellement disponibles, prioriser une faiblesse, travailler puis réévaluer. Ne pas présenter SparringPoker comme HUD pour le jeu en ligne.
-- [ ] **C5 — Guide de progression.** « How to Track Your Poker Progress » : périodes comparables, taille d'échantillon, limites des résultats bruts.
-- [ ] **C6 — Guide de revue des mains.** « How to Review Your Own Poker Hands » : décisions, contexte disponible, biais de résultat, exemple de replay.
-- [ ] **C7 — Guide d'analyse IA.** « How to Use ChatGPT to Analyze Poker Decisions » : analyse après la main, limites de l'IA et partage volontaire, pas de RTA.
-- [ ] **C8 — Liens internes et externes.** Maillage entre guides et fonctionnalités ; poursuivre les contacts éditoriaux spécialisés et partenaires complémentaires en parallèle, sans achat de liens. Préserver la base de prospects du 28 novembre ; ne pas relancer systématiquement des demandes déjà engagées (Uptodown en attente).
+- [x] **C2 — Practice.** Guide existant enrichi, `/articles/how-to-practice-poker-offline.html` et variante FR conservées ; routine, exemples et liens vers les autres piliers. Éditorial intégré et validé localement.
+- [x] **C3 — Read.** `/articles/poker-player-types.html` et variante FR ; profils, observations, limites des échantillons et exercices. Éditorial intégré et validé localement.
+- [x] **C4 — Improve.** `/articles/poker-statistics-vpip-pfr-leaks.html` et variante FR ; statistiques et correction des faiblesses. Éditorial intégré et validé localement ; publication conditionnée à la version de l'application décrite ci-dessous.
+- [ ] **C5 — Guide de progression (reporté).** « How to Track Your Poker Progress » : périodes comparables, taille d'échantillon, limites des résultats bruts. Réexaminer après mesure de la performance SEO.
+- [x] **C6 — Review.** `/articles/poker-hand-analysis.html` et variante FR ; décisions, contexte, biais de résultat, replay et analyse IA facultative. Éditorial intégré et validé localement.
+- [ ] **C7 — Guide d'analyse IA (abandonné comme article autonome).** Son contenu essentiel est intégré à C6 : analyse après la main, limites de l'IA, partage volontaire. Aucun nouvel article prévu.
+- [ ] **C8 — Liens internes et externes.** Maillage interne et classement du hub terminés et validés localement. Prospection externe distincte, non clôturée ; préserver la base du 28 novembre, sans achat de liens ni relance systématique (Uptodown en attente).
 - [ ] **C9 — Mesurer et décider.** Bilans à 30, 60 et 90 jours après déploiement significatif, puis mensuellement ; comparer fenêtres de même durée, annoter les changements, distinguer requêtes de marque, hors marque et non détaillées. Conserver, modifier ou abandonner les expérimentations selon les données ; ne pas attribuer automatiquement un changement à une action particulière.
+
+### Finalisation des quatre guides — bilan local du 2026-12-19
+
+| Étape | Résultat approuvé |
+|---|---|
+| 1 — Régressions | Attentes obsolètes réconciliées avec l'éditorial approuvé et couverture des 26 pages, huit Article/BreadcrumbList et métadonnées localisées ; 54 tests réussis. |
+| 2 — Mise en forme | 50 préfixes numériques redondants supprimés dans les sommaires C3/C6, listes ordonnées et ancres préservées ; dimensions de deux captures corrigées, liens d'agrandissement harmonisés, test ciblé ; 55 tests réussis. |
+| 3 — Cohérence et accueil | Offre permanente de jeu gratuit illimité mise en avant, 300 premières mains toutes fonctionnalités débloquées comme avantage supplémentaire ; CTA « Download for free » / « Télécharger gratuitement », sans publicité, compte obligatoire ni abonnement ; bénéfices des adversaires et cohérence produit révisés. Hypothèse commerciale à mesurer (METRICS §8), 55 tests réussis. |
+| 4 — Maillage et hub | 18 liens localisés ajoutés, ordre C2/C3/C6/C4 dans les deux hubs, URLs et cartes préservées ; 56 tests réussis. |
+| 5 — Validation technique | Cinq captures françaises intégrées à l'accueil FR ; dimensions intrinsèques localisées, liens contextuels soulignés et focus clavier renforcé. 57 tests (20 générateur, 24 utilitaires SEO, 13 IndexNow), 130 contrôles Chrome (26 pages × 320/360/414/768/1440 px), navigation clavier, ancres, agrandissements, tableaux et exercices validés. |
+| 6 — Documentation | Roadmap, Metrics et maintenance actualisées ; préparation du plan de publication et de mesure. |
+
+Audit H1 clôturé : 26 sorties avec exactement un H1 non vide et hiérarchie cohérente ; deux H1 localisés conservés dans chacun des 13 fragments sources. Le signal Bing est compatible avec une ancienne version (`788157f` contenait deux H1 sur l'accueil) ; date de crawl inconnue. Aucune modification ni test supplémentaire consacré à ce signal.
+
+Référence locale avant documentation : `3d90790` (étape 5), précédée de `d152246` (étape 4), `e89722c` (étapes 2–3) et `b2523bc` (étape 1). Les vérifications locales ne démontrent ni publication, ni indexation, ni amélioration du trafic ou des conversions. Contrôles d'accessibilité ciblés réalisés ; lecteur d'écran et audit WCAG exhaustif non réalisés. Docker, Jekyll, Ruby et Bundler indisponibles lors de l'étape 5 : emballage Pages compatible non validé pour ce lot, sans nouvelle installation.
+
+### Dépendance de publication — application
+
+Le calcul des occasions légales de continuation bet au flop décrit dans C4 dépend du correctif applicatif `dfd4339f` (OBS-04B.2). Vérification locale le 2026-12-19 : HEAD application `7bb70520`, `git describe` = `v1.7.7-50-g7bb70520`, aucun tag local contenant le correctif. La version publique destinée à inclure le correctif reste à identifier ; sa disponibilité en téléchargement Windows et sur les canaux Android concernés reste à confirmer. Le site annonce actuellement 1.7.7 (2026-11-29, `assets/version.json`). Vérifier version, date, installateur et liens de téléchargement avec la version réellement distribuée avant de publier le lot. Aucun changement de l'application ou des données de version du site durant cette étape.
+
+Le libellé applicatif « Won w/o Showdown » affiché pour WWSF est un sujet distinct côté application. C4 définit correctement WWSF (part des pots gagnés après avoir vu le flop) ; aucune correction éditoriale nécessaire pour ce motif.
+
+### Checklist de publication (mainteneur, après autorisation explicite)
+
+1. Relire et committer les trois documents finaux.
+2. Identifier la version intégrant `dfd4339f` et vérifier sa disponibilité effective sur les canaux de distribution concernés.
+3. Vérifier les versions annoncées, le changelog et les destinations des téléchargements Android et Windows ; appliquer si nécessaire la procédure Release de [MAINTENANCE.md](../_site_src/MAINTENANCE.md) avec validation.
+4. Réexécuter les suites, `--check` (HTML et sitemap), `git diff --check` et le dry-run IndexNow (26 canoniques uniques).
+5. Vérifier le diff Git complet de la version prévue, la configuration Pages (source/branche/dossier), les exclusions `_config.yml`, CNAME et le SHA exact du dernier déploiement réussi. Enregistrer ce SHA comme référence de retour arrière.
+6. Après autorisation, publier la révision revue via le workflow GitHub Pages existant. Vérifier le succès dans Actions et le SHA effectivement déployé. Ce contrôle constitue aussi la vérification d'emballage Pages restant à effectuer.
+7. Confirmer le site public, les 26 réponses HTTP 200 sans redirection, accueils, hubs et guides EN/FR, navigation, CTA, ressources CSS/JS, cinq captures FR et liens d'agrandissement. Vérifier les exclusions de développement et les documents SEO dans l'artefact.
+8. Comparer les 26 URL uniques du sitemap public à la version approuvée ; contrôler canoniques, hreflang réciproques, données structurées et liens localisés. En cas d'échec, diagnostiquer le workflow ; si le site public est incorrect, préparer un revert des commits de publication (ou `git revert -m 1` pour un merge vérifié), comparer au SHA connu bon en préservant les changements distincts, valider et republier après accord. Contrôler à nouveau le workflow et les pages restaurées. Voir [Publication and rollback](../_site_src/MAINTENANCE.md#publication-and-rollback).
+9. Après validation publique, préparer la notification IndexNow et vérifier la clé publique, le sitemap et l'inspection des URL dans Google Search Console et Bing Webmaster Tools. Éviter les notifications répétées ; toute soumission nécessite une autorisation distincte. Une soumission ne confirme pas l'indexation.
+10. Consigner le SHA et la date réelle de publication vérifiée dans METRICS §8 ; établir J+30/J+60/J+90 et les relevés de référence. Aucun envoi ni changement distant effectué à l'étape 6.
 
 ## 6. État de référence et décisions
 
@@ -167,6 +201,7 @@ Ordre proposé après A2 (à valider) : C1/C2 d’abord, puis C4 (statistiques V
 | 2026-12-14 | B4 : génération du sitemap et contrôles de découverte finalisés ; 51 tests réussis, 18 pages et 34 ressources inchangées selon Codex ; exclusion des documents SEO du paquet local. | Acceptation technique sur rapport ; commit, configuration Pages et mise en production à confirmer |
 
 | 2026-12-15 | Migration bilingue et finitions commerciales publiées ; workflow Pages réussi sur `810fbe3`. B5 ciblée puis C1/C2/C4 ; BreadcrumbList proposé avec C1 ; notifications et mesures à confirmer. | Publication confirmée par mainteneur et workflow ; contrôle public indépendant incomplet ; orientation B5 proposée |
+| 2026-12-19 | Finalisation des quatre piliers C2/C3/C6/C4 ; C5 reportée, C7 intégrée à C6, nouveaux guides suspendus ; priorité publication puis mesure. | Étapes 1–5 approuvées localement ; dépendance applicative, emballage Pages, publication et indexation à confirmer |
 
 ## 7. Journal des interventions
 
@@ -196,6 +231,8 @@ Ordre proposé après A2 (à valider) : C1/C2 d’abord, puis C4 (statistiques V
 | 2026-12-15 | B5 (validation) / C1 (préparation) | ROADMAP v1.15 : B5 validée sur rapport (53 tests, quatre JSON-LD, quatre HTML publics, corps et ressources inchangés). Documentation officielle Google vérifiée sur l’offre gratuite. BreadcrumbList reporté à C1 ; transition éditoriale proposée sans nouveau chantier global de performance ou de responsive. METRICS v1.8 inchangé. | Commit et déploiement B5 à confirmer ; aucun changement distant par cet assistant | Revue/commit, publication et contrôle ponctuel B5 ; C1 puis C2/C4. |
 
 | 2026-12-15 | B5 (publication) / C1 (validation) / B6 | ROADMAP v1.16 : publication B5 confirmée par le mainteneur ; C1 acceptée sur rapport (54 tests, 80 contrôles Chrome, 20 HTML identiques dans Jekyll, 20 routes locales HTTP 200 et dry-run IndexNow). B6 clôturée techniquement, contrôles de production et mesures A3 distincts. METRICS v1.8 inchangé : aucune nouvelle mesure SEO. | C1 locale non committée selon Codex ; commit et publication à confirmer | Publier C1, vérifier les hubs et sitemap publics, notifier si pertinent ; préparer le contenu C2 puis C4. |
+
+| 2026-12-19 | Finalisation C1/C2/C3/C4/C6/C8 interne — étapes 1–6 | ROADMAP v1.17 / METRICS v1.9 : 57 tests réexécutés avec succès, 26 HTML et sitemap à jour, contrôle d'espaces Git réussi, dry-run IndexNow de 26 canoniques uniques identiques au sitemap, aucun envoi. Hypothèse accueil, checklist et mesure consignées. | `3d90790` avant documentation ; publication/indexation du lot ND | Revue et commit des documents, confirmer version applicative, publier après accord, vérifier production et mesurer. |
 
 À chaque étape, ajouter une entrée et ne cocher que les tâches réellement validées. Préserver les anciennes entrées et les identifiants. Les versions complètes des fichiers peuvent être remplacées après relecture du diff Git ; un patch ciblé est préférable si le mainteneur a ajouté d'autres changements. Pour les étapes futures, fournir le fichier courant ou son contenu si nécessaire afin de ne pas écraser des modifications locales.
 

@@ -1,7 +1,7 @@
 # SparringPoker — SEO Metrics
 
-- Version : 1.8
-- Création : 2026-12-13 ; dernière mise à jour : 2026-12-15
+- Version : 1.9
+- Création : 2026-12-13 ; dernière mise à jour : 2026-12-19
 - Site : https://sparringpoker.com/
 - Document associé : [SEO_ROADMAP.md](SEO_ROADMAP.md)
 
@@ -602,6 +602,37 @@ Pour chaque expérience, ajouter les dates réelles, métriques et critères de 
 - Changements concomitants : métadonnées B1, migration B3/B4, relecture française, positionnement produit et affichage des prix Premium de référence (France 8,49 € / USA 7,99 USD). Impossible d'isoler leurs effets respectifs avec les données agrégées seules. Les 18 URL au sitemap ne constituent pas 18 URL indexées.
 - Hypothèse commerciale (non mesurée) : affichage du prix et caractère unique de l'achat réduisent l'incertitude et améliorent la qualification des installations. Suivre installations, achats Premium, chiffre d'affaires et revenu par utilisateur lorsque disponibles, en tenant compte des canaux et pays ; pas d'attribution automatique au site.
 - Repères de suivi proposés : vers le 2027-01-14 (J+30), 2027-02-13 (J+60), 2027-03-15 (J+90). Utiliser des fenêtres complètes comparables de 28 jours et indiquer les autres publications (B5, nouveaux articles, etc.). Observer également l'indexation des nouvelles URL françaises ; contrôler le sitemap existant sans considérer une soumission comme une indexation. Les données de référence §2 et §3 restent inchangées.
+
+### Finalisation éditoriale et expérience accueil — 2026-12-19
+
+| ID | Hypothèse | Déploiement / commit | Mesure initiale | J+30 / J+60 / J+90 | Décision |
+|---|---|---|---|---|---|
+| C2/C3/C6/C4 | Quatre guides complémentaires peuvent attirer des visiteurs qualifiés hors marque | Local `3d90790` ; date publique ND | §2–3 historiques ; référence individuelle récente à relever | ND / ND / ND | Suspendre les nouveaux guides jusqu'au bilan |
+| Accueil EN/FR | Mettre en avant le jeu gratuit illimité comme offre permanente peut réduire les barrières perçues à l'installation, auparavant centrées sur l'essai de 300 mains | Local `e89722c` ; date publique ND | Installations et achats attribuables ND | ND / ND / ND | Observer après publication |
+
+Changements de l'accueil : CTA principal « Download for free » / « Télécharger gratuitement » ; jeu gratuit illimité immédiatement visible, 300 premières mains toutes fonctionnalités débloquées comme bénéfice supplémentaire ; absence de publicité, compte obligatoire et abonnement mise en avant ; adversaires décrits par leurs bénéfices pour le joueur. Les contrôles Chrome de l'étape 3 ont constaté un CTA situé 37 à 87 px plus haut sur les largeurs mobiles testées et un message d'introduction plus concis. Les cinq captures françaises ont ensuite été intégrées et les contrôles responsive et d'accessibilité ciblés validés. Ce sont des observations de présentation. Aucun gain de conversion, d'installation ou de revenu n'est mesuré ; les modifications concomitantes empêchent une attribution causale avec les statistiques agrégées seules. Aucun tracking supplémentaire.
+
+### Cadre de mesure après publication des quatre guides
+
+- J0 = date réelle de publication du lot confirmée par le SHA déployé, le workflow Pages et les contrôles publics. Date / SHA : ND. Consigner également version applicative, canaux et date de disponibilité, autres changements significatifs et notification éventuelle. Les dates historiques du 15 décembre ci-dessus restent des repères distincts.
+- À J0 ou dès disponibilité, exporter les 28 derniers jours complets avant publication séparément pour Google (Web) et Bing (Search Performance). Documenter les dates exactes et filtres, y compris si une nouvelle URL n'avait pas de données. Vérifier l'indexation via les rapports et inspections individuels ; un sitemap ou un dry-run ne prouve pas l'indexation.
+- À J+30, J+60 et J+90, relever une fenêtre complète de 28 jours à chaque échéance, avec dates exactes et éventuel retard des données. Comparer à la référence et au relevé précédent de même durée, par moteur. Enregistrer les totaux du site dans le tableau historique, puis un export par page pour les dix URL ci-dessous. Séparer requêtes de marque, hors marque, ambiguës et masquées ; relever impressions, clics et CTR des requêtes pertinentes visibles et les limites de confidentialité. Ne pas additionner les volumes Keyword Planner ou Keyword Research aux impressions acquises.
+
+| Pilier / page | URL EN | URL FR |
+|---|---|---|
+| Practice C2 | `/articles/how-to-practice-poker-offline.html` | `/fr/articles/how-to-practice-poker-offline.html` |
+| Read C3 | `/articles/poker-player-types.html` | `/fr/articles/poker-player-types.html` |
+| Review C6 | `/articles/poker-hand-analysis.html` | `/fr/articles/poker-hand-analysis.html` |
+| Improve C4 | `/articles/poker-statistics-vpip-pfr-leaks.html` | `/fr/articles/poker-statistics-vpip-pfr-leaks.html` |
+| Accueil | `/` | `/fr/` |
+
+Toutes les URL sont relatives à `https://sparringpoker.com`. Pour chaque échéance, remplir une ligne par URL et moteur dans le relevé ci-dessous ou conserver l'export équivalent ; résumer uniquement les évolutions significatives dans ce document. Les huit guides sont suivis individuellement et les deux accueils séparément. CTR = clics/impressions ; ND si impressions nulles ou données indisponibles.
+
+| Échéance / date | Moteur / période | URL | Statut d'indexation / motif | Impressions | Clics | CTR | Requêtes pertinentes / impressions et clics hors marque visibles |
+|---|---|---|---|---:|---:|---:|---|
+| J0, J+30, J+60, J+90 — à dater | Google ou Bing / dates exactes | Voir tableau ci-dessus | ND | ND | ND | ND | ND |
+
+Complément commercial disponible à chaque échéance : installations et achats Premium agrégés par canal/plateforme, périodes comparables et pays si disponibles ; noter les versions et changements concomitants. Données actuelles ND. Évaluer les tendances sans attribuer directement ces résultats aux guides ou à l'accueil. Les trois bilans peuvent tenir dans les exports existants et quelques lignes de synthèse. À J+90, décider de maintenir la suspension de C5 et des autres nouveaux guides ou de réexaminer les priorités selon l'indexation, la visibilité hors marque et les clics observés. Si le volume ou la période indexée sont insuffisants, prolonger l'observation.
 
 ## 9. Sources des relevés
 
