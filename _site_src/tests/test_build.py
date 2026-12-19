@@ -375,6 +375,25 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(link["target"], "_blank")
                     self.assertTrue({"noopener", "noreferrer"} <= set(link["rel"].split()))
 
+    def test_screenshots_page_uses_localized_tablet_captures(self):
+        directory = "/assets/images/screenshots/tablette/"
+        stems = ("tablet how to improve detailed", "tablet opponent reading",
+                 "tablet how to improve", "tablet main table", "tablet replay screen")
+        for prefix, suffix in (("", ""), ("fr/", "-fr")):
+            with self.subTest(page=prefix + "screenshots.html"):
+                document = Document(self.outputs[prefix + "screenshots.html"])
+                images = [img for img in document.tags["img"] if img["src"].startswith(directory)]
+                expected = [directory + stem + suffix + ".png" for stem in stems]
+                self.assertEqual([img["src"] for img in images], expected)
+                for image in images:
+                    data = self.outputs[image["src"].lstrip("/")]
+                    self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                    self.assertEqual(data[12:16], b"IHDR")
+                    dimensions = (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+                    self.assertEqual((int(image["width"]), int(image["height"])), dimensions)
+                    self.assertTrue(image["alt"].strip())
+                    self.assertEqual(image["loading"], "lazy")
+
     def copy_build_inputs(self):
         checkout = self.parent / "checkout"
         tracked = json.loads(self.outputs[".preview-inputs.json"])
