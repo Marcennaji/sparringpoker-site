@@ -12,6 +12,31 @@ import xml.etree.ElementTree as ET
 import build
 
 
+# Approved visible headlines and short guide titles, independent of generator output.
+ARTICLE_COPY = {
+    "articles/how-to-practice-poker-offline.html": {
+        "en": ("How to practice poker offline without risking real money", "How to practice poker offline"),
+        "fr": ("Comment s’entraîner au poker hors ligne sans risquer d’argent réel",
+               "Comment s’entraîner au poker hors ligne"),
+    },
+    "articles/poker-player-types.html": {
+        "en": ("Poker player types: how to identify your opponents and adapt your strategy",
+               "Learn to read your poker opponents"),
+        "fr": ("Les différents profils de joueurs au poker : comment les reconnaître et adapter son jeu",
+               "Apprendre à lire ses adversaires"),
+    },
+    "articles/poker-statistics-vpip-pfr-leaks.html": {
+        "en": ("Poker statistics explained: VPIP, PFR and how to find leaks", "Understanding your poker statistics"),
+        "fr": ("Statistiques de poker : comprendre le VPIP, le PFR et identifier ses points faibles",
+               "Comprendre ses statistiques de poker"),
+    },
+    "articles/poker-hand-analysis.html": {
+        "en": ("How to review your own poker hands and improve your decisions", "Learn to review your poker hands"),
+        "fr": ("Comment analyser ses mains de poker pour améliorer ses décisions", "Apprendre à analyser ses mains"),
+    },
+}
+
+
 class Document(HTMLParser):
     def __init__(self, source):
         super().__init__()
@@ -68,12 +93,11 @@ class SiteTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.parent = Path(temporary.name).resolve()
 
-    def test_build_is_deterministic_and_emits_all_twenty_pages(self):
+    def test_build_is_deterministic_and_emits_all_twenty_six_pages(self):
         self.assertEqual(self.outputs, build.build_files(build.ROOT))
         html = {name for name in self.outputs if name.endswith(".html")}
         expected = {"index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
-                    "privacy.html", "resources.html", "support.html", "articles/index.html",
-                    "articles/how-to-practice-poker-offline.html"}
+                    "privacy.html", "resources.html", "support.html", "articles/index.html", *ARTICLE_COPY}
         self.assertEqual(html, expected | {"fr/" + name for name in expected})
 
     def test_sitemap_canonicals_and_dates(self):
@@ -81,7 +105,8 @@ class SiteTests(unittest.TestCase):
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         sitemap = ET.fromstring(self.outputs["sitemap.xml"])
         locations = [el.text for el in sitemap.findall("s:url/s:loc", namespace)]
-        self.assertEqual(len(set(locations)), 20)
+        self.assertEqual(len(locations), 26)
+        self.assertEqual(len(set(locations)), 26)
         for prefix in ("", "/fr"):
             self.assertIn(build.ORIGIN + prefix + "/articles/", locations)
             self.assertNotIn(build.ORIGIN + prefix + "/articles/index.html", locations)
@@ -132,6 +157,15 @@ class SiteTests(unittest.TestCase):
         legacy = json.loads((build.ROOT / "_site_src/legacy-english.json").read_bytes())
         release = json.loads((build.ROOT / "assets/version.json").read_bytes())
         installer = build.install_url(release)
+        # C2's approved editorial expansion (e35faa4) supersedes its migration metadata.
+        revised_practice_metadata = {
+            "en": ("How to Practice Poker Offline | SparringPoker",
+                   "Practice Texas Hold’em without risking real money: choose credible opponents, "
+                   "review your hands and follow a 30-minute poker training routine."),
+            "fr": ("Comment s’entraîner au poker hors ligne | SparringPoker",
+                   "Entraînez-vous au Texas Hold’em sans argent réel : choisissez des adversaires crédibles, "
+                   "analysez vos mains et suivez une routine de 30 minutes."),
+        }
         titles, descriptions = set(), set()
         for route in pages:
             baseline_name = build.output_name(route)
@@ -168,7 +202,9 @@ class SiteTests(unittest.TestCase):
                         self.assertEqual(meta["og:" + field], pages[route][lang][field])
                         self.assertEqual(meta["twitter:" + field], pages[route][lang][field])
                     self.assertEqual(meta["description"], pages[route][lang]["description"])
-                    if lang == "en" and baseline:
+                    if route == "/articles/how-to-practice-poker-offline.html":
+                        self.assertEqual((title, description), revised_practice_metadata[lang])
+                    elif lang == "en" and baseline:
                         baseline_title = baseline.split(b"<title>")[1].split(b"</title>")[0].decode()
                         self.assertEqual(unescape(baseline_title), title)
                         self.assertIn(pages[route][lang]["description"].encode(), baseline)
@@ -195,9 +231,6 @@ class SiteTests(unittest.TestCase):
                 for block in source.split(b'<script type="application/ld+json">')[1:]]
 
     def test_localized_structured_data_and_open_graph_type(self):
-        guide = "articles/how-to-practice-poker-offline.html"
-        headlines = {"en": "How to practice poker offline — without risking real money",
-                     "fr": "Comment s’entraîner au poker hors ligne — sans risquer d’argent réel"}
         for name, source in self.outputs.items():
             if not name.endswith(".html"):
                 continue
@@ -207,12 +240,13 @@ class SiteTests(unittest.TestCase):
                 metadata = {attrs.get("property") or attrs.get("name"): attrs["content"]
                             for attrs in Document(source).tags["meta"] if "content" in attrs}
                 schemas = [item for item in self.schemas(source) if item["@type"] != "BreadcrumbList"]
-                self.assertEqual(metadata["og:type"], "article" if page == guide else "website")
-                if page == guide:
-                    self.assertIn(f"<h1>{headlines[lang]}</h1>".encode(), source)
+                self.assertEqual(metadata["og:type"], "article" if page in ARTICLE_COPY else "website")
+                if page in ARTICLE_COPY:
+                    headline, _ = ARTICLE_COPY[page][lang]
+                    self.assertIn(f"<h1>{headline}</h1>".encode(), source)
                     self.assertEqual(schemas, [{
                         "@context": "https://schema.org", "@type": "Article",
-                        "headline": headlines[lang], "description": metadata["description"],
+                        "headline": headline, "description": metadata["description"],
                         "inLanguage": lang, "url": metadata["og:url"], "mainEntityOfPage": metadata["og:url"],
                         "publisher": {"@type": "Organization", "name": "M87 DEV"}, "image": metadata["og:image"],
                     }])
@@ -236,7 +270,9 @@ class SiteTests(unittest.TestCase):
     def assert_breadcrumbs(self, source, label, trail):
         body = source.decode("utf-8")
         nav = body.split(f'<nav class="breadcrumbs" aria-label="{label}">')[1].split("</nav>")[0]
-        self.assertEqual(len(Document(nav.encode()).tags["li"]), len(trail))
+        parsed = Document(nav.encode())
+        self.assertEqual(len(parsed.tags["li"]), len(trail))
+        self.assertEqual([link["href"] for link in parsed.tags["a"]], [path for _, path in trail[:-1]])
         for name, path in trail[:-1]:
             self.assertIn(f'<a href="{path}">{name}</a>', nav)
         self.assertNotIn("href=", nav.split("<li>")[-1])
@@ -252,14 +288,18 @@ class SiteTests(unittest.TestCase):
         })
 
     def test_breadcrumbs_match_localized_hub_and_article_navigation(self):
-        guide = "articles/how-to-practice-poker-offline.html"
-        for prefix, label, home, title in (
-            ("", "Breadcrumb", "Home", "How to practice poker offline"),
-            ("fr/", "Fil d’Ariane", "Accueil", "Comment s’entraîner au poker hors ligne"),
+        for lang, prefix, label, home in (
+            ("en", "", "Breadcrumb", "Home"),
+            ("fr", "fr/", "Fil d’Ariane", "Accueil"),
         ):
             trail = [(home, "/" + prefix), ("Guides", "/" + prefix + "articles/")]
-            self.assert_breadcrumbs(self.outputs[prefix + "articles/index.html"], label, trail)
-            self.assert_breadcrumbs(self.outputs[prefix + guide], label, trail + [(title, "/" + prefix + guide)])
+            with self.subTest(page=prefix + "articles/index.html"):
+                self.assert_breadcrumbs(self.outputs[prefix + "articles/index.html"], label, trail)
+            for guide, localized_copy in ARTICLE_COPY.items():
+                page = prefix + guide
+                _, title = localized_copy[lang]
+                with self.subTest(page=page):
+                    self.assert_breadcrumbs(self.outputs[page], label, trail + [(title, "/" + page)])
         for name, source in self.outputs.items():
             path = name[3:] if name.startswith("fr/") else name
             if name.endswith(".html") and not path.startswith("articles/"):
