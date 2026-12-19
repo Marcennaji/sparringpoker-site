@@ -375,21 +375,31 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(link["target"], "_blank")
                     self.assertTrue({"noopener", "noreferrer"} <= set(link["rel"].split()))
 
-    def test_screenshots_page_uses_localized_tablet_captures(self):
-        directory = "/assets/images/screenshots/tablette/"
+    def test_screenshots_page_uses_localized_captures(self):
+        directory = "/assets/images/screenshots/"
         stems = ("tablet how to improve detailed", "tablet opponent reading",
                  "tablet how to improve", "tablet main table", "tablet replay screen")
         for prefix, suffix in (("", ""), ("fr/", "-fr")):
             with self.subTest(page=prefix + "screenshots.html"):
                 document = Document(self.outputs[prefix + "screenshots.html"])
                 images = [img for img in document.tags["img"] if img["src"].startswith(directory)]
-                expected = [directory + stem + suffix + ".png" for stem in stems]
+                expected = [directory + "tablette/" + stem + suffix + ".png" for stem in stems]
+                if prefix:
+                    expected.extend((directory + "tablette/tablet setup screen-fr.png",
+                                     directory + "smartphone/smartphone bots stats-fr.jpg"))
+                else:
+                    expected.extend((directory + "smartphone/smartphone setup.jpg",
+                                     directory + "smartphone/smartphone bots stats.jpg"))
                 self.assertEqual([img["src"] for img in images], expected)
                 for image in images:
                     data = self.outputs[image["src"].lstrip("/")]
-                    self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-                    self.assertEqual(data[12:16], b"IHDR")
-                    dimensions = (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+                    if image["src"].endswith(".png"):
+                        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                        self.assertEqual(data[12:16], b"IHDR")
+                        dimensions = (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+                    else:
+                        self.assertEqual(data[:2], b"\xff\xd8")
+                        dimensions = (1157, 383) if prefix else (2400, 1080)
                     self.assertEqual((int(image["width"]), int(image["height"])), dimensions)
                     self.assertTrue(image["alt"].strip())
                     self.assertEqual(image["loading"], "lazy")
