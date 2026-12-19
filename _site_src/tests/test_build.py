@@ -3,6 +3,7 @@ from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -41,11 +42,15 @@ class Document(HTMLParser):
     def __init__(self, source):
         super().__init__()
         self.tags = defaultdict(list)
+        self.text = []
         self.feed(source.decode("utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         self.tags[tag].append(dict(attrs))
+
+    def handle_data(self, data):
+        self.text.append(data)
 
 
 class LocalizationTests(unittest.TestCase):
@@ -305,6 +310,29 @@ class SiteTests(unittest.TestCase):
             if name.endswith(".html") and not path.startswith("articles/"):
                 self.assertNotIn(b'class="breadcrumbs"', source)
                 self.assertNotIn("BreadcrumbList", [item["@type"] for item in self.schemas(source)])
+
+    def test_guide_contents_use_ordered_list_numbering(self):
+        for guide in ARTICLE_COPY:
+            for prefix, label in (("", "Guide contents"), ("fr/", "Sommaire du guide")):
+                page = prefix + guide
+                with self.subTest(page=page):
+                    source = self.outputs[page].decode("utf-8")
+                    contents, = re.findall(rf'<nav\b[^>]*\baria-label="{label}"[^>]*>(.*?)</nav>',
+                                           source, re.DOTALL)
+                    ordered_list, = re.findall(r'<ol\b[^>]*>(.*?)</ol>', contents, re.DOTALL)
+                    entries = re.findall(r'<li\b[^>]*>(.*?)</li>', ordered_list, re.DOTALL)
+                    self.assertTrue(entries)
+                    parsed = Document(contents.encode())
+                    self.assertEqual(len(parsed.tags["ol"]), 1)
+                    self.assertEqual(parsed.tags["ul"], [])
+                    self.assertEqual(len(entries), len(parsed.tags["li"]))
+                    self.assertEqual(len(entries), len(parsed.tags["a"]))
+                    for entry in entries:
+                        item = Document(entry.encode())
+                        link, = item.tags["a"]
+                        self.assertTrue(link["href"].startswith("#"))
+                        self.assertNotRegex("".join(item.text).strip(), r"^\d+\s*[.)]", link["href"])
+                    self.assertEqual(parsed.tags["a"][-1]["href"], "#questions")
 
     def copy_build_inputs(self):
         checkout = self.parent / "checkout"

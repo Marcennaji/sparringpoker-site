@@ -27,7 +27,7 @@
 <meta name="twitter:title" content="Poker Statistics: VPIP, PFR and Leaks | SparringPoker">
 <meta name="twitter:description" content="Learn what VPIP, PFR and other poker statistics measure, how to assess sample reliability and how to identify and work on leaks in your Texas Hold’em game.">
 <meta name="twitter:image" content="https://sparringpoker.com/assets/images/social-preview.jpg">
-<link href="/assets/site.css?v=57724298e305" rel="stylesheet">
+<link href="/assets/site.css?v=1b124b52a0c4" rel="stylesheet">
 <link href="/assets/mobile.css?v=20260920" media="(max-width: 620px)" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Poker statistics explained: VPIP, PFR and how to find leaks", "description": "Learn what VPIP, PFR and other poker statistics measure, how to assess sample reliability and how to identify and work on leaks in your Texas Hold’em game.", "inLanguage": "en", "url": "https://sparringpoker.com/articles/poker-statistics-vpip-pfr-leaks.html", "mainEntityOfPage": "https://sparringpoker.com/articles/poker-statistics-vpip-pfr-leaks.html", "publisher": {"@type": "Organization", "name": "M87 DEV"}, "image": "https://sparringpoker.com/assets/images/social-preview.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sparringpoker.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sparringpoker.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Understanding your poker statistics", "item": "https://sparringpoker.com/articles/poker-statistics-vpip-pfr-leaks.html"}]}</script>
@@ -199,8 +199,8 @@
 <p>Aggression frequency is another indicator. In SparringPoker, it measures bets and raises as a proportion of the relevant bets, raises, calls and checks.</p>
 <p>The two measures complement each other, but they are not interchangeable.</p>
 <h3 id="c-bet">Flop continuation betting</h3>
-<p>A continuation bet, or c-bet, is a postflop bet made by the player who was the last aggressor preflop.</p>
-<p>In SparringPoker, flop c-bet frequency is calculated by dividing the number of c-bets made by the number of hands in which the player was the last preflop raiser and reached the flop.</p>
+<p>A flop continuation bet (c-bet) is an opening bet on the flop by the last preflop aggressor.</p>
+<p>In SparringPoker, flop c-bet frequency measures how often the last preflop aggressor opens the flop when they have a legal opportunity to bet.</p>
 <p>It tells you how often you continue your aggression once the community cards appear.</p>
 <p>A low c-bet rate may indicate missed betting opportunities. A high rate may prompt you to check whether you're betting too automatically, regardless of board texture and the number of opponents.</p>
 <h3 id="showdown">Showdown statistics</h3>
@@ -396,7 +396,7 @@
 <p>Even as the number of observations grows, statistics are still influenced by the circumstances in which they were produced.</p>
 <p>If you regularly change table formats, stack depths or opponent types, changes in your statistics may simply reflect those differences.</p>
 <p>Having enough data reduces uncertainty from small samples. It doesn't guarantee that all the situations observed are comparable.</p>
-<p>SparringPoker's bots also apply this principle when adapting their decisions to opponent tendencies. Each statistic used for this purpose has its own reliability threshold. Until there are enough relevant observations, the bots retain their default decision-making process.</p>
+<p>SparringPoker's bots also take observed playing tendencies into account while retaining their own strategic characteristics.</p>
 <h2 id="combining-statistics">6. Combining statistics to identify leaks</h2>
 <p>A common mistake is to look at each statistic in isolation.</p>
 <p>Often, what makes a pattern interesting is the relationship between several indicators.</p>
@@ -473,7 +473,7 @@
 <p>Looking through dozens of statistics can be intimidating, particularly when you don't know which ones to examine first.</p>
 <p>That's why we built <a href="/#coaching">personalized coaching into SparringPoker</a>.</p>
 <p>Available through the coaching screen, it analyzes the statistics accumulated during your games and organizes them into strategic areas.</p>
-<figure class="screenshot" style="margin:20px 0"><a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve.png" width="2560" height="1600" loading="lazy" decoding="async" alt="Personalized coaching overview in SparringPoker"/></a><figcaption class="muted" style="padding:8px 4px 2px">Coaching organizes observations by strategic area. <a href="/assets/images/screenshots/tablette/tablet how to improve.png" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>
+<figure class="screenshot" style="margin:20px 0"><a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve.png" width="1093" height="564" loading="lazy" decoding="async" alt="Personalized coaching overview in SparringPoker"/></a><figcaption class="muted" style="padding:8px 4px 2px">Coaching organizes observations by strategic area. <a href="/assets/images/screenshots/tablette/tablet how to improve.png" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>
 <h3 id="coaching-areas">Six areas of your game examined</h3>
 <div aria-label="Six areas of your game examined" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
 <thead>
@@ -599,7 +599,7 @@
 <p>Analyzing preflop hand selection may require fewer hands than analyzing blind defense, because opportunities to defend against steal attempts occur less frequently.</p>
 <p>Progress Tracking accounts for these differences and the amount of available data before assessing a change.</p>
 <p>It can indicate whether an area is improving, stable, worth monitoring, or still lacks enough data to draw a conclusion.</p>
-<figure class="screenshot" style="margin:20px 0"><a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve detailed.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve detailed.png" width="2560" height="1600" loading="lazy" decoding="async" alt="Detailed coaching and progress tracking comparison in SparringPoker"/></a><figcaption class="muted" style="padding:8px 4px 2px">Detailed progress tracking and the available observations. <a href="/assets/images/screenshots/tablette/tablet how to improve detailed.png" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>
+<figure class="screenshot" style="margin:20px 0"><a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve detailed.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve detailed.png" width="1093" height="821" loading="lazy" decoding="async" alt="Detailed coaching and progress tracking comparison in SparringPoker"/></a><figcaption class="muted" style="padding:8px 4px 2px">Detailed progress tracking and the available observations. <a href="/assets/images/screenshots/tablette/tablet how to improve detailed.png" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>
 <p>A favorable change is an encouraging sign. On its own, it doesn't prove an improvement in your expected value.</p>
 <p>Keep combining statistical analysis with a review of your decisions when evaluating your progress.</p>
 <h2 id="practice-with-sparringpoker">11. Discover what your statistics reveal about your game</h2>
@@ -623,7 +623,7 @@
 <p><a href="/#plans">A one-time Premium purchase</a>, with no subscription, restores the full range of training features, including advanced statistics, personalized coaching and progress tracking.</p>
 <p><strong>Observe your game. Identify a weakness. Work on it. Then check your progress.</strong></p>
 <p>That's how statistics can become a genuine learning tool.</p>
-<div class="cta-box"><a class="cta" href="/#download">Download SparringPoker for free →</a><p><a href="/faq.html#faq-300">Learn more about the first 300 hands</a></p></div>
+<div class="cta-box"><a class="cta" href="/#download">Download for free →</a><p><a href="/faq.html#faq-300">Learn more about the first 300 hands</a></p></div>
 <h2 id="questions">Frequently asked questions about poker statistics</h2>
 <h3>What is a good VPIP in poker?</h3>
 <p>There is no universal value. An appropriate VPIP depends on the number of players, positions, stack depths and opponents' behavior, among other factors. Examine your VPIP alongside your PFR and the corresponding preflop decisions.</p>

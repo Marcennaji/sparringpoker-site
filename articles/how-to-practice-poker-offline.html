@@ -27,7 +27,7 @@
 <meta name="twitter:title" content="How to Practice Poker Offline | SparringPoker">
 <meta name="twitter:description" content="Practice Texas Hold’em without risking real money: choose credible opponents, review your hands and follow a 30-minute poker training routine.">
 <meta name="twitter:image" content="https://sparringpoker.com/assets/images/social-preview.jpg">
-<link href="/assets/site.css?v=57724298e305" rel="stylesheet">
+<link href="/assets/site.css?v=1b124b52a0c4" rel="stylesheet">
 <link href="/assets/mobile.css?v=20260920" media="(max-width: 620px)" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to practice poker offline without risking real money", "description": "Practice Texas Hold’em without risking real money: choose credible opponents, review your hands and follow a 30-minute poker training routine.", "inLanguage": "en", "url": "https://sparringpoker.com/articles/how-to-practice-poker-offline.html", "mainEntityOfPage": "https://sparringpoker.com/articles/how-to-practice-poker-offline.html", "publisher": {"@type": "Organization", "name": "M87 DEV"}, "image": "https://sparringpoker.com/assets/images/social-preview.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sparringpoker.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sparringpoker.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "How to practice poker offline", "item": "https://sparringpoker.com/articles/how-to-practice-poker-offline.html"}]}</script>
@@ -114,10 +114,9 @@
 <p>Read more about <a href="/bots.html">the four opponent styles and how we validate them</a>.</p>
 <h3>Your opponents are watching you, too</h3>
 <p>The bots take into account position, stack size, pot size, previous actions and board texture. They estimate plausible opponent ranges and reassess them as the hand unfolds. The engine uses decision logic specific to preflop, the flop, the turn and the river.</p>
-<p>Some decisions also adapt to the statistical tendencies of other players, including your own. A 4-bet from someone who rarely makes that play does not necessarily represent the same threat as a 4-bet from someone who does it frequently.</p>
-<p>Of course, that requires enough observations. VPIP can become informative relatively quickly. But to estimate how often a player calls a 3-bet, that player must have faced enough 3-bets in the first place. The number of hands played alone cannot establish the reliability of every statistic.</p>
-<p>Each statistic used to adapt bot decisions has its own reliability threshold. Until that threshold is reached, the bots retain their default decision-making process for the adjustment in question. This prevents a handful of observations from having an undue influence on their play.</p>
-<p><strong>You're learning to read your opponents. They're learning to read you, too.</strong> This adaptation uses observed statistics stored on your device; it does not involve the engine autonomously rewriting its own strategy.</p>
+<p>The bots can adapt some of their decisions to your playing tendencies while retaining the characteristics of their own styles. A 4-bet from someone who rarely makes that play does not necessarily represent the same threat as a 4-bet from someone who does it frequently.</p>
+<p>When reading an opponent, take sample reliability into account. VPIP can become informative relatively quickly. But to estimate how often a player calls a 3-bet, that player must have faced enough 3-bets in the first place. The number of hands played alone cannot establish the reliability of every statistic.</p>
+<p><strong>You're learning to read your opponents. They're learning to read you, too.</strong> Their adjustments are based on observed play, using statistics stored on your device.</p>
 <h2 id="training-software">What to look for in poker training software</h2>
 <p>When choosing a tool for offline Texas Hold’em practice, look for these six things:</p>
 <ol>
@@ -132,10 +131,10 @@
 <h2 id="opponent-reading">Learning to read your opponents</h2>
 <p>A decision depends on more than your cards. Position, your opponent's range and their likely response all matter. Take K♠ 9♥ at a 6-max table with 100 BB stacks and no voluntary action before you. From early position, five players still have to act. On the button, only two remain if everyone else has folded. That alone changes how you should think about opening, even though your cards are identical.</p>
 <p>To practice reading opponents, pick a player whose style you don't know. Note how often they enter a pot, how often they raise rather than call, how they respond to pressure and which hands they show down. Form a hypothesis (for example, “wide range, fairly aggressive”) and note how confident you are. Revisit it as you gather more evidence. A few active hands may simply be the result of a good run of cards.</p>
-<p>SparringPoker's <a href="/#opponent-reading">Opponent Reading mode</a> lets you practice this exercise with hidden opponent profiles. Whenever you're ready, reveal the bot's actual profile and compare it with your hypothesis. With a human player, any such classification is, of course, approximate and may change over time.</p>
+<p>SparringPoker's <a href="/#opponent-reading">Opponent Reading mode</a> lets you practice this exercise with hidden opponent profiles. Whenever you're ready, reveal the bot's profile and consult its statistics to check your hypothesis. With a human player, any such classification is, of course, approximate and may change over time.</p>
 <figure class="screenshot" style="margin:20px 0">
 <a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet opponent reading.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet opponent reading.png" width="2560" height="1600" loading="lazy" decoding="async" alt="Poker table in Opponent Reading mode"/></a>
-<figcaption class="muted">Opponent Reading: form your own read before revealing the opponent's profile. Select the image to enlarge it.</figcaption>
+<figcaption class="muted">Opponent Reading: form your own read before revealing the opponent's profile. <a href="/assets/images/screenshots/tablette/tablet opponent reading.png" rel="noopener noreferrer" target="_blank">Select the image to enlarge it.</a></figcaption>
 </figure>
 <h2 id="hand-review">Review your decisions, not just your results</h2>
 <p>A sound decision can cost you a pot, and a mistake can win you one. To understand why, return to the information you had when you made the decision, without letting the next card influence your judgment.</p>
@@ -158,10 +157,10 @@
 <p>In an actual hand, you also need to consider whether your outs are clean and what ranges are plausible. This exercise illustrates pot odds and outcome bias, not a universal rule for playing draws.</p>
 <h3>How to review a poker hand</h3>
 <p>Pick a decision you found difficult. Before looking back at the outcome, try to answer four questions: what information did you have? What range did you put your opponent on? What were you trying to achieve with your action? What alternatives did you have?</p>
-<p>SparringPoker's Hand Replay lets you revisit a completed hand street by street. If you want a second opinion, “AI review of my decisions” also prepares a structured prompt for an external AI assistant. Each decision is presented using only the information available at the time, without revealing later cards or the outcome. Sharing is optional, generally requires an internet connection and is no substitute for your own analysis.</p>
+<p>SparringPoker's Hand Replay lets you revisit a completed hand street by street. For a second opinion, “AI review of my decisions” prepares a structured prompt locally, designed to review your decisions in their original context. Choosing to share it with an external AI assistant is optional, generally requires an internet connection and is no substitute for your own analysis. See the <a href="/articles/poker-hand-analysis.html#ai-decision-review">guide to AI decision review</a> for its limitations.</p>
 <figure class="screenshot" style="margin:20px 0">
 <a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet replay screen.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet replay screen.png" width="2560" height="1600" loading="lazy" decoding="async" alt="Hand replay in SparringPoker"/></a>
-<figcaption class="muted">Hand Replay helps you reconstruct the context of your decisions. Select the image to enlarge it.</figcaption>
+<figcaption class="muted">Hand Replay helps you reconstruct the context of your decisions. <a href="/assets/images/screenshots/tablette/tablet replay screen.png" rel="noopener noreferrer" target="_blank">Select the image to enlarge it.</a></figcaption>
 </figure>
 <h2 id="statistics">Using poker statistics to improve your game</h2>
 <p>It's difficult to remember hundreds of hands accurately. Statistics can reveal patterns you might otherwise miss:</p>
@@ -176,8 +175,8 @@
 <p>Review some hands in which you called preflop. Separate big blind calls, for example, from calls facing a middle-position open. Ask whether each decision was justified. Choose one type of situation to work on, apply the changes in subsequent sessions and then compare your observations under similar conditions. The aim isn't to hit a supposedly ideal VPIP or PFR.</p>
 <p>SparringPoker's <a href="/#coaching">personalized coaching</a> helps you decide which areas to work on and indicates when you don't yet have enough observations. <a href="/#progress">Progress Tracking</a> lets you compare your statistics across periods. A change in a percentage is not proof of improvement on its own: you still need to check that it reflects better-justified decisions.</p>
 <figure class="screenshot" style="margin:20px 0">
-<a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve detailed.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve detailed.png" width="2560" height="1600" loading="lazy" decoding="async" alt="Detailed coaching and progress tracking screen"/></a>
-<figcaption class="muted">Coaching and Progress Tracking help you choose a goal and assess it again later. Select the image to enlarge it.</figcaption>
+<a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve detailed.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve detailed.png" width="1093" height="821" loading="lazy" decoding="async" alt="Detailed coaching and progress tracking screen"/></a>
+<figcaption class="muted">Coaching and Progress Tracking help you choose a goal and assess it again later. <a href="/assets/images/screenshots/tablette/tablet how to improve detailed.png" rel="noopener noreferrer" target="_blank">Select the image to enlarge it.</a></figcaption>
 </figure>
 <h2 id="routine">A 30-minute poker practice routine</h2>
 <p>To avoid playing on autopilot, give each session a specific purpose. Here's a suggested breakdown that you can adapt to the time you have available.</p>
@@ -213,7 +212,7 @@
 <p>SparringPoker brings together the tools for this approach: play against opponents with calibrated strategies, learn to read them, review your decisions, then choose and reassess a training goal using statistics and coaching.</p>
 <p>You can practice on Android or Windows without an internet connection for gameplay or the built-in analysis tools, without a SparringPoker account, without in-game ads and without risking real money. Review by an external AI assistant remains optional.</p>
 <p>All features are free for your first 300 hands. After that, you can continue playing for free, with unlimited hands at 6-max tables against calibrated Tight opponents. A one-time Premium purchase, with no subscription, permanently unlocks the complete training toolkit in the edition you use. See <a href="/faq.html#faq-300">what remains available in free mode</a> for details.</p>
-<div class="cta-box"><h2>Put this method into practice</h2><p>Try all four opponent styles and the complete training toolkit during your first 300 hands.</p><a class="cta" href="/#download">Try SparringPoker for free</a></div>
+<div class="cta-box"><h2>Put this method into practice</h2><p>Try all four opponent styles and the complete training toolkit during your first 300 hands.</p><a class="cta" href="/#download">Download for free</a></div>
 <h2 id="questions">Frequently asked questions about poker practice</h2>
 <h3>Can you get better at poker by playing alone?</h3>
 <p>Yes. You can work on hand selection, position, decision-making and adapting to different playing styles. A simulator cannot reproduce the full diversity of human behavior, however. The quality of your practice opponents and the review of your hands both matter.</p>

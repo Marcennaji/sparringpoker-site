@@ -76,9 +76,31 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold-2);outline-off
   padding-block: 8px;
   text-align: center;
 }
+.hero-offer {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.hero-offer strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
+}
 @media (max-width: 620px) {
   .topbar { flex-wrap: wrap; }
   .top-actions { margin-inline-start: auto; }
+  .hero .hero-copy { margin-bottom: 14px; }
+  .hero .actions .cta.secondary { order: 1; }
+  .hero > div > .trust-row {
+    order: 5;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .hero > div > .trust-row .trust-pill { padding: 5px 4px; }
+  .hero > div.hero-visual { order: 6; }
   .footer-links a {
     display: inline-flex;
     align-items: center;
