@@ -18,6 +18,48 @@ L1_BASELINE = "559e97af07750c9212f4746ada5c65c45a920dc0"
 LANGUAGES = build.read_json((build.ROOT / "_site_src/languages.json").read_bytes())
 
 
+# Owner-approved free-mode composition corrections to the immutable L1 baseline.
+FREE_MODE_OPPONENTS_EN = "calibrated tight-aggressive opponents with varying degrees of hand selectivity"
+FREE_MODE_OPPONENTS_FR = ("adversaires calibrés de style tight-aggressive, plus ou moins sélectifs "
+                          "dans le choix de leurs mains")
+FREE_MODE_COPY = {
+    "index.html": (("Calibrated Tight Aggressive opponents", FREE_MODE_OPPONENTS_EN.capitalize()),),
+    "fr/index.html": (("Adversaires Tight Aggressive calibrés", FREE_MODE_OPPONENTS_FR.capitalize()),),
+    "faq.html": (("against calibrated Tight Aggressive opponents", f"against {FREE_MODE_OPPONENTS_EN}"),),
+    "fr/faq.html": (("face à des bots Tight Aggressive calibrés", f"face à des {FREE_MODE_OPPONENTS_FR}"),),
+    "bots.html": (
+        ("After the trial, the Tight opponent remains available in the free version",
+         f"After the trial, the free version offers {FREE_MODE_OPPONENTS_EN}"),
+        ("against Tight opponents", f"against {FREE_MODE_OPPONENTS_EN}"),
+    ),
+    "fr/bots.html": (
+        ("Ensuite, le profil Tight reste accessible en jeu gratuit.",
+         f"Ensuite, en mode gratuit, vous affrontez des {FREE_MODE_OPPONENTS_FR}."),
+        ("face à des bots Tight", f"face à des {FREE_MODE_OPPONENTS_FR}"),
+    ),
+    "articles/how-to-practice-poker-offline.html": (
+        ("against calibrated Tight opponents", f"against {FREE_MODE_OPPONENTS_EN}"),
+    ),
+    "fr/articles/how-to-practice-poker-offline.html": (
+        ("face à des bots Tight calibrés", f"face à des {FREE_MODE_OPPONENTS_FR}"),
+    ),
+    "articles/poker-player-types.html": (("against Tight opponents", f"against {FREE_MODE_OPPONENTS_EN}"),),
+    "fr/articles/poker-player-types.html": (
+        ("face à des adversaires de type Tight", f"face à des {FREE_MODE_OPPONENTS_FR}"),
+    ),
+    "articles/poker-hand-analysis.html": (("against Tight opponents", f"against {FREE_MODE_OPPONENTS_EN}"),),
+    "fr/articles/poker-hand-analysis.html": (
+        ("face à des adversaires de type Tight", f"face à des {FREE_MODE_OPPONENTS_FR}"),
+    ),
+    "articles/poker-statistics-vpip-pfr-leaks.html": (
+        ("against Tight opponents", f"against {FREE_MODE_OPPONENTS_EN}"),
+    ),
+    "fr/articles/poker-statistics-vpip-pfr-leaks.html": (
+        ("face à des adversaires de type Tight", f"face à des {FREE_MODE_OPPONENTS_FR}"),
+    ),
+}
+
+
 # Approved visible headlines and short guide titles, independent of generator output.
 ARTICLE_COPY = {
     "articles/how-to-practice-poker-offline.html": {
@@ -178,7 +220,15 @@ class SiteTests(unittest.TestCase):
                         after = re.findall(pattern, current, re.DOTALL)
                         self.assertEqual(len(before), 1)
                         self.assertEqual(len(after), 1)
-                        self.assertEqual(after[0].decode("utf-8"), before[0].decode("utf-8"))
+                        expected = before[0].decode("utf-8")
+                        actual = after[0].decode("utf-8")
+                        if tag == b"main":
+                            for old, new in FREE_MODE_COPY.get(name, ()):
+                                with self.subTest(approved_replacement=old):
+                                    self.assertEqual(expected.count(old), 1)
+                                    self.assertEqual(actual.count(new), 1)
+                                    expected = expected.replace(old, new, 1)
+                        self.assertEqual(actual, expected)
                     before_doc = Document(baseline)
                     after_doc = Document(current)
                     for field in metadata_fields:
