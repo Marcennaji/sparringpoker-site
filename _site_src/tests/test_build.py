@@ -218,8 +218,8 @@ class SiteTests(unittest.TestCase):
                     markup = markup.replace(original[0], f'{original[0]} data-{name}-es="{value}"')
             return markup
 
-        for route, heading in (("/", "Practica póker sin conexión"),
-                               ("/faq.html", "Resuelve tus dudas antes de empezar")):
+        for route, heading in (("/", "Entrena tu juego de póker sin conexión"),
+                               ("/faq.html", "Preguntas frecuentes sobre SparringPoker")):
             with self.subTest(route=route):
                 name = build.output_name(route)
                 source = (build.ROOT / "_site_src/pages" / name).read_text(encoding="utf-8")
@@ -248,7 +248,8 @@ class SiteTests(unittest.TestCase):
                 self.assertIn("sin límite de manos", body)
                 self.assertIn("sin suscripción", body)
                 self.assertIn("mesas de seis jugadores", body)
-                self.assertIn("rivales calibrados de tendencia tight", body.casefold())
+                self.assertIn("rivales calibrados de estilo tight-aggressive, con distintos grados de selección de manos",
+                              body.casefold())
                 self.assertNotIn("7.99", body)
                 self.assertNotIn("8,49", body)
                 if route == "/":
