@@ -7,7 +7,8 @@
   "url": "https://sparringpoker.com/",
   "description": {
     "en": "Offline Texas Hold’em training for Android and Windows against adaptive, statistically calibrated rule-based bots, with Opponent Reading, hand replay, statistics, personalized coaching and Progress Tracking.",
-    "fr": "Entraînement au Texas Hold’em hors ligne sur Android et Windows. Les bots suivent des règles, jouent selon des styles calibrés à partir de statistiques et peuvent adapter certaines décisions à votre jeu. Lecture des adversaires, replay des mains, statistiques, coaching personnalisé et suivi des progrès."
+    "fr": "Entraînement au Texas Hold’em hors ligne sur Android et Windows. Les bots suivent des règles, jouent selon des styles calibrés à partir de statistiques et peuvent adapter certaines décisions à votre jeu. Lecture des adversaires, replay des mains, statistiques, coaching personnalisé et suivi des progrès.",
+    "es": "Entrenamiento de Texas Hold’em sin conexión para Android y Windows frente a bots adaptativos basados en reglas y calibrados mediante estadísticas, con Lectura de rivales, repetición de manos, estadísticas, coaching personalizado y seguimiento del progreso."
   },
   "author": {
     "@type": "Organization",
@@ -22,7 +23,8 @@
     "price": 0,
     "description": {
       "en": "Free download. All features are available for the first 300 hands. After that, you can keep playing free indefinitely with reduced features. An optional one-time Premium purchase unlocks all features.",
-      "fr": "Téléchargement gratuit. Toutes les fonctionnalités sont accessibles pendant les 300 premières mains. Ensuite, le jeu reste gratuit sans limite de durée avec des options réduites. Un achat Premium unique et facultatif débloque toutes les fonctionnalités."
+      "fr": "Téléchargement gratuit. Toutes les fonctionnalités sont accessibles pendant les 300 premières mains. Ensuite, le jeu reste gratuit sans limite de durée avec des options réduites. Un achat Premium unique et facultatif débloque toutes les fonctionnalités.",
+      "es": "Descarga gratuita. Todas las funciones están disponibles durante tus primeras 300 manos. Después, puedes seguir jugando gratis sin límite de manos, con funciones reducidas. Una compra única y opcional de Premium desbloquea todas las funciones."
     }
   }
 }

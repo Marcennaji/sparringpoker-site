@@ -86,9 +86,9 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('<a href="#section" id="keep">', output)
 
     def test_rejects_ambiguous_or_unsupported_markup_in_both_languages(self):
-        for source in ('<p data-i18n="x" data-lang="es">Unknown</p>',
+        for source in ('<p data-i18n="x" data-lang="unknown">Unknown</p>',
                        '<div data-i18n="x" data-lang="en"><i data-lang="fr"></i></div>',
-                       '<img data-alt-en="No counterpart">', '<img data-srcset-en="unsupported">', '<img data-alt-es="Otra">',
+                       '<img data-alt-en="No counterpart">', '<img data-srcset-en="unsupported">', '<img data-alt-unknown="Otra">',
                        '<img data-width-en="100">', '<img data-height-fr="100">',
                        '<p data-alt-en="One" data-alt-en="Two"></p>', '<div><em></div>',
                        '<!DOCTYPE html>', '<a data-windows-installer href="#different">Download</a>'):
@@ -190,6 +190,77 @@ class SiteTests(unittest.TestCase):
                             self.assertEqual(len(before), 1)
                             self.assertEqual(after, before)
                     self.assertEqual(self.schemas(current), self.schemas(baseline))
+
+    def test_spanish_draft_homepage_faq_and_metadata_are_complete(self):
+        # L1.4a: validate both translated fragments under strict active-language rules.
+        # Only the pending screenshot references/dimensions are supplied in memory.
+        self.assertFalse(LANGUAGES["es"]["enabled"])
+        languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
+        pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
+        labels = build.read_json((build.ROOT / "_site_src/labels.json").read_bytes())
+        schema = build.read_json((build.ROOT / "_site_src/pages/software-application.json").read_bytes())
+        release = build.read_json((build.ROOT / "assets/version.json").read_bytes())
+        build.validate_languages(languages)
+        build.validate_routes(pages, languages)
+        build.validate_labels(labels, languages)
+        build.validate_translations(schema["description"], languages, "SoftwareApplication description")
+        build.validate_translations(schema["offers"]["description"], languages, "Offer description")
+        templates = {name: build.Template((build.ROOT / f"_site_src/templates/{name}.html").read_text(encoding="utf-8"))
+                     for name in ("page", "header", "footer", "guide-card")}
+        versions = {"styles_version": "fixture", "mobile_styles_version": "fixture", "script_version": "fixture"}
+
+        def pending_screenshot_attributes(match):
+            markup = match.group(0)
+            for name in ("src", "href", "width", "height"):
+                original = re.search(fr'data-{name}-en="([^"]+)"', markup)
+                if original and f"data-{name}-es=" not in markup:
+                    value = original[1].replace(".png", "-es.png") if name in ("src", "href") else original[1]
+                    markup = markup.replace(original[0], f'{original[0]} data-{name}-es="{value}"')
+            return markup
+
+        for route, heading in (("/", "Practica póker sin conexión"),
+                               ("/faq.html", "Resuelve tus dudas antes de empezar")):
+            with self.subTest(route=route):
+                name = build.output_name(route)
+                source = (build.ROOT / "_site_src/pages" / name).read_text(encoding="utf-8")
+                source = re.sub(r"<(?:img|a)\b[^>]*>", pending_screenshot_attributes, source)
+                rendered, _ = build.render_page(route, "es", source, pages, templates, schema,
+                                                build.install_url(release), versions, languages, labels)
+                page = build.PageLinks(rendered)
+                self.assertEqual(page.lang, "es")
+                self.assertEqual(page.headings, [heading])
+                self.assertEqual(page.titles, [pages[route]["es"]["title"]])
+                self.assertEqual(page.meta["description"], [pages[route]["es"]["description"]])
+                self.assertEqual(page.ids, build.PageLinks(self.outputs[name].decode("utf-8")).ids)
+                self.assertNotIn("data-i18n", rendered)
+                self.assertNotIn("data-lang=", rendered)
+                self.assertNotIn("Download for free", rendered)
+                body = re.search(r"<main\b.*?</main>", rendered, re.DOTALL)[0]
+                original = re.search(rb"<main\b.*?</main>", self.outputs[name], re.DOTALL)[0]
+                spanish_links = {a["href"] for a in Document(body.encode("utf-8")).tags["a"]}
+                for anchor in Document(original).tags["a"]:
+                    href = anchor["href"]
+                    if href.startswith("/") and not href.startswith("/assets/"):
+                        self.assertIn("/es" + href, spanish_links)
+                    elif not href.startswith("/assets/"):
+                        self.assertIn(href, spanish_links)
+                self.assertIn("6,49\xa0€", unescape(body))
+                self.assertIn("sin límite de manos", body)
+                self.assertIn("sin suscripción", body)
+                self.assertIn("mesas de seis jugadores", body)
+                self.assertIn("rivales calibrados de tendencia tight", body.casefold())
+                self.assertNotIn("7.99", body)
+                self.assertNotIn("8,49", body)
+                if route == "/":
+                    app, = self.schemas(rendered.encode("utf-8"))
+                    self.assertEqual(app["offers"]["price"], 0)
+                    self.assertEqual(app["offers"]["description"], schema["offers"]["description"]["es"])
+                    images = Document(body.encode("utf-8")).tags["img"]
+                    self.assertEqual(len(images), 5)
+                    self.assertTrue(all(image["alt"].strip() and image["src"].endswith("-es.png") for image in images))
+                else:
+                    self.assertIn("Exportar stats", body)
+                    self.assertIn("Importar stats", body)
 
     def test_sitemap_canonicals_and_dates(self):
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())

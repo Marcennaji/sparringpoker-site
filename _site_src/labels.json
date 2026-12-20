@@ -1,78 +1,97 @@
 {
   "skip": {
     "en": "Skip to content",
-    "fr": "Aller au contenu"
+    "fr": "Aller au contenu",
+    "es": "Saltar al contenido"
   },
   "navigation": {
     "en": "Main navigation",
-    "fr": "Navigation principale"
+    "fr": "Navigation principale",
+    "es": "Navegación principal"
   },
   "home_label": {
     "en": "SparringPoker home",
-    "fr": "Accueil de SparringPoker"
+    "fr": "Accueil de SparringPoker",
+    "es": "Inicio de SparringPoker"
   },
   "version_label": {
     "en": "Latest version",
-    "fr": "Dernière version"
+    "fr": "Dernière version",
+    "es": "Última versión"
   },
   "language_label": {
     "en": "Language",
-    "fr": "Langue"
+    "fr": "Langue",
+    "es": "Idioma"
   },
   "image_alt": {
     "en": "SparringPoker offline Texas Hold’em training table",
-    "fr": "Table d’entraînement au Texas Hold’em hors ligne de SparringPoker"
+    "fr": "Table d’entraînement au Texas Hold’em hors ligne de SparringPoker",
+    "es": "Mesa de entrenamiento de Texas Hold’em sin conexión de SparringPoker"
   },
   "guides": {
     "en": "Guides",
-    "fr": "Guides"
+    "fr": "Guides",
+    "es": "Guías"
   },
   "read_guide": {
     "en": "Read the guide",
-    "fr": "Lire le guide"
+    "fr": "Lire le guide",
+    "es": "Leer la guía"
   },
   "breadcrumb": {
     "en": "Breadcrumb",
-    "fr": "Fil d’Ariane"
+    "fr": "Fil d’Ariane",
+    "es": "Ruta de navegación"
   },
   "home": {
     "en": "Home",
-    "fr": "Accueil"
+    "fr": "Accueil",
+    "es": "Inicio"
   },
   "whats_new": {
     "en": "What’s new? →",
-    "fr": "Nouveautés →"
+    "fr": "Nouveautés →",
+    "es": "Novedades →"
   },
   "screenshots": {
     "en": "Screenshots",
-    "fr": "Captures d’écran"
+    "fr": "Captures d’écran",
+    "es": "Capturas de pantalla"
   },
   "bots": {
     "en": "How the bots work",
-    "fr": "Fonctionnement des bots"
+    "fr": "Fonctionnement des bots",
+    "es": "Cómo funcionan los bots"
   },
   "faq": {
     "en": "FAQ",
-    "fr": "FAQ"
+    "fr": "FAQ",
+    "es": "Preguntas frecuentes"
   },
   "resources": {
     "en": "Poker resources",
-    "fr": "Ressources poker"
+    "fr": "Ressources poker",
+    "es": "Recursos de póker"
   },
   "privacy": {
     "en": "Privacy",
-    "fr": "Confidentialité"
+    "fr": "Confidentialité",
+    "es": "Privacidad"
   },
   "support": {
     "en": "Support",
-    "fr": "Assistance"
+    "fr": "Assistance",
+    "es": "Soporte técnico"
   },
   "changelog_label": {
     "en": "Changelog",
-    "fr": "Historique des versions"
+    "fr": "Historique des versions",
+    "es": "Historial de versiones"
   },
   "changelog": {
     "en": "Changelog",
-    "fr": "Versions"
+    "fr": "Versions",
+    "es": "Versiones"
   }
 }

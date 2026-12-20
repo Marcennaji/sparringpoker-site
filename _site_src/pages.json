@@ -7,6 +7,10 @@
     "fr": {
       "title": "SparringPoker — Entraînement au poker hors ligne sur Android et Windows",
       "description": "Entraînez-vous au poker hors ligne sur Android et Windows. Revoyez vos mains et suivez vos progrès. 300 premières mains gratuites avec toutes les fonctionnalités."
+    },
+    "es": {
+      "title": "SparringPoker — Entrenador de póker sin conexión para Android y Windows",
+      "description": "Practica póker sin conexión contra rivales realistas, revisa tus manos y sigue tu progreso. Juega gratis sin límite de manos, con todas las funciones durante tus primeras 300 manos."
     }
   },
   "/bots.html": {
@@ -17,6 +21,10 @@
     "fr": {
       "title": "S’entraîner au poker contre différents profils de joueurs — SparringPoker",
       "description": "Affrontez quatre profils d’adversaires au Texas Hold’em. Apprenez à repérer leurs tendances et à adapter vos décisions."
+    },
+    "es": {
+      "title": "Practica póker contra bots realistas — SparringPoker",
+      "description": "Enfréntate a cuatro estilos de juego distintos en Texas Hold’em. Aprende a reconocer las tendencias de los bots y a adaptar tus decisiones."
     }
   },
   "/screenshots.html": {
@@ -27,6 +35,10 @@
     "fr": {
       "title": "Entraînement au poker en images — SparringPoker",
       "description": "Découvrez en images comment lire vos adversaires, revoir vos mains, consulter vos statistiques et suivre vos progrès avec le coaching personnalisé."
+    },
+    "es": {
+      "title": "Entrenamiento de póker en imágenes — SparringPoker",
+      "description": "Descubre el entrenamiento de póker en imágenes: estadísticas, coaching personalizado, lectura de rivales, repetición de manos y seguimiento del progreso."
     }
   },
   "/faq.html": {
@@ -37,6 +49,10 @@
     "fr": {
       "title": "FAQ SparringPoker — Jeu gratuit, Premium et mode hors ligne",
       "description": "Que reste-t-il gratuit après 300 mains ? Découvrez comment jouer hors ligne, sauvegarder vos statistiques et acheter Premium sans abonnement."
+    },
+    "es": {
+      "title": "Preguntas frecuentes de SparringPoker — Juego gratis, Premium y modo sin conexión",
+      "description": "Descubre qué funciones están disponibles gratis, qué ocurre tras las primeras 300 manos, cómo funciona la compra única de Premium y cómo jugar sin conexión."
     }
   },
   "/changelog.html": {
@@ -47,6 +63,10 @@
     "fr": {
       "title": "Historique des versions — SparringPoker",
       "description": "Consultez les nouveautés, améliorations et correctifs de SparringPoker, version par version."
+    },
+    "es": {
+      "title": "Historial de versiones — SparringPoker",
+      "description": "Consulta las novedades, mejoras y correcciones de SparringPoker, versión por versión."
     }
   },
   "/privacy.html": {
@@ -57,6 +77,10 @@
     "fr": {
       "title": "Confidentialité des données — SparringPoker",
       "description": "Découvrez quelles données de poker restent sur votre appareil, quelles mesures d’usage peuvent être envoyées et ce que vous pouvez choisir de partager."
+    },
+    "es": {
+      "title": "Política de privacidad — SparringPoker",
+      "description": "Tus manos, cartas, decisiones y estadísticas de póker permanecen en tu dispositivo. Las versiones aprobadas pueden enviar métricas de uso mínimas sin identificadores persistentes."
     }
   },
   "/resources.html": {
@@ -67,6 +91,10 @@
     "fr": {
       "title": "Ressources pour progresser au poker — SparringPoker",
       "description": "Retrouvez les ressources indépendantes et les lectures recommandées par SparringPoker pour compléter votre entraînement au poker."
+    },
+    "es": {
+      "title": "Recursos para mejorar en el póker — SparringPoker",
+      "description": "Descubre recursos independientes y lecturas recomendadas para complementar tu entrenamiento con SparringPoker."
     }
   },
   "/support.html": {
@@ -77,6 +105,10 @@
     "fr": {
       "title": "Assistance — SparringPoker",
       "description": "Contactez l’assistance de SparringPoker pour une question de licence, un problème d’installation ou un bug en cours de jeu."
+    },
+    "es": {
+      "title": "Soporte técnico — SparringPoker",
+      "description": "Contacta con el soporte técnico de SparringPoker si necesitas ayuda con las licencias, la instalación o un problema durante el juego."
     }
   },
   "/articles/": {
@@ -87,6 +119,10 @@
     "fr": {
       "title": "Guides d’entraînement au poker — SparringPoker",
       "description": "Progressez au Texas Hold’em grâce à nos guides pratiques sur les statistiques de poker, la lecture des adversaires, l’analyse des mains et les méthodes d’entraînement."
+    },
+    "es": {
+      "title": "Guías de entrenamiento de póker — SparringPoker",
+      "description": "Aprende a mejorar en el Texas Hold’em con guías prácticas sobre estadísticas, lectura de rivales, análisis de manos y métodos de entrenamiento."
     }
   },
   "/articles/how-to-practice-poker-offline.html": {
@@ -102,6 +138,12 @@
       "description": "Entraînez-vous au Texas Hold’em sans argent réel : choisissez des adversaires crédibles, analysez vos mains et suivez une routine de 30 minutes.",
       "card_title": "Comment s’entraîner au poker hors ligne",
       "card_summary": "Choisissez des adversaires crédibles, apprenez à lire leurs profils et à analyser vos décisions. Une routine de 30 minutes et un programme sur sept jours pour progresser sans argent réel."
+    },
+    "es": {
+      "title": "Cómo practicar póker sin conexión | SparringPoker",
+      "description": "Practica Texas Hold’em sin arriesgar dinero real: elige rivales realistas, revisa tus manos y sigue una rutina de entrenamiento de 30 minutos.",
+      "card_title": "Cómo practicar póker sin conexión",
+      "card_summary": "Elige rivales realistas, aprende a interpretar sus estilos de juego y revisa tus decisiones. Una rutina de 30 minutos y un plan de siete días para mejorar sin arriesgar dinero real."
     }
   },
   "/articles/poker-player-types.html": {
@@ -117,6 +159,12 @@
       "description": "Apprenez à reconnaître les différents styles de jeu au poker, à interpréter les comportements adverses et à adapter vos décisions grâce à des exercices pratiques.",
       "card_title": "Apprendre à lire ses adversaires",
       "card_summary": "Apprenez à reconnaître les profils de joueurs, à affiner votre lecture et à adapter vos décisions grâce à des exercices et au mode « Profils cachés »."
+    },
+    "es": {
+      "title": "Tipos de jugadores de póker: TAG, LAG y maníaco | SparringPoker",
+      "description": "Aprende a reconocer distintos estilos de juego, interpretar las tendencias de tus rivales y adaptar tus decisiones con ejercicios prácticos de Texas Hold’em.",
+      "card_title": "Aprende a leer a tus rivales",
+      "card_summary": "Reconoce los tipos de jugadores de póker, mejora tu lectura de rivales y adapta tus decisiones. Practica con ejemplos concretos y el modo Lectura de rivales de SparringPoker."
     }
   },
   "/articles/poker-hand-analysis.html": {
@@ -132,6 +180,12 @@
       "description": "Apprenez à analyser vos mains de Texas Hold’em, à évaluer vos décisions sans biais de résultat et à transformer vos erreurs en objectifs d’entraînement.",
       "card_title": "Apprendre à analyser ses mains",
       "card_summary": "Analysez vos décisions street par street, évitez le biais de résultat et adoptez une routine de revue en 15 minutes, avec une analyse IA facultative."
+    },
+    "es": {
+      "title": "Análisis de manos de póker: cómo revisar tus manos | SparringPoker",
+      "description": "Aprende a analizar tus manos de Texas Hold’em, evaluar tus decisiones sin sesgo de resultado y convertir la revisión de manos en objetivos de entrenamiento.",
+      "card_title": "Aprende a revisar tus manos de póker",
+      "card_summary": "Revisa tus decisiones ronda por ronda, evita el sesgo de resultado y sigue una rutina práctica de 15 minutos para analizar tus manos, con asistencia opcional de IA."
     }
   },
   "/articles/poker-statistics-vpip-pfr-leaks.html": {
@@ -147,7 +201,12 @@
       "description": "Comprenez le VPIP, le PFR et les autres statistiques de poker, évaluez leur fiabilité et apprenez à identifier et corriger vos points faibles au Texas Hold’em.",
       "card_title": "Comprendre ses statistiques de poker",
       "card_summary": "Comprenez le VPIP, le PFR et les autres statistiques. Apprenez à repérer vos points faibles, à analyser vos décisions et à définir vos objectifs d’entraînement."
+    },
+    "es": {
+      "title": "Estadísticas de póker: VPIP, PFR y puntos débiles | SparringPoker",
+      "description": "Descubre qué miden el VPIP, el PFR y otras estadísticas de póker, cómo evaluar la fiabilidad de las muestras y cómo detectar y trabajar tus puntos débiles en Texas Hold’em.",
+      "card_title": "Comprende tus estadísticas de póker",
+      "card_summary": "Entiende el VPIP, el PFR y otras estadísticas clave. Aprende a detectar posibles puntos débiles, revisar tus decisiones y utilizar las estadísticas para orientar tu entrenamiento."
     }
   }
 }
-

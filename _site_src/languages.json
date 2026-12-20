@@ -22,5 +22,17 @@
     "og_locale": "fr_FR",
     "date_locale": "fr-FR",
     "social_image": "assets/images/social-preview.jpg"
+  },
+  "es": {
+    "default": false,
+    "enabled": false,
+    "prefix": "/es/",
+    "native_name": "Español",
+    "short_label": "ES",
+    "html_lang": "es",
+    "hreflang": "es",
+    "og_locale": "es_ES",
+    "date_locale": "es-ES",
+    "social_image": "assets/images/social-preview-es.jpg"
   }
 }
