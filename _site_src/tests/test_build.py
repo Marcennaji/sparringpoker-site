@@ -313,6 +313,75 @@ class SiteTests(unittest.TestCase):
                     self.assertIn("Exportar stats", body)
                     self.assertIn("Importar stats", body)
 
+
+    def test_spanish_functional_pages_and_privacy_are_complete(self):
+        # L1.4b: enable Spanish only in memory. Authentic dimensions arrive in L1.5.
+        self.assertFalse(LANGUAGES["es"]["enabled"])
+        languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
+        pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
+        labels = build.read_json((build.ROOT / "_site_src/labels.json").read_bytes())
+        schema = build.read_json((build.ROOT / "_site_src/pages/software-application.json").read_bytes())
+        release = build.read_json((build.ROOT / "assets/version.json").read_bytes())
+        templates = {name: build.Template((build.ROOT / f"_site_src/templates/{name}.html").read_text(encoding="utf-8"))
+                     for name in ("page", "header", "footer", "guide-card")}
+        versions = {"styles_version": "fixture", "mobile_styles_version": "fixture", "script_version": "fixture"}
+        headings = {
+            "/bots.html": "Entrena contra rivales con distintas personalidades de póker",
+            "/screenshots.html": "De la práctica al progreso medible",
+            "/changelog.html": "Historial de cambios",
+            "/privacy.html": "Tus datos de póker permanecen en tu dispositivo salvo que decidas compartirlos",
+            "/resources.html": "Recursos de póker",
+            "/support.html": "¿Necesitas ayuda?",
+        }
+
+        def pending_dimensions(match):
+            markup = match.group(0)
+            for name in ("width", "height"):
+                original = re.search(fr'data-{name}-fr="([^"]+)"', markup)
+                if original and f"data-{name}-es=" not in markup:
+                    markup = markup.replace(original[0], f'{original[0]} data-{name}-es="{original[1]}"')
+            return markup
+
+        for route, heading in headings.items():
+            with self.subTest(route=route):
+                name = build.output_name(route)
+                source = (build.ROOT / "_site_src/pages" / name).read_text(encoding="utf-8")
+                source = re.sub(r"<img\b[^>]*>", pending_dimensions, source)
+                rendered, _ = build.render_page(route, "es", source, pages, templates, schema,
+                                                build.install_url(release), versions, languages, labels)
+                page = build.PageLinks(rendered)
+                self.assertEqual(page.lang, "es")
+                self.assertEqual(page.headings, [heading])
+                self.assertEqual(page.titles, [pages[route]["es"]["title"]])
+                self.assertEqual(page.meta["description"], [pages[route]["es"]["description"]])
+                self.assertEqual(page.ids, build.PageLinks(self.outputs[name].decode("utf-8")).ids)
+                self.assertNotIn("data-i18n", rendered)
+                self.assertNotIn("data-lang=", rendered)
+                body = re.search(r"<main\b.*?</main>", rendered, re.DOTALL)[0]
+                original = re.search(rb"<main\b.*?</main>", self.outputs[name], re.DOTALL)[0]
+                translated = Document(body.encode("utf-8"))
+                english = Document(original)
+                expected_links = ["/es" + a["href"] if a["href"].startswith("/") and
+                                  not a["href"].startswith("/assets/") else a["href"]
+                                  for a in english.tags["a"]]
+                self.assertEqual([a["href"] for a in translated.tags["a"]], expected_links)
+                self.assertTrue(all(i["alt"].strip() for i in translated.tags["img"]))
+                if route == "/bots.html":
+                    self.assertEqual(body.count("rivales calibrados de estilo tight-aggressive, con distintos grados de selección de manos"), 2)
+                elif route == "/screenshots.html":
+                    self.assertEqual(len(translated.tags["img"]), 7)
+                    self.assertTrue(all(re.search(r"-es\.(png|jpg)$", i["src"]) for i in translated.tags["img"]))
+                elif route == "/changelog.html":
+                    self.assertEqual(len(translated.tags["li"]), 86)
+                    for pattern in (r'<span class="release-version">([^<]+)</span>', r'\b20\d{2}-\d{2}-\d{2}\b'):
+                        self.assertEqual(re.findall(pattern, body), re.findall(pattern, original.decode("utf-8")))
+                elif route == "/privacy.html":
+                    self.assertEqual(len(translated.tags["h2"]), 9)
+                    self.assertIn("25, 50, 100, 200, 300, 400, 500 y 1\u202f000", body)
+                    self.assertIn("21 de octubre de 2026", body)
+                    self.assertIn("no tienen un calendario de eliminación automática", body)
+                    self.assertIn("CNIL", body)
+
     def test_sitemap_canonicals_and_dates(self):
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
