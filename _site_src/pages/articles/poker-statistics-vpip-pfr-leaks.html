@@ -3,10 +3,10 @@
 <div class="page-kicker" data-i18n="div-1" data-lang="en">Poker training</div>
 <h1 data-i18n="h1-1" data-lang="en">Poker statistics explained: VPIP, PFR and how to find leaks</h1>
 <p class="lead" data-i18n="p-1" data-lang="en">Understand what your stats measure, assess their reliability and turn a statistical diagnosis into a practical training goal.</p>
-<div class="page-kicker" data-i18n="div-1" data-lang="fr">Entraînement au poker</div>
-<h1 data-i18n="h1-1" data-lang="fr">Statistiques de poker : comprendre le VPIP, le PFR et identifier ses points faibles</h1>
-<p class="lead" data-i18n="p-1" data-lang="fr">Comprenez ce que mesurent vos statistiques, vérifiez leur fiabilité et apprenez à transformer un diagnostic en objectif d’entraînement.</p>
-<div class="actions"><a class="btn secondary small" href="/articles/"><span data-i18n="span-1" data-lang="en">← Back to guides</span><span data-i18n="span-1" data-lang="fr">← Retour aux guides</span></a></div>
+<div class="page-kicker" data-i18n="div-1" data-lang="fr">Entraînement au poker</div><div class="page-kicker" data-i18n="div-1" data-lang="es">Entrenamiento de póker</div>
+<h1 data-i18n="h1-1" data-lang="fr">Statistiques de poker : comprendre le VPIP, le PFR et identifier ses points faibles</h1><h1 data-i18n="h1-1" data-lang="es">Estadísticas de póker: VPIP, PFR y cómo detectar puntos débiles (leaks)</h1>
+<p class="lead" data-i18n="p-1" data-lang="fr">Comprenez ce que mesurent vos statistiques, vérifiez leur fiabilité et apprenez à transformer un diagnostic en objectif d’entraînement.</p><p class="lead" data-i18n="p-1" data-lang="es">Comprende qué miden tus estadísticas, evalúa su fiabilidad y convierte un diagnóstico estadístico en un objetivo práctico de entrenamiento.</p>
+<div class="actions"><a class="btn secondary small" href="/articles/"><span data-i18n="span-1" data-lang="en">← Back to guides</span><span data-i18n="span-1" data-lang="fr">← Retour aux guides</span><span data-i18n="span-1" data-lang="es">← Volver a las guías</span></a></div>
 </section>
 <article class="article" data-i18n="article-1" data-lang="en">
 <p class="intro"><strong>Your stats tell you where to look. Your decisions tell you what to fix.</strong></p>
@@ -1162,6 +1162,583 @@
 <h3>Peut-on analyser son jeu sans jouer de l’argent réel ?</h3>
 <p>Oui. Un environnement de simulation disposant d’adversaires crédibles, de statistiques détaillées et d’outils d’analyse permet de travailler de nombreux aspects du Texas Hold’em sans enjeu financier lié aux parties.</p>
 <p>Pour structurer vos séances, consultez également notre <a href="/articles/how-to-practice-poker-offline.html">guide consacré à l’entraînement au poker hors ligne</a>.</p>
+
+</article><article class="article" data-i18n="article-1" data-lang="es">
+<p class="intro"><strong>Tus estadísticas te indican dónde mirar. Tus decisiones te indican qué corregir.</strong></p>
+<p>¿Y si el mayor obstáculo para mejorar tu juego de póker es un error que ni siquiera sabes que cometes?</p>
+<p>Puede que iguales demasiado a menudo con manos marginales, abandones tu ciega grande con demasiada facilidad o pierdas regularmente oportunidades de subir. Individualmente, estas decisiones pueden parecer insignificantes. Repetidas durante cientos de manos, pueden convertirse en auténticas debilidades estratégicas.</p>
+<p>Lo difícil es identificarlas.</p>
+<p>Las estadísticas de póker pueden revelar patrones difíciles de detectar solo de memoria. Sin embargo, interpretarlas requiere cuidado. Un porcentaje alto o bajo no constituye necesariamente evidencia de una estrategia buena o mala.</p>
+<p>Esta guía explica cómo comprender tus estadísticas, evaluar su fiabilidad y utilizarlas para mejorar de forma práctica tu juego de Texas Hold’em.</p>
+<nav aria-label="Contenido de la guía" class="highlight-box"><strong>Contenido</strong><ol><li><a href="#leaks">¿Qué es un punto débil (leak) en el póker?</a></li><li><a href="#vpip-pfr">Entender las dos estadísticas fundamentales de póker: VPIP y PFR</a></li><li><a href="#other-statistics">Otras estadísticas esenciales de póker</a></li><li><a href="#context">Por qué no existen estadísticas de póker universalmente ideales</a></li><li><a href="#sample-reliability">¿Qué fiabilidad tienen tus estadísticas de póker?</a></li><li><a href="#combining-statistics">Combinar estadísticas para identificar puntos débiles</a></li><li><a href="#hand-review">Del diagnóstico estadístico al análisis de manos</a></li><li><a href="#coaching">¿Cómo funciona el coaching personalizado de SparringPoker?</a></li><li><a href="#fixing-leaks">Cómo corregir un punto débil de póker en la práctica</a></li><li><a href="#progress">¿Cómo sabes si realmente estás mejorando?</a></li><li><a href="#practice-with-sparringpoker">Descubre qué revelan tus estadísticas sobre tu juego</a></li><li><a href="#questions">Preguntas frecuentes sobre estadísticas de póker</a></li></ol></nav><h2 id="leaks">1. ¿Qué es un punto débil (leak) en el póker?</h2>
+<p>En el póker, un <em>leak</em> es un punto débil estratégico recurrente que te cuesta valor a largo plazo.</p>
+<p>Algunos ejemplos:</p>
+<ul>
+<li>Jugar demasiadas manos desde posiciones tempranas.</li>
+<li>Igualar subidas preflop con manos que no son suficientemente fuertes.</li>
+<li>No subir con suficiente frecuencia con manos fuertes.</li>
+<li>Abandonar tu ciega grande demasiado fácilmente.</li>
+<li>Farolear a rivales que rara vez se retiran.</li>
+<li>Igualar demasiado a menudo en el river sin considerar el rango de tu rival.</li>
+</ul>
+<p>Un punto débil no es simplemente una pérdida de fichas.</p>
+<p>Puedes perder un bote grande tras tomar una decisión excelente. A la inversa, puedes ganar un bote tomando una decisión que generalmente perdería valor si la repitieras.</p>
+<p>Los resultados de una sesión dependen de las cartas que recibes y de cómo juegan tus rivales. Por sí solos, no son una medida fiable de tu habilidad.</p>
+<p>Las estadísticas te ayudan a tomar distancia de las decisiones individuales y ver qué comportamientos se repiten.</p>
+<h2 id="vpip-pfr">2. Entender las dos estadísticas fundamentales de póker: VPIP y PFR</h2>
+<p>VPIP y PFR suelen ser las dos primeras estadísticas que consultan los jugadores de póker.</p>
+<p>Juntas ofrecen una primera visión del comportamiento preflop.</p>
+<h3 id="vpip">VPIP: ¿con qué frecuencia juegas una mano?</h3>
+<p>VPIP significa <em>Voluntarily Put Money In Pot (aportar voluntariamente al bote)</em>.</p>
+<p>Mide el porcentaje de manos en las que un jugador aporta fichas voluntariamente al bote preflop.</p>
+<p>Cuentan las igualadas, las subidas y los all-ins voluntarios. Pagar únicamente las ciegas obligatorias no cuenta.</p>
+<p><strong>VPIP = manos con inversión voluntaria preflop ÷ manos jugadas × 100</strong></p>
+<p>Si inviertes fichas voluntariamente en 240 de 1 000 manos, tu VPIP es del 24 %.</p>
+<p>Cada mano se cuenta una sola vez, aunque hagas varias igualadas o subidas preflop.</p>
+<p>El VPIP indica principalmente qué tan selectivo eres.</p>
+<p>Un jugador con VPIP bajo suele jugar un rango más estrecho de manos iniciales. Un jugador con VPIP alto entra en más botes.</p>
+<p>Aún no indica si esas manos iniciales son apropiadas para las situaciones en las que se juegan.</p>
+<h3 id="pfr">PFR: ¿con qué frecuencia subes preflop?</h3>
+<p>PFR significa <em>Preflop Raise (subida preflop)</em>.</p>
+<p>Mide el porcentaje de manos en las que un jugador realiza al menos una subida preflop.</p>
+<p><strong>PFR = manos con al menos una subida preflop ÷ manos jugadas × 100</strong></p>
+<p>Si subes preflop en 200 de 1 000 manos, tu PFR es del 20 %.</p>
+<p>El PFR indica con qué frecuencia tomas o recuperas la iniciativa preflop.</p>
+<p>Una subida puede ganar el bote inmediatamente, reducir el número de rivales o construir un bote con una mano fuerte.</p>
+<p>Una frecuencia alta de subidas no significa necesariamente un buen juego agresivo. Aún necesitas elegir las situaciones adecuadas.</p>
+<h3 id="vpip-pfr-gap">¿Por qué debes observar el VPIP y el PFR juntos?</h3>
+<p>Imagina tres jugadores que han jugado manos en el mismo formato de mesa.</p>
+<div aria-label="¿Por qué debes observar el VPIP y el PFR juntos?" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Jugador</th>
+<th scope="col">VPIP</th>
+<th scope="col">PFR</th>
+<th scope="col">Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>24 %</td>
+<td>20 %</td>
+<td>4 puntos porcentuales</td>
+</tr>
+<tr>
+<td>B</td>
+<td>24 %</td>
+<td>9 %</td>
+<td>15 puntos porcentuales</td>
+</tr>
+<tr>
+<td>C</td>
+<td>38 %</td>
+<td>30 %</td>
+<td>8 puntos porcentuales</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="box" style="margin:20px 0"><figcaption style="margin-bottom:12px"><strong>VPIP y PFR: tres patrones preflop</strong></figcaption><p><span style="color:#9bc5ef">■</span> Manos con subida &nbsp; <span style="color:#e0b65f">■</span> Inversión voluntaria sin subir</p><p><strong>Jugador A</strong> · VPIP 24 % / PFR 20 % · Diferencia de 4 puntos porcentuales</p><div aria-hidden="true" style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.09)"><span style="display:block;width:20%;background:#6c9ac9"></span><span style="display:block;width:4%;background:#e0b65f"></span></div><p><strong>Jugador B</strong> · VPIP 24 % / PFR 9 % · Diferencia de 15 puntos porcentuales</p><div aria-hidden="true" style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.09)"><span style="display:block;width:9%;background:#6c9ac9"></span><span style="display:block;width:15%;background:#e0b65f"></span></div><p><strong>Jugador C</strong> · VPIP 38 % / PFR 30 % · Diferencia de 8 puntos porcentuales</p><div aria-hidden="true" style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.09)"><span style="display:block;width:30%;background:#6c9ac9"></span><span style="display:block;width:8%;background:#e0b65f"></span></div><p class="muted"><small>Ejemplo hipotético. La barra completa representa el 100 % de las manos.</small></p></figure>
+<p>Los jugadores A y B entran en el mismo porcentaje de manos, pero claramente las juegan de forma diferente.</p>
+<p>El jugador A sube en una gran proporción de las manos que juega.</p>
+<p>El jugador B entra en los botes sin subir mucho más a menudo.</p>
+<p>El jugador C entra en más botes y también sube con mayor frecuencia.</p>
+<p>La diferencia entre VPIP y PFR representa el porcentaje de todas las manos en las que un jugador aporta fichas voluntariamente sin realizar una subida preflop.</p>
+<p>No equivale exactamente a una frecuencia de limp ni de igualada en frío. Esas acciones son solo algunas de las situaciones que pueden contribuir a la diferencia.</p>
+<p>Una diferencia amplia puede llevarte a investigar la pasividad preflop. No demuestra que tus igualadas sean malas.</p>
+<p>Algunas igualadas, especialmente al defender la ciega grande, pueden estar plenamente justificadas.</p>
+<figure class="screenshot" style="margin:20px 0"><a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet human statistics-es.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet human statistics-es.png" alt="Estadísticas detalladas del jugador humano en SparringPoker" loading="lazy" decoding="async"/></a><figcaption class="muted" style="padding:8px 4px 2px">Estadísticas personales disponibles en SparringPoker. <a href="/assets/images/screenshots/tablette/tablet human statistics-es.png" target="_blank" rel="noopener noreferrer">Ver en tamaño completo ↗</a></figcaption></figure>
+<h2 id="other-statistics">3. Otras estadísticas esenciales de póker</h2>
+<p>VPIP y PFR solo describen parte de tu juego. Para identificar debilidades más específicas necesitas examinar otros indicadores.</p>
+<h3 id="three-bet">Subidas y resubidas preflop</h3>
+<div aria-label="Subidas y resubidas preflop" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Estadística</th>
+<th scope="col">Qué mide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-bet</td>
+<td>Con qué frecuencia resubes cuando tienes una oportunidad tras una subida inicial.</td>
+</tr>
+<tr>
+<td>Call 3-bet</td>
+<td>Con qué frecuencia igualas una 3-bet después de abrir el bote, según la definición de SparringPoker.</td>
+</tr>
+<tr>
+<td>Fold to 3-bet</td>
+<td>Con qué frecuencia te retiras en esa misma situación.</td>
+</tr>
+<tr>
+<td>4-bet</td>
+<td>Con qué frecuencia resubes directamente en respuesta a una 3-bet tras tu subida de apertura, según la definición de SparringPoker.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Estas estadísticas ayudan a examinar con qué frecuencia aplicas presión preflop y cómo reaccionas cuando los rivales responden.</p>
+<p>Una frecuencia baja de 3-bet puede revelar oportunidades perdidas de tomar la iniciativa.</p>
+<p>Una frecuencia alta de Call 3-bet puede llevarte a revisar las manos con las que entras en botes con resubidas.</p>
+<p>Al comparar estadísticas de distintos programas, comprueba siempre cómo se calculan. Dos indicadores con el mismo nombre pueden utilizar distintos denominadores.</p>
+<h3 id="blind-defense">Defensa de ciegas</h3>
+<p>Las ciegas son un coste obligatorio en el póker. Por tanto, cómo las defiendes puede tener un impacto significativo en tus resultados.</p>
+<p><em>BB Fold to Steal</em> mide con qué frecuencia abandonas tu ciega grande frente a los intentos de robo contabilizados.</p>
+<p>Supón que te has enfrentado a 80 intentos de robo desde la ciega grande y te has retirado 60 veces.</p>
+<p>Tu frecuencia de retirada ante robo es del 75 %.</p>
+<p>¿Es demasiado alta?</p>
+<p>Depende de las posiciones, los tamaños de las subidas, la profundidad de los stacks, los rangos de los rivales y cómo sabes jugar fuera de posición después del flop.</p>
+<p>Defender con mayor frecuencia no supone automáticamente una mejora. El objetivo es reconocer las situaciones en las que defender tiene sentido estratégico.</p>
+<h3 id="aggression">Agresividad postflop</h3>
+<p>El factor de agresividad, habitualmente abreviado AF (<em>Aggression Factor</em>), compara las acciones agresivas con las igualadas.</p>
+<p><strong>AF = (apuestas + subidas) ÷ igualadas</strong></p>
+<p>Si has hecho 120 apuestas o subidas y 60 igualadas postflop, tu factor de agresividad es 2.</p>
+<p>No es un porcentaje.</p>
+<p>No tiene en cuenta directamente las veces que pasas o te retiras. Por tanto, un jugador muy selectivo puede tener un factor de agresividad alto simplemente porque abandona la mayoría de sus manos débiles y apuesta principalmente con las fuertes.</p>
+<p>La frecuencia de agresividad es otro indicador. En SparringPoker, mide las apuestas y subidas como proporción del conjunto pertinente de apuestas, subidas, igualadas y acciones de pasar.</p>
+<p>Las dos medidas se complementan, pero no son intercambiables.</p>
+<h3 id="c-bet">Apuestas de continuación en el flop</h3>
+<p>Una apuesta de continuación (c-bet) del flop es una apuesta inicial en el flop por parte del último agresor preflop.</p>
+<p>En SparringPoker, la frecuencia de c-bet del flop mide con qué frecuencia el último agresor preflop abre las apuestas del flop cuando tiene una oportunidad legal de apostar.</p>
+<p>Indica con qué frecuencia continúas tu agresividad una vez aparecen las cartas comunitarias.</p>
+<p>Una frecuencia baja de c-bet puede indicar oportunidades de apuesta perdidas. Una frecuencia alta puede llevarte a comprobar si apuestas de manera demasiado automática, independientemente de la textura de las cartas comunitarias y del número de rivales.</p>
+<h3 id="showdown">Estadísticas de showdown</h3>
+<p>Tres indicadores son especialmente útiles al examinar tu juego postflop.</p>
+<div aria-label="Estadísticas de showdown" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Estadística</th>
+<th scope="col">Significado</th>
+<th scope="col">Denominador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WTSD</td>
+<td>Con qué frecuencia llegas al showdown.</td>
+<td>Manos en las que viste el flop.</td>
+</tr>
+<tr>
+<td>WSD o W$SD</td>
+<td>Con qué frecuencia ganas en el showdown.</td>
+<td>Manos que llegaron al showdown.</td>
+</tr>
+<tr>
+<td>WWSF</td>
+<td>Con qué frecuencia ganas una mano después de ver el flop.</td>
+<td>Manos en las que viste el flop.</td>
+</tr>
+</tbody>
+</table></div>
+<p>WWSF también incluye los botes ganados sin showdown después de ver el flop.</p>
+<p>Estos indicadores son especialmente informativos cuando se consideran juntos.</p>
+<p>Un jugador podría ganar una proporción muy alta de sus showdowns y, al mismo tiempo, abandonar demasiados botes que podría haber ganado.</p>
+<h3 id="fold-frequency">Frecuencia de retiradas en distintas rondas</h3>
+<p>También puedes examinar la proporción de manos que abandonas en el flop, turn y river.</p>
+<p>Presta atención a cómo se definen estas estadísticas.</p>
+<p>En SparringPoker, la frecuencia de retirada en el flop es el número de retiradas en el flop dividido entre el número de manos en las que el jugador alcanzó esa ronda.</p>
+<p>No es una frecuencia de retirada ante una apuesta.</p>
+<p>Para determinar si te retiras demasiado frente a una apuesta, debes revisar esas situaciones concretas.</p>
+<h2 id="context">4. Por qué no existen estadísticas de póker universalmente ideales</h2>
+<p>Puedes encontrar fácilmente tablas en internet con valores supuestamente ideales para VPIP, PFR y otras estadísticas.</p>
+<p>Estos valores de referencia pueden resultar útiles, siempre que comprendas el contexto en el que se establecieron.</p>
+<h3 id="table-formats">El número de jugadores cambia considerablemente la estrategia</h3>
+<p>En el póker heads-up te enfrentas a un solo rival. Necesitas jugar muchas más manos que en una mesa de nueve jugadores.</p>
+<p>Una mano que abrirías sin dudar en heads-up podría ser una retirada evidente desde una posición temprana en una mesa full ring.</p>
+<p>Para ilustrar la diferencia, estas son las cifras de VPIP del mismo perfil de bot Ultra-Tight de SparringPoker, observadas en las simulaciones utilizadas para calibrar a sus rivales.</p>
+<div aria-label="El número de jugadores cambia considerablemente la estrategia" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Formato de mesa</th>
+<th scope="col">VPIP observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full Ring</td>
+<td>10,0 %</td>
+</tr>
+<tr>
+<td>Short Handed</td>
+<td>17,0 %</td>
+</tr>
+<tr>
+<td>Heads-Up</td>
+<td>54,2 %</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="box" style="margin:20px 0"><figcaption style="margin-bottom:12px"><strong>VPIP observado del perfil Ultra-Tight</strong></figcaption><p><strong>Full Ring</strong> · 10,0 %</p><div aria-hidden="true" style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.09)"><span style="display:block;width:10.0%;background:#69c58e"></span></div><p><strong>Short Handed</strong> · 17,0 %</p><div aria-hidden="true" style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.09)"><span style="display:block;width:17.0%;background:#69c58e"></span></div><p><strong>Heads-Up</strong> · 54,2 %</p><div aria-hidden="true" style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.09)"><span style="display:block;width:54.2%;background:#69c58e"></span></div><p class="muted"><small>Estadísticas incluidas, archivo del 16 de diciembre de 2026. Ejemplo histórico, sin constituir un objetivo estratégico.</small></p></figure>
+<p>Estas cifras proceden de las estadísticas incluidas en la aplicación a 16 de diciembre de 2026.</p>
+<p>Ilustran el comportamiento simulado de un perfil especialmente selectivo en distintos formatos. No son objetivos recomendados para los jugadores humanos.</p>
+<p>El mismo perfil puede jugar más de la mitad de sus manos en heads-up y seguir siendo relativamente selectivo comparado con sus rivales.</p>
+<p>Por eso SparringPoker separa las estadísticas en tres categorías:</p>
+<ul>
+<li>Heads-Up: dos jugadores.</li>
+<li>Short Handed: de tres a seis jugadores.</li>
+<li>Full Ring: de siete a nueve jugadores.</li>
+</ul>
+<p>El número de jugadores se toma al comienzo de cada mano, en lugar de al comienzo de la partida.</p>
+<p>Si una partida empieza con nueve jugadores y termina en heads-up tras varias eliminaciones, las estadísticas de esas situaciones distintas no se mezclan en una única categoría.</p>
+<h3 id="strategic-context">Otros elementos del contexto estratégico</h3>
+<p>Evidentemente, el número de jugadores no es el único factor.</p>
+<p>Tu estrategia también depende de la posición, la profundidad de los stacks, el tamaño de las apuestas, las acciones previas y las tendencias de los rivales.</p>
+<p>Un jugador que se enfrenta regularmente a rivales muy agresivos no producirá necesariamente las mismas estadísticas que otro que se enfrenta a rivales especialmente pasivos.</p>
+<p>Por tanto, los valores estadísticos de referencia deben tratarse como puntos de orientación para tu análisis.</p>
+<p>Intentar forzar tu VPIP o frecuencia de 3-bet hacia una cifra determinada sin considerar las situaciones que encuentras podría empeorar tu juego en lugar de mejorarlo.</p>
+<h2 id="sample-reliability">5. ¿Qué fiabilidad tienen tus estadísticas de póker?</h2>
+<p>Antes de interpretar una estadística, hazte una pregunta esencial:</p>
+<p><strong>¿En cuántas observaciones pertinentes se basa?</strong></p>
+<p>El número total de manos jugadas no siempre responde a esa pregunta.</p>
+<h3 id="sample-example">Mil manos no significan mil observaciones</h3>
+<p>Imagina dos jugadores que han jugado 1 000 manos cada uno.</p>
+<div aria-label="Mil manos no significan mil observaciones" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Indicador</th>
+<th scope="col">Jugador A</th>
+<th scope="col">Jugador B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manos jugadas</td>
+<td>1 000</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td>Oportunidades de responder a una 3-bet después de abrir</td>
+<td>5</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Igualadas realizadas</td>
+<td>4</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Call 3-bet</td>
+<td>80 %</td>
+<td>80 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los dos jugadores tienen exactamente la misma frecuencia de Call 3-bet.</p>
+<p>Supón ahora que cada uno se enfrenta a otra 3-bet y decide retirarse.</p>
+<div aria-label="Mil manos no significan mil observaciones" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Indicador</th>
+<th scope="col">Jugador A</th>
+<th scope="col">Jugador B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nueva frecuencia de igualada</td>
+<td>66,7 %</td>
+<td>79,2 %</td>
+</tr>
+<tr>
+<td>Cambio</td>
+<td>−13,3 puntos porcentuales</td>
+<td>−0,8 puntos porcentuales</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="box" style="margin:20px 0"><figcaption style="margin-bottom:12px"><strong>Misma estadística, distinta solidez de la muestra</strong></figcaption><div class="stat-grid"><div class="stat-item"><strong>Jugador A · 5 oportunidades</strong><div aria-hidden="true" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:12px 0"><span style="display:block;height:22px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:22px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:22px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:22px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:22px;background:#718079;border-radius:2px"></span></div><p>4/5 · 80 %<br>Tras una retirada adicional: <strong>66,7 %</strong></p></div><div class="stat-item"><strong>Jugador B · 100 oportunidades</strong><div aria-hidden="true" style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:12px 0"><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#69c58e;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span><span style="display:block;height:10px;background:#718079;border-radius:2px"></span></div><p>80/100 · 80 %<br>Tras una retirada adicional: <strong>79,2 %</strong></p></div></div><p><span style="color:#69c58e">■</span> Igualar &nbsp; <span style="color:#a5b1aa">■</span> Otra decisión</p><p class="muted"><small>Ejemplo hipotético. Estas cifras no son los umbrales de fiabilidad del software.</small></p></figure>
+<p>Una sola decisión cambió considerablemente la estadística del jugador A. Su efecto sobre la estadística del jugador B fue mucho menor.</p>
+<p>El jugador A podría realmente igualar demasiadas 3-bets. Pero cinco observaciones difícilmente aportan una base sólida para esa conclusión.</p>
+<h3 id="denominators">Cada estadística tiene su propia base de observaciones</h3>
+<div aria-label="Cada estadística tiene su propia base de observaciones" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Estadística</th>
+<th scope="col">Observaciones pertinentes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPIP y PFR</td>
+<td>Total de manos jugadas.</td>
+</tr>
+<tr>
+<td>3-bet</td>
+<td>Oportunidades de resubir.</td>
+</tr>
+<tr>
+<td>Call 3-bet</td>
+<td>Oportunidades de responder a una 3-bet después de abrir.</td>
+</tr>
+<tr>
+<td>BB Fold to Steal</td>
+<td>Intentos de robo enfrentados.</td>
+</tr>
+<tr>
+<td>C-bet del flop</td>
+<td>Oportunidades de c-bet contabilizadas.</td>
+</tr>
+<tr>
+<td>WTSD y WWSF</td>
+<td>Manos en las que llegaste al flop.</td>
+</tr>
+<tr>
+<td>WSD</td>
+<td>Showdowns.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuanto menos frecuente sea una situación, más tiempo quizá necesites jugar antes de tener suficientes observaciones para estudiarla.</p>
+<p>Tu VPIP podría resultar informativo mientras que tu frecuencia de Call 3-bet aún se basa en unas pocas decisiones.</p>
+<p>Una estadística mostrada como 0 % también puede ocultar dos realidades muy distintas: has decidido sistemáticamente no realizar una acción o nunca has tenido la oportunidad de realizarla.</p>
+<h3 id="sample-limits">Una muestra grande no resuelve todos los problemas</h3>
+<p>Incluso a medida que aumenta el número de observaciones, las estadísticas siguen estando influidas por las circunstancias en las que se produjeron.</p>
+<p>Si cambias regularmente de formato de mesa, profundidad de stacks o tipos de rival, los cambios en tus estadísticas pueden reflejar simplemente esas diferencias.</p>
+<p>Tener suficientes datos reduce la incertidumbre de las muestras pequeñas. No garantiza que todas las situaciones observadas sean comparables.</p>
+<p>Los bots de SparringPoker también tienen en cuenta las tendencias de juego observadas y conservan sus propias características estratégicas.</p>
+<h2 id="combining-statistics">6. Combinar estadísticas para identificar puntos débiles</h2>
+<p>Un error habitual consiste en examinar cada estadística aisladamente.</p>
+<p>A menudo, lo que hace interesante a un patrón es la relación entre varios indicadores.</p>
+<h3 id="preflop-passivity">Ejemplo: pasividad preflop excesiva</h3>
+<p>Imagina un jugador de 6-max con las siguientes estadísticas:</p>
+<ul>
+<li>VPIP: 35 %.</li>
+<li>PFR: 12 %.</li>
+<li>3-bet: 2 %.</li>
+</ul>
+<p>Si las muestras son suficientes, esta combinación puede sugerir una selección de manos relativamente amplia junto con una tendencia a entrar pasivamente en los botes.</p>
+<p>Vale la pena investigar varias hipótesis.</p>
+<p>¿Hace limp demasiado a menudo? ¿Iguala subidas con manos marginales? ¿Pierde oportunidades de hacer 3-bet con manos fuertes? ¿La defensa de la ciega grande explica una parte considerable de sus igualadas?</p>
+<p>Estas situaciones requieren distintas correcciones.</p>
+<p>El objetivo no debería ser simplemente aumentar PFR o reducir VPIP. Necesitas comprender por qué las estadísticas tienen esos valores.</p>
+<h3 id="showdown-example">Ejemplo: dificultades en el showdown</h3>
+<p>Considera otros tres jugadores hipotéticos.</p>
+<div aria-label="Ejemplo: dificultades en el showdown" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Jugador</th>
+<th scope="col">WTSD</th>
+<th scope="col">WSD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>38 %</td>
+<td>41 %</td>
+</tr>
+<tr>
+<td>B</td>
+<td>20 %</td>
+<td>65 %</td>
+</tr>
+<tr>
+<td>C</td>
+<td>38 %</td>
+<td>56 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>El jugador A llega frecuentemente al showdown pero gana una proporción relativamente baja de esos enfrentamientos.</p>
+<p>Puede estar igualando con demasiada frecuencia con manos que no son suficientemente fuertes. Revisar sus igualadas en turn y river sería un punto de partida útil.</p>
+<p>El jugador B rara vez llega al showdown, pero gana a menudo cuando lo hace.</p>
+<p>Podría ser excesivamente prudente. También podría estar ganando muchos botes antes del showdown mediante un juego agresivo.</p>
+<p>Su WWSF podría aportar otro indicio.</p>
+<p>El jugador C llega al showdown con la misma frecuencia que el jugador A, pero gana una proporción mayor de esos enfrentamientos.</p>
+<p>Esto ilustra por qué un WTSD alto no demuestra por sí solo una debilidad.</p>
+<p>En los tres casos, todavía necesitas examinar las decisiones individuales y la cantidad de datos disponibles.</p>
+<p><strong>Una combinación de estadísticas te ayuda a formular una hipótesis. No siempre confirma la causa.</strong></p>
+<h2 id="hand-review">7. Del diagnóstico estadístico al análisis de manos</h2>
+<p>Supón que tus estadísticas sugieren que igualas demasiado a menudo en el river.</p>
+<p>Podrías tener la tentación de fijarte una regla sencilla: retirarte más a menudo en el river durante tus próximas sesiones.</p>
+<p>Pero esa corrección podría hacerte abandonar manos que merecen defenderse.</p>
+<p>Un enfoque más útil consiste en <a href="/articles/poker-hand-analysis.html">revisar varias manos</a> en las que igualaste una apuesta en el river.</p>
+<p>Para cada una, intenta responder las siguientes preguntas:</p>
+<ol>
+<li>¿Cuáles eran mis pot odds?</li>
+<li>¿Qué manos fuertes podría haber tenido razonablemente mi rival?</li>
+<li>¿Qué manos podría haber convertido en faroles?</li>
+<li>¿Su estilo de juego hacía plausibles esos faroles?</li>
+<li>¿Estaba justificada mi decisión con la información disponible en ese momento?</li>
+</ol>
+<p>Considera una situación sencilla.</p>
+<p>En el river, el bote contiene 12 ciegas grandes. Tu rival apuesta 8 ciegas grandes. Debes invertir otras 8 ciegas grandes para disputar un bote final de 28 ciegas grandes.</p>
+<p>Si tu igualada cierra la acción e ignoramos la comisión, necesitas aproximadamente un 28,6 % de equity para alcanzar el punto de equilibrio.</p>
+<p>Si tu mano solo gana a los faroles de tu rival, debes considerar si esos faroles constituyen una proporción suficiente de su rango de apuestas.</p>
+<p>Este análisis es mucho más instructivo que observar simplemente si ganaste o perdiste el bote.</p>
+<p>En SparringPoker, <a href="/screenshots.html">Repetición permite</a> volver a las distintas etapas de una mano completada y examinar el contexto en el que tomaste tus decisiones.</p>
+<p>Después puedes comparar las tendencias reveladas por tus estadísticas con situaciones reales.</p>
+<h2 id="coaching">8. ¿Cómo funciona el coaching personalizado de SparringPoker?</h2>
+<p>Examinar decenas de estadísticas puede resultar intimidante, especialmente si no sabes cuáles examinar primero.</p>
+<p>Por eso integramos el <a href="/#coaching">coaching personalizado en SparringPoker</a>.</p>
+<p>Disponible desde la pantalla «Cómo mejorar», analiza las estadísticas acumuladas durante tus partidas y las organiza por áreas estratégicas.</p>
+<figure class="screenshot" style="margin:20px 0"><a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve-es.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve-es.png" alt="Vista general del coaching personalizado en SparringPoker" loading="lazy" decoding="async"/></a><figcaption class="muted" style="padding:8px 4px 2px">El coaching organiza las observaciones por área estratégica. <a href="/assets/images/screenshots/tablette/tablet how to improve-es.png" target="_blank" rel="noopener noreferrer">Ver en tamaño completo ↗</a></figcaption></figure>
+<h3 id="coaching-areas">Seis áreas de tu juego examinadas</h3>
+<div aria-label="Seis áreas de tu juego examinadas" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Área</th>
+<th scope="col">Ejemplos de preguntas abordadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selección de manos preflop</td>
+<td>¿Tu selección de manos es demasiado amplia o demasiado estrecha? ¿Entras frecuentemente en los botes sin subir?</td>
+</tr>
+<tr>
+<td>Agresividad preflop</td>
+<td>¿Merece un análisis más detallado tu frecuencia de subidas o resubidas?</td>
+</tr>
+<tr>
+<td>Defensa de ciegas</td>
+<td>¿Abandonas frecuentemente tu ciega grande ante intentos de robo?</td>
+</tr>
+<tr>
+<td>Juego en el flop</td>
+<td>¿Tu frecuencia de c-bet o tu agresividad postflop revelan una tendencia que merece trabajo?</td>
+</tr>
+<tr>
+<td>Defensa postflop</td>
+<td>¿Tus frecuencias de retirada en flop y turn requieren una revisión adicional?</td>
+</tr>
+<tr>
+<td>Disciplina en el showdown</td>
+<td>¿La frecuencia con la que llegas al showdown es coherente con tus otros indicadores?</td>
+</tr>
+</tbody>
+</table></div>
+<p>En heads-up, el coaching también puede destacar el perfil de rival contra el que tus resultados observados presentan más dificultades, cuando hay suficientes manos disponibles.</p>
+<h3 id="diagnoses">Diagnósticos explicados</h3>
+<p>Para cada área, el coaching puede indicar:</p>
+<ul>
+<li>No se ha detectado ningún punto débil particular en los datos examinados.</li>
+<li>Hay una tendencia que conviene vigilar.</li>
+<li>Se ha identificado un punto débil potencialmente significativo.</li>
+<li>Todavía hay datos insuficientes para extraer una conclusión.</li>
+</ul>
+<p>Las explicaciones detalladas permiten ver las estadísticas que sustentan el diagnóstico, los valores de referencia utilizados y las observaciones disponibles.</p>
+<p>El sistema tiene en cuenta cuántos datos hacen falta para evaluar distintos aspectos de tu juego.</p>
+<p>Una frecuencia de 3-bet basada en unas pocas oportunidades no puede interpretarse como una basada en varios cientos.</p>
+<p>Los valores de referencia del coaching se adaptan a categorías amplias de mesa. No pretenden definir una estrategia óptima para todas las situaciones posibles.</p>
+<h3 id="coaching-limits">El coaching no sustituye tu propio razonamiento</h3>
+<p>Un diagnóstico estadístico favorable no garantiza que estés jugando correctamente cada mano.</p>
+<p>A la inversa, una advertencia no significa que todas tus decisiones en el área correspondiente hayan sido malas.</p>
+<p>El coaching te ayuda a decidir dónde centrar tus esfuerzos. Aún necesitas comprender las situaciones que sustentan el diagnóstico y trabajar las decisiones correspondientes.</p>
+<p>Este es también el método que utilizamos para mejorar los bots de SparringPoker.</p>
+<p>Durante el desarrollo examinamos las estadísticas producidas por simulaciones, investigamos las decisiones detrás de posibles anomalías, realizamos correcciones específicas y ejecutamos nuevas simulaciones.</p>
+<p>No cambiamos una estrategia simplemente porque una estadística tenga un valor inesperado.</p>
+<p>Primero averiguamos qué explica ese valor.</p>
+<h2 id="fixing-leaks">9. Cómo corregir un punto débil de póker en la práctica</h2>
+<p>Cuando varios aspectos de tu juego merecen atención, intentar corregirlo todo a la vez puede dispersar demasiado tus esfuerzos.</p>
+<p>Elige un posible punto débil y organiza tus próximas sesiones alrededor de él.</p>
+<h3 id="blind-defense-exercise">Ejemplo: trabajar la defensa de la ciega grande</h3>
+<p>Supón que tus estadísticas y coaching sugieren que conviene examinar tu tendencia a abandonar frecuentemente tu ciega grande ante intentos de robo.</p>
+<p>Esta es una forma de estructurar tu práctica.</p>
+<p><strong>Paso 1: comprender las decisiones previas.</strong></p>
+<p>Revisa varias situaciones en las que abandonaste tu ciega grande.</p>
+<p>Considera la posición de quien subió, su rango probable, el tamaño de la subida, tu mano y los stacks involucrados.</p>
+<p>Intenta determinar si algunas retiradas fueron excesivamente prudentes.</p>
+<p><strong>Paso 2: definir un objetivo.</strong></p>
+<p>Por ejemplo, aprende a reconocer cuándo está justificado defender tu ciega grande frente a una apertura desde el botón.</p>
+<p>Evita fijarte un objetivo puramente numérico, como reducir tu frecuencia de retirada en diez puntos porcentuales.</p>
+<p><strong>Paso 3: volver a la mesa.</strong></p>
+<p>Durante tus próximas sesiones, presta especial atención a la defensa de la ciega grande.</p>
+<p>Juega contra distintos estilos de rival. Una apertura de un jugador muy selectivo no merece necesariamente la misma respuesta que la de un jugador con un rango especialmente amplio.</p>
+<p><strong>Paso 4: revisar tus nuevas decisiones.</strong></p>
+<p>Vuelve a las manos que te resultaron difíciles.</p>
+<p>Comprueba si tus nuevas igualadas, retiradas y 3-bets se basan en un razonamiento estratégico mejor.</p>
+<p><strong>Paso 5: volver a comprobar tus estadísticas.</strong></p>
+<p>Una vez que tengas suficientes observaciones nuevas, examina los cambios de tus indicadores y el diagnóstico correspondiente.</p>
+<p>Si tus estadísticas evolucionan favorablemente y el análisis de tus decisiones confirma una mejora, tienes motivos más sólidos para continuar por ese camino.</p>
+<h3 id="training-goals">Ejemplos de objetivos de entrenamiento</h3>
+<div aria-label="Ejemplos de objetivos de entrenamiento" class="box" role="region" style="overflow-x:auto;margin:16px 0;padding:12px" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Posible punto débil</th>
+<th scope="col">Objetivo de entrenamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPIP demasiado alto</td>
+<td>Examina la selección de manos por posición.</td>
+</tr>
+<tr>
+<td>Diferencia amplia entre VPIP y PFR</td>
+<td>Identifica igualadas preflop sin una buena justificación.</td>
+</tr>
+<tr>
+<td>Pocas 3-bets</td>
+<td>Reconoce situaciones en las que resubir sería preferible a igualar.</td>
+</tr>
+<tr>
+<td>Retiradas frecuentes en el flop</td>
+<td>Examina pot odds, proyectos y rangos de rivales.</td>
+</tr>
+<tr>
+<td>Dificultades en el showdown</td>
+<td>Revisa igualadas en turn y river.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dedica varias sesiones al mismo objetivo cuando las situaciones que estudias ocurran con poca frecuencia.</p>
+<p>Es preferible trabajar a fondo un punto débil que recorrer superficialmente varias áreas sin poder saber si tu juego está mejorando.</p>
+<h2 id="progress">10. ¿Cómo sabes si realmente estás mejorando?</h2>
+<p>Tras dedicar tiempo a corregir un punto débil, naturalmente querrás saber si tus esfuerzos están dando frutos.</p>
+<p>Tus estadísticas acumuladas desde el principio no siempre son la mejor forma de responder a esa pregunta.</p>
+<p>Imagina que has jugado 10 000 manos con un VPIP del 35 %, seguidas de 1 000 manos nuevas con un VPIP del 25 %.</p>
+<p>Tu VPIP global seguirá siendo aproximadamente del 34,1 %.</p>
+<p>Ese pequeño cambio oculta un cambio considerable en tu comportamiento reciente.</p>
+<p>Esto muestra por qué resulta útil distinguir las estadísticas históricas de las producidas en periodos más recientes.</p>
+<h3 id="comparison-periods">Comparar periodos significativos</h3>
+<p>SparringPoker registra localmente los cambios de tus estadísticas después de cada mano completada.</p>
+<p>Su <a href="/#progress">sistema de seguimiento del progreso</a> puede comparar, por tanto, un periodo reciente con un periodo anterior mediante observaciones históricas reales.</p>
+<p>La duración de estos periodos puede variar según el área estudiada.</p>
+<p>Analizar la selección de manos preflop puede requerir menos manos que analizar la defensa de ciegas, porque las oportunidades de defender ante intentos de robo ocurren con menos frecuencia.</p>
+<p>El seguimiento del progreso tiene en cuenta estas diferencias y la cantidad de datos disponibles antes de evaluar un cambio.</p>
+<p>Puede indicar si un área está mejorando, permanece estable, requiere atención o aún carece de datos suficientes para extraer una conclusión.</p>
+<figure class="screenshot" style="margin:20px 0"><a class="zoomable-shot" href="/assets/images/screenshots/tablette/tablet how to improve detailed-es.png" target="_blank" rel="noopener noreferrer"><img src="/assets/images/screenshots/tablette/tablet how to improve detailed-es.png" alt="Comparación detallada del coaching y seguimiento del progreso en SparringPoker" loading="lazy" decoding="async"/></a><figcaption class="muted" style="padding:8px 4px 2px">Seguimiento detallado del progreso y observaciones disponibles. <a href="/assets/images/screenshots/tablette/tablet how to improve detailed-es.png" target="_blank" rel="noopener noreferrer">Ver en tamaño completo ↗</a></figcaption></figure>
+<p>Un cambio favorable es una señal alentadora. Por sí solo, no demuestra una mejora de tu valor esperado.</p>
+<p>Sigue combinando el análisis estadístico con una revisión de tus decisiones cuando evalúes tu progreso.</p>
+<h2 id="practice-with-sparringpoker">11. Descubre qué revelan tus estadísticas sobre tu juego</h2>
+<p>No necesitas arriesgar dinero real para empezar a identificar y corregir tus puntos débiles (leaks) de póker.</p>
+<p>SparringPoker es un simulador de Texas Hold’em diseñado para combinar práctica y análisis.</p>
+<p>Puedes:</p>
+<ul>
+<li>Entrenar contra <a href="/bots.html">cuatro estilos de rival</a> calibrados y probados durante millones de manos simuladas.</li>
+<li>Consultar estadísticas detalladas de tu propio juego.</li>
+<li>Identificar áreas que trabajar con coaching personalizado.</li>
+<li>Volver a tus decisiones mediante Repetición.</li>
+<li>Seguir los cambios de tu juego entre sesiones.</li>
+</ul>
+<p>Estas funciones funcionan completamente sin conexión, sin necesidad de una cuenta de SparringPoker ni publicidad dentro del juego.</p>
+<p>Tus estadísticas personales se almacenan en tu dispositivo.</p>
+<h3 id="free-trial">Prueba todas las funciones durante tus primeras 300 manos</h3>
+<p>Todas las funciones de SparringPoker están disponibles gratis durante tus primeras 300 manos.</p>
+<p>Así puedes explorar las herramientas de análisis y empezar a observar tu propio juego.</p>
+<p>Algunos patrones pueden surgir ya durante este periodo. Otros requerirán más manos y oportunidades pertinentes antes de poder interpretarlos.</p>
+<p>Después de tus primeras 300 manos, puedes seguir jugando gratis, sin límite de manos, en mesas de seis jugadores contra rivales calibrados de estilo tight-aggressive, con distintos grados de selección de manos.</p>
+<p><a href="/#plans">Una compra única de Premium</a>, sin suscripción, recupera toda la gama de funciones de entrenamiento, incluidas las estadísticas avanzadas, el coaching personalizado y el seguimiento del progreso.</p>
+<p><strong>Observa tu juego. Identifica un punto débil. Trabájalo. Después comprueba tu progreso.</strong></p>
+<p>Así las estadísticas pueden convertirse en una auténtica herramienta de aprendizaje.</p>
+<div class="cta-box"><a class="cta" href="/#download">Descargar gratis →</a><p><a href="/faq.html#faq-300">Más información sobre las primeras 300 manos</a></p></div>
+<h2 id="questions">Preguntas frecuentes sobre estadísticas de póker</h2>
+<h3>¿Qué es un buen VPIP en el póker?</h3>
+<p>No hay un valor universal. Un VPIP adecuado depende del número de jugadores, las posiciones, la profundidad de los stacks y el comportamiento de los rivales, entre otros factores. Examina tu VPIP junto con tu PFR y las decisiones preflop correspondientes.</p>
+<h3>¿Debe estar el PFR cerca del VPIP?</h3>
+<p>Una diferencia relativamente estrecha puede caracterizar un estilo de juego agresivo preflop. Sin embargo, algunas igualadas están estratégicamente justificadas. No intentes acercar las dos estadísticas a la fuerza sin examinar las situaciones involucradas.</p>
+<h3>¿Cuántas manos necesitas para obtener estadísticas de póker fiables?</h3>
+<p>Depende de la estadística. El VPIP utiliza todas las manos jugadas, mientras que Call 3-bet se refiere a un conjunto mucho más reducido de situaciones. El número de oportunidades pertinentes suele ser más informativo que el total de manos.</p>
+<h3>¿Cómo sé si juego demasiadas manos en el póker?</h3>
+<p>Un VPIP alto puede ser un primer indicio. Después examina las manos que juegas según la posición, las acciones previas y los rivales de la mesa. Puedes determinar si ciertas categorías de manos deberían abandonarse más frecuentemente.</p>
+<h3>¿Cómo identifico mi mayor punto débil (leak) en el póker?</h3>
+<p>Empieza por las áreas en las que tus estadísticas sugieren tendencias problemáticas y dispones de suficientes datos. Revisa varias manos representativas para confirmar o descartar tus hipótesis. El coaching personalizado puede ayudarte a centrar esa investigación.</p>
+<h3>¿Puedo mejorar en el póker solo consultando mis estadísticas?</h3>
+<p>Las estadísticas te ayudan a identificar comportamientos que merece la pena estudiar. Para mejorar, también necesitas comprender las decisiones detrás de ellos, practicar las situaciones pertinentes y comprobar los efectos de tus cambios.</p>
+<h3>¿Puedo analizar mi juego de póker sin jugar con dinero real?</h3>
+<p>Sí. Un entorno de simulación con rivales creíbles, estadísticas detalladas y herramientas de análisis permite trabajar muchos aspectos de Texas Hold’em sin poner dinero real en juego en las partidas.</p>
+<p>Para estructurar tus sesiones, consulta nuestra <a href="/articles/how-to-practice-poker-offline.html">guía para practicar póker sin conexión</a>.</p>
 
 </article>
 </main>

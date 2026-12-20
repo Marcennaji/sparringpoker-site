@@ -1,4 +1,4 @@
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -381,6 +381,92 @@ class SiteTests(unittest.TestCase):
                     self.assertIn("21 de octubre de 2026", body)
                     self.assertIn("no tienen un calendario de eliminación automática", body)
                     self.assertIn("CNIL", body)
+
+
+    def test_spanish_guides_are_complete_and_preserve_educational_examples(self):
+        # L1.4c: render the real Spanish guide bodies under active-language rules.
+        self.assertFalse(LANGUAGES["es"]["enabled"])
+        languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
+        pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
+        labels = build.read_json((build.ROOT / "_site_src/labels.json").read_bytes())
+        schema = build.read_json((build.ROOT / "_site_src/pages/software-application.json").read_bytes())
+        release = build.read_json((build.ROOT / "assets/version.json").read_bytes())
+        templates = {name: build.Template((build.ROOT / f"_site_src/templates/{name}.html").read_text(encoding="utf-8"))
+                     for name in ("page", "header", "footer", "guide-card")}
+        versions = {"styles_version": "fixture", "mobile_styles_version": "fixture", "script_version": "fixture"}
+        headings = {
+            "/articles/": "Guías de entrenamiento de póker",
+            "/articles/how-to-practice-poker-offline.html": "Cómo practicar póker sin conexión y sin arriesgar dinero real",
+            "/articles/poker-player-types.html": "Tipos de jugadores de póker: cómo identificar a tus rivales y adaptar tu estrategia",
+            "/articles/poker-hand-analysis.html": "Cómo analizar tus propias manos de póker y mejorar tus decisiones",
+            "/articles/poker-statistics-vpip-pfr-leaks.html": "Estadísticas de póker: VPIP, PFR y cómo detectar puntos débiles (leaks)",
+        }
+
+        def numbers(document, lang):
+            text = " ".join(document.text)
+            separator = r"[,\u202f\u00a0]" if lang == "en" else r"[\u202f\u00a0]"
+            text = re.sub(r"(?<=\d)" + separator + r"(?=\d{3}\b)", "", text)
+            if lang == "es":
+                text = text.replace(",", ".")
+            return Counter(re.findall(r"(?<!\d)\d+(?:\.\d+)?", text))
+
+        for route, heading in headings.items():
+            with self.subTest(route=route):
+                name = build.output_name(route)
+                source = (build.ROOT / "_site_src/pages" / name).read_text(encoding="utf-8")
+                rendered, _ = build.render_page(route, "es", source, pages, templates, schema,
+                                                build.install_url(release), versions, languages, labels)
+                page = build.PageLinks(rendered)
+                self.assertEqual(page.lang, "es")
+                self.assertEqual(page.headings, [heading])
+                self.assertEqual(page.titles, [pages[route]["es"]["title"]])
+                self.assertEqual(page.meta["description"], [pages[route]["es"]["description"]])
+                self.assertEqual(page.ids, build.PageLinks(self.outputs[name].decode("utf-8")).ids)
+                self.assertNotIn("data-i18n", rendered)
+                self.assertNotIn("data-lang=", rendered)
+                trail = [("Inicio", "/es/"), ("Guías", "/es/articles/")]
+                if route != "/articles/":
+                    trail.append((pages[route]["es"]["card_title"], "/es" + route))
+                self.assert_breadcrumbs(rendered.encode("utf-8"), "Ruta de navegación", trail)
+                body = re.search(r"<main\b.*?</main>", rendered, re.DOTALL)[0]
+                original = re.search(rb"<main\b.*?</main>", self.outputs[name], re.DOTALL)[0]
+                translated = Document(body.encode("utf-8"))
+                english = Document(original)
+                expected_links = []
+                for a in english.tags["a"]:
+                    href = a["href"]
+                    if href.startswith("/assets/images/screenshots/"):
+                        href = re.sub(r"\.(png|jpg)$", r"-es.\1", href)
+                    elif href.startswith("/") and not href.startswith("/assets/"):
+                        href = "/es" + href
+                    expected_links.append(href)
+                self.assertEqual([a["href"] for a in translated.tags["a"]], expected_links)
+                if route == "/articles/":
+                    cards = [a for a in translated.tags["a"] if "guide-card-link" in a.get("class", "").split()]
+                    self.assertEqual([a["href"] for a in cards], ["/es" + r for r in headings if r != route])
+                    self.assertEqual([a["aria-label"] for a in cards],
+                                     ["Leer la guía – " + pages[r]["es"]["card_title"] for r in headings if r != route])
+                    continue
+                self.assertIn("rivales calibrados de estilo tight-aggressive, con distintos grados de selección de manos", body)
+                self.assertTrue(all(i["alt"].strip() and re.search(r"-es\.(png|jpg)$", i["src"])
+                                    for i in translated.tags["img"]))
+                for tag in ("table", "tr", "th", "td", "details", "figure", "h2", "h3", "li"):
+                    self.assertEqual(len(translated.tags[tag]), len(english.tags[tag]), tag)
+                for region in translated.tags["div"]:
+                    if region.get("role") == "region":
+                        self.assertTrue(region.get("aria-label", "").strip())
+                        self.assertEqual(region.get("tabindex"), "0")
+                en_article = Document(re.search(rb"<article\b.*?</article>", original, re.DOTALL)[0])
+                es_article = Document(re.search(r"<article\b.*?</article>", body, re.DOTALL)[0].encode("utf-8"))
+                self.assertEqual(numbers(es_article, "es"), numbers(en_article, "en"))
+                contents = re.search(r'<nav\b[^>]*aria-label="Contenido de la guía"[^>]*>(.*?)</nav>', body, re.DOTALL)[1]
+                parsed_contents = Document(contents.encode("utf-8"))
+                self.assertEqual(len(parsed_contents.tags["ol"]), 1)
+                self.assertEqual(parsed_contents.tags["a"][-1]["href"], "#questions")
+                if route.endswith("poker-statistics-vpip-pfr-leaks.html"):
+                    self.assertIn("WWSF también incluye los botes ganados sin showdown después de ver el flop.", body)
+                    self.assertIn("AF = (apuestas + subidas) ÷ igualadas", body)
+                    self.assertIn("oportunidad legal de apostar", body)
 
     def test_sitemap_canonicals_and_dates(self):
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
