@@ -13,6 +13,10 @@ import xml.etree.ElementTree as ET
 import build
 
 
+# Reviewed bilingual release before L1 internationalization.
+L1_BASELINE = "559e97af07750c9212f4746ada5c65c45a920dc0"
+
+
 # Approved visible headlines and short guide titles, independent of generator output.
 ARTICLE_COPY = {
     "articles/how-to-practice-poker-offline.html": {
@@ -105,6 +109,40 @@ class SiteTests(unittest.TestCase):
         expected = {"index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
                     "privacy.html", "resources.html", "support.html", "articles/index.html", *ARTICLE_COPY}
         self.assertEqual(html, expected | {"fr/" + name for name in expected})
+
+    def test_bilingual_editorial_content_and_metadata_match_l1_baseline(self):
+        # Compare with committed public HTML, independently of the current source manifest.
+        pages = ("index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
+                 "privacy.html", "resources.html", "support.html", "articles/index.html", *ARTICLE_COPY)
+        metadata_fields = ("description", "og:title", "og:description", "og:url", "og:type",
+                           "og:locale", "og:image", "og:image:alt", "og:image:width", "og:image:height",
+                           "twitter:title", "twitter:description", "twitter:image", "twitter:card")
+        for prefix in ("", "fr/"):
+            for page in pages:
+                name = prefix + page
+                with self.subTest(page=name):
+                    baseline = subprocess.check_output(
+                        ["git", "show", f"{L1_BASELINE}:{name}"], cwd=build.ROOT,
+                    )
+                    current = self.outputs[name]
+                    for tag in (b"main", b"title"):
+                        pattern = rb"<" + tag + rb"\b[^>]*>.*?</" + tag + rb">"
+                        before = re.findall(pattern, build.normalized(baseline), re.DOTALL)
+                        after = re.findall(pattern, current, re.DOTALL)
+                        self.assertEqual(len(before), 1)
+                        self.assertEqual(len(after), 1)
+                        self.assertEqual(after[0].decode("utf-8"), before[0].decode("utf-8"))
+                    before_doc = Document(baseline)
+                    after_doc = Document(current)
+                    for field in metadata_fields:
+                        with self.subTest(field=field):
+                            before = [attrs["content"] for attrs in before_doc.tags["meta"]
+                                      if attrs.get("name", attrs.get("property")) == field]
+                            after = [attrs["content"] for attrs in after_doc.tags["meta"]
+                                     if attrs.get("name", attrs.get("property")) == field]
+                            self.assertEqual(len(before), 1)
+                            self.assertEqual(after, before)
+                    self.assertEqual(self.schemas(current), self.schemas(baseline))
 
     def test_sitemap_canonicals_and_dates(self):
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
