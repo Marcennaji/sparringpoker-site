@@ -60,6 +60,34 @@ FREE_MODE_COPY = {
 }
 
 
+# Owner-approved version-independent editorial wording. Full elements identify
+# each passage unambiguously, including labels that occur elsewhere as plain text.
+VERSION_INDEPENDENT_COPY = {
+    "index.html": (
+        ('<p>Version 1.7 connects realistic practice with opponent reading, decision review and progress over time.</p>',
+         '<p>SparringPoker connects realistic practice with opponent reading, decision review and progress over time.</p>'),
+        ('<div class="section-kicker">New in 1.7 · Progress Tracking</div>',
+         '<div class="section-kicker">Progress Tracking</div>'),
+        ('<div class="section-kicker">New in 1.7 · Opponent Reading</div>',
+         '<div class="section-kicker">Opponent Reading</div>'),
+    ),
+    "fr/index.html": (
+        ('<div class="section-kicker">Nouveau dans la 1.7 · Suivi des progrès</div>',
+         '<div class="section-kicker">Suivi des progrès</div>'),
+        ('<div class="section-kicker">Nouveau dans la 1.7 · Lecture des adversaires</div>',
+         '<div class="section-kicker">Lecture des adversaires</div>'),
+    ),
+    "screenshots.html": (
+        ('<div class="page-kicker">Inside SparringPoker 1.7</div>',
+         '<div class="page-kicker">Inside SparringPoker</div>'),
+    ),
+    "fr/screenshots.html": (
+        ('<div class="page-kicker">Dans SparringPoker 1.7</div>',
+         '<div class="page-kicker">Dans SparringPoker</div>'),
+    ),
+}
+
+
 # Approved visible headlines and short guide titles, independent of generator output.
 ARTICLE_COPY = {
     "articles/how-to-practice-poker-offline.html": {
@@ -223,7 +251,7 @@ class SiteTests(unittest.TestCase):
                         expected = before[0].decode("utf-8")
                         actual = after[0].decode("utf-8")
                         if tag == b"main":
-                            for old, new in FREE_MODE_COPY.get(name, ()):
+                            for old, new in (*FREE_MODE_COPY.get(name, ()), *VERSION_INDEPENDENT_COPY.get(name, ())):
                                 with self.subTest(approved_replacement=old):
                                     self.assertEqual(expected.count(old), 1)
                                     self.assertEqual(actual.count(new), 1)
@@ -303,6 +331,10 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn("7.99", body)
                 self.assertNotIn("8,49", body)
                 if route == "/":
+                    self.assertIn("<p>SparringPoker combina la práctica realista con la lectura de rivales, "
+                                  "la revisión de decisiones y el seguimiento de tus progresos.</p>", body)
+                    self.assertIn('<div class="section-kicker">Seguimiento del progreso</div>', body)
+                    self.assertIn('<div class="section-kicker">Lectura de rivales</div>', body)
                     app, = self.schemas(rendered.encode("utf-8"))
                     self.assertEqual(app["offers"]["price"], 0)
                     self.assertEqual(app["offers"]["description"], schema["offers"]["description"]["es"])
@@ -369,6 +401,7 @@ class SiteTests(unittest.TestCase):
                 if route == "/bots.html":
                     self.assertEqual(body.count("rivales calibrados de estilo tight-aggressive, con distintos grados de selección de manos"), 2)
                 elif route == "/screenshots.html":
+                    self.assertIn('<div class="page-kicker">Dentro de SparringPoker</div>', body)
                     self.assertEqual(len(translated.tags["img"]), 7)
                     self.assertTrue(all(re.search(r"-es\.(png|jpg)$", i["src"]) for i in translated.tags["img"]))
                 elif route == "/changelog.html":
