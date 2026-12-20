@@ -5,7 +5,10 @@
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Android, Windows",
   "url": "https://sparringpoker.com/",
-  "description": "Offline Texas Hold’em training for Android and Windows against adaptive, statistically calibrated rule-based bots, with Opponent Reading, hand replay, statistics, personalized coaching and Progress Tracking.",
+  "description": {
+    "en": "Offline Texas Hold’em training for Android and Windows against adaptive, statistically calibrated rule-based bots, with Opponent Reading, hand replay, statistics, personalized coaching and Progress Tracking.",
+    "fr": "Entraînement au Texas Hold’em hors ligne sur Android et Windows. Les bots suivent des règles, jouent selon des styles calibrés à partir de statistiques et peuvent adapter certaines décisions à votre jeu. Lecture des adversaires, replay des mains, statistiques, coaching personnalisé et suivi des progrès."
+  },
   "author": {
     "@type": "Organization",
     "name": "M87 DEV"
@@ -17,6 +20,9 @@
   "offers": {
     "@type": "Offer",
     "price": 0,
-    "description": "Free download. All features are available for the first 300 hands. After that, you can keep playing free indefinitely with reduced features. An optional one-time Premium purchase unlocks all features."
+    "description": {
+      "en": "Free download. All features are available for the first 300 hands. After that, you can keep playing free indefinitely with reduced features. An optional one-time Premium purchase unlocks all features.",
+      "fr": "Téléchargement gratuit. Toutes les fonctionnalités sont accessibles pendant les 300 premières mains. Ensuite, le jeu reste gratuit sans limite de durée avec des options réduites. Un achat Premium unique et facultatif débloque toutes les fonctionnalités."
+    }
   }
 }

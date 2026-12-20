@@ -1,0 +1,78 @@
+{
+  "skip": {
+    "en": "Skip to content",
+    "fr": "Aller au contenu"
+  },
+  "navigation": {
+    "en": "Main navigation",
+    "fr": "Navigation principale"
+  },
+  "home_label": {
+    "en": "SparringPoker home",
+    "fr": "Accueil de SparringPoker"
+  },
+  "version_label": {
+    "en": "Latest version",
+    "fr": "Dernière version"
+  },
+  "language_label": {
+    "en": "Language",
+    "fr": "Langue"
+  },
+  "image_alt": {
+    "en": "SparringPoker offline Texas Hold’em training table",
+    "fr": "Table d’entraînement au Texas Hold’em hors ligne de SparringPoker"
+  },
+  "guides": {
+    "en": "Guides",
+    "fr": "Guides"
+  },
+  "read_guide": {
+    "en": "Read the guide",
+    "fr": "Lire le guide"
+  },
+  "breadcrumb": {
+    "en": "Breadcrumb",
+    "fr": "Fil d’Ariane"
+  },
+  "home": {
+    "en": "Home",
+    "fr": "Accueil"
+  },
+  "whats_new": {
+    "en": "What’s new? →",
+    "fr": "Nouveautés →"
+  },
+  "screenshots": {
+    "en": "Screenshots",
+    "fr": "Captures d’écran"
+  },
+  "bots": {
+    "en": "How the bots work",
+    "fr": "Fonctionnement des bots"
+  },
+  "faq": {
+    "en": "FAQ",
+    "fr": "FAQ"
+  },
+  "resources": {
+    "en": "Poker resources",
+    "fr": "Ressources poker"
+  },
+  "privacy": {
+    "en": "Privacy",
+    "fr": "Confidentialité"
+  },
+  "support": {
+    "en": "Support",
+    "fr": "Assistance"
+  },
+  "changelog_label": {
+    "en": "Changelog",
+    "fr": "Historique des versions"
+  },
+  "changelog": {
+    "en": "Changelog",
+    "fr": "Versions"
+  }
+}

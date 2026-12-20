@@ -1,0 +1,36 @@
+{
+  "en": {
+    "default": true,
+    "enabled": true,
+    "prefix": "/",
+    "native_name": "English",
+    "short_label": "EN",
+    "html_lang": "en",
+    "hreflang": "en",
+    "og_locale": "en_US",
+    "date_locale": "en-US",
+    "social_image": "assets/images/social-preview.jpg",
+    "flag": {
+      "src": "/flag_en.png",
+      "width": 40,
+      "height": 20
+    }
+  },
+  "fr": {
+    "default": false,
+    "enabled": true,
+    "prefix": "/fr/",
+    "native_name": "Français",
+    "short_label": "FR",
+    "html_lang": "fr",
+    "hreflang": "fr",
+    "og_locale": "fr_FR",
+    "date_locale": "fr-FR",
+    "social_image": "assets/images/social-preview.jpg",
+    "flag": {
+      "src": "/flag_fr.png",
+      "width": 40,
+      "height": 27
+    }
+  }
+}

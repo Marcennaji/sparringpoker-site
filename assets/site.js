@@ -1,6 +1,5 @@
 (function () {
   function init() {
-    var lang = document.documentElement.lang;
     document.querySelectorAll('[data-current-year]').forEach(function (element) {
       element.textContent = new Date().getFullYear();
     });
@@ -16,11 +15,11 @@
           var date = new Date(release.release_date + 'T12:00:00');
           badge.appendChild(document.createElement('br'));
           badge.appendChild(document.createTextNode(date.toLocaleDateString(
-            lang === 'fr' ? 'fr-FR' : 'en-US', {month: 'short', day: 'numeric', year: 'numeric'}
+            badge.dataset.dateLocale, {month: 'short', day: 'numeric', year: 'numeric'}
           )));
         }
         badge.appendChild(document.createElement('br'));
-        badge.appendChild(document.createTextNode(lang === 'fr' ? 'Nouveautés →' : 'What’s new? →'));
+        badge.appendChild(document.createTextNode(badge.dataset.whatsNew));
         badge.style.display = 'inline-block';
       });
     }).catch(function () {});

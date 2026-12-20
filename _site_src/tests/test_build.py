@@ -15,6 +15,7 @@ import build
 
 # Reviewed bilingual release before L1 internationalization.
 L1_BASELINE = "559e97af07750c9212f4746ada5c65c45a920dc0"
+LANGUAGES = build.read_json((build.ROOT / "_site_src/languages.json").read_bytes())
 
 
 # Approved visible headlines and short guide titles, independent of generator output.
@@ -58,18 +59,19 @@ class Document(HTMLParser):
 
 
 class LocalizationTests(unittest.TestCase):
-    def localize(self, source, lang="fr"):
-        result = build.Localize(source, "/", lang, {"/", "/faq.html"}, "https://example.com/installer.exe")
+    def localize(self, source, lang="fr", languages=LANGUAGES):
+        result = build.Localize(source, "/", lang, {"/", "/faq.html"}, "https://example.com/installer.exe", languages)
         return "".join(result.parts)
 
     def test_nested_markup_and_entities_are_preserved(self):
-        source = ("<section>Shared&nbsp;&#x2660; &amp;<div data-lang='en'><em>English</em></div>"
-                  '<div data-lang="fr"><p data-lang="fr">Déjà &eacute;<b> vu</b></p>'
+        source = ("<section>Shared&nbsp;&#x2660; &amp;<div data-i18n='intro' data-lang='en'><em>English</em></div>"
+                  '<div data-i18n="intro" data-lang="fr"><p data-lang="fr">Déjà &eacute;<b> vu</b></p>'
                   "<span>  Deux espaces </span></div><!-- note --></section>")
         self.assertEqual(self.localize(source),
                          "<section>Shared&nbsp;&#x2660; &amp;<div><p>Déjà &eacute;<b> vu</b></p>"
                          "<span>  Deux espaces </span></div><!-- note --></section>")
         self.assertIn("<div><em>English</em></div>", self.localize(source, "en"))
+        self.assertNotIn("data-i18n", self.localize(source))
 
     def test_attributes_and_fragment_destinations(self):
         source = ('<a href="/faq.html?q=1&amp;x=2#existing" target="_blank" '
@@ -84,13 +86,53 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('<a href="#section" id="keep">', output)
 
     def test_rejects_ambiguous_or_unsupported_markup_in_both_languages(self):
-        for source in ('<p data-lang="es"></p>', '<div data-lang="en"><i data-lang="fr"></i></div>',
+        for source in ('<p data-i18n="x" data-lang="es">Unknown</p>',
+                       '<div data-i18n="x" data-lang="en"><i data-lang="fr"></i></div>',
                        '<img data-alt-en="No counterpart">', '<img data-srcset-en="unsupported">', '<img data-alt-es="Otra">',
                        '<img data-width-en="100">', '<img data-height-fr="100">',
                        '<p data-alt-en="One" data-alt-en="Two"></p>', '<div><em></div>',
                        '<!DOCTYPE html>', '<a data-windows-installer href="#different">Download</a>'):
             with self.subTest(source=source), self.assertRaises(ValueError):
                 self.localize(source)
+
+    def test_editorial_groups_require_complete_unique_variants(self):
+        en = '<p data-i18n="intro" data-lang="en">English</p>'
+        fr = '<p data-i18n="intro" data-lang="fr">French</p>'
+        for source, error in (
+            (en, "Missing editorial translation"),
+            (en + fr + en, "Duplicate editorial translation"),
+            (en + '<p data-lang="fr">French</p>', "Missing or invalid data-i18n"),
+            (en + fr.replace("French", " "), "Empty editorial translation"),
+            (en + '<div>' + fr + '</div>', "must share a parent"),
+            (en + fr + '<p data-i18n="unscoped">Shared</p>', "Unexpected data-i18n"),
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, error):
+                self.localize(source)
+        images = ('<img data-i18n="image" data-lang="en" src="/assets/en.png" data-alt-en="Photo"/>'
+                  '<img data-i18n="image" data-lang="fr" src="/assets/fr.png" data-alt-fr="Image"/>')
+        self.assertEqual(self.localize(images), '<img src="/assets/fr.png" alt="Image"/>')
+
+    def test_inactive_editorial_variants_are_optional_but_validated(self):
+        languages = {**LANGUAGES, "draft": {**LANGUAGES["fr"], "enabled": False}}
+        complete = ('<p data-i18n="intro" data-lang="en">English</p>'
+                    '<p data-i18n="intro" data-lang="fr">French</p>')
+        draft = '<p data-i18n="intro" data-lang="draft"></p>'
+        self.assertEqual(self.localize(complete + draft, languages=languages), '<p>French</p>')
+        for source, error in (
+            (draft + draft, "Duplicate editorial translation"),
+            ('<p data-lang="draft">Draft</p>', "Missing or invalid data-i18n"),
+            ('<p data-i18n="intro" data-lang="draft"><b></p>', "Unmatched"),
+            ('<p data-i18n="intro" data-lang="draft"><a href="/missing.html">Draft</a></p>',
+             "Unrecognized local URL"),
+            ('<p data-i18n="intro" data-lang="draft"><span id="x"></span><span id="x"></span></p>',
+             "Duplicate HTML id"),
+            ('<img data-alt-en="Photo" data-alt-fr="Photo" data-alt-unknown="Photo"/>', "Invalid localized alt"),
+            ('<img data-width-draft="bad"/>', "Invalid localized width"),
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, error):
+                self.localize(complete + source, languages=languages)
+        with self.assertRaisesRegex(ValueError, "Missing editorial translation"):
+            self.localize(complete, languages={**languages, "draft": {"enabled": True}})
 
 
 class SiteTests(unittest.TestCase):
@@ -112,6 +154,11 @@ class SiteTests(unittest.TestCase):
 
     def test_bilingual_editorial_content_and_metadata_match_l1_baseline(self):
         # Compare with committed public HTML, independently of the current source manifest.
+        available = subprocess.run(["git", "cat-file", "-e", f"{L1_BASELINE}^{{commit}}"],
+                                   cwd=build.ROOT, capture_output=True)
+        self.assertEqual(available.returncode, 0,
+                         f"L1 baseline {L1_BASELINE} is unavailable. Use a checkout with that commit; "
+                         "the regression check requires the historical public HTML.")
         pages = ("index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
                  "privacy.html", "resources.html", "support.html", "articles/index.html", *ARTICLE_COPY)
         metadata_fields = ("description", "og:title", "og:description", "og:url", "og:type",
@@ -155,7 +202,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn(build.ORIGIN + prefix + "/articles/", locations)
             self.assertNotIn(build.ORIGIN + prefix + "/articles/index.html", locations)
         self.assertEqual(locations, [
-            build.ORIGIN + build.page_path(route, lang) for route in pages for lang in build.LANGUAGES
+            build.ORIGIN + build.page_path(route, lang, LANGUAGES) for route in pages for lang in build.active_languages(LANGUAGES)
         ])
         self.assertEqual(sitemap.findall("s:url/s:lastmod", namespace), [])
         article = "/articles/future-article.html"
@@ -165,8 +212,8 @@ class SiteTests(unittest.TestCase):
                    "lastmod": "2028-02-29"},
             "fr": {**pages["/"]["fr"], "card_title": "Futur article", "card_summary": "Un guide en français."},
         }
-        build.validate_routes(pages)
-        sitemap = ET.fromstring(build.render_sitemap(pages))
+        build.validate_routes(pages, LANGUAGES)
+        sitemap = ET.fromstring(build.render_sitemap(pages, LANGUAGES))
         en, fr = sitemap.findall("s:url", namespace)[-2:]
         self.assertEqual(en.find("s:loc", namespace).text, build.ORIGIN + article)
         self.assertEqual(en.find("s:lastmod", namespace).text, "2028-02-29")
@@ -175,7 +222,7 @@ class SiteTests(unittest.TestCase):
         for invalid in (None, "", "2026-02-29", "20261214", "2026-12-14T00:00:00Z", 20261214):
             with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "Invalid lastmod"):
                 pages[article]["en"]["lastmod"] = invalid
-                build.validate_routes(pages)
+                build.validate_routes(pages, LANGUAGES)
 
     def test_public_sitemap_adoption_check_and_overwrite_protection(self):
         sitemap = {"sitemap.xml": self.outputs["sitemap.xml"]}
@@ -216,8 +263,8 @@ class SiteTests(unittest.TestCase):
             baseline = (subprocess.check_output(["git", "show", "788157f:" + baseline_name], cwd=build.ROOT)
                         if baseline_name in legacy else b"")
             baseline_doc = Document(baseline)
-            for lang in build.LANGUAGES:
-                url = build.page_path(route, lang)
+            for lang in build.active_languages(LANGUAGES):
+                url = build.page_path(route, lang, LANGUAGES)
                 name = build.output_name(url)
                 with self.subTest(url=url):
                     source = self.outputs[name]
@@ -451,6 +498,143 @@ class SiteTests(unittest.TestCase):
             shutil.copyfile(build.ROOT / name, target)
         return checkout
 
+    def test_four_configured_languages_generate_complete_site(self):
+        checkout = self.copy_build_inputs()
+        languages = json.loads((checkout / "_site_src/languages.json").read_bytes())
+        for code, prefix, html_lang, locale in (("qa", "/test-a/", "qaa", "de-DE"),
+                                                ("qb", "/test-b/", "qab", "pt-BR"),
+                                                ("draft", "/draft/", "qac", "en-GB")):
+            languages[code] = {
+                "default": False, "enabled": code != "draft", "prefix": prefix,
+                "native_name": f"Test {code}", "short_label": code.upper(), "html_lang": html_lang,
+                "hreflang": html_lang + "-Latn", "og_locale": html_lang + "_TEST", "date_locale": locale,
+                "social_image": "assets/images/social-preview-test.jpg" if code == "qb" else
+                                "assets/images/social-preview.jpg",
+            }
+        social_image = checkout / "assets/images/social-preview-test.jpg"
+        shutil.copyfile(checkout / "assets/images/social-preview.jpg", social_image)
+        screenshot = "assets/images/screenshots/tablette/tablet main table.png"
+        localized_screenshot = "assets/images/screenshots/tablette/test-table.png"
+        shutil.copyfile(checkout / screenshot, checkout / localized_screenshot)
+        for name in ("languages", "labels", "pages", "pages/software-application"):
+            path = checkout / f"_site_src/{name}.json"
+            data = json.loads(path.read_bytes())
+            if name == "languages":
+                data = languages
+            elif name == "labels":
+                for key, values in data.items():
+                    values.update({code: f"{code} {key}" for code in ("qa", "qb")})
+            elif name == "pages":
+                for route, translations in data.items():
+                    for code in ("qa", "qb"):
+                        translations[code] = {field: f"{code} {value}" for field, value in translations["en"].items()}
+            else:
+                for code in ("qa", "qb"):
+                    data["description"][code] = f"{code} application description"
+                    data["offers"]["description"][code] = f"{code} offer description"
+            path.write_text(json.dumps(data), encoding="utf-8")
+
+        pages = json.loads((checkout / "_site_src/pages.json").read_bytes())
+        for route in pages:
+            headings = "".join(f'<h1 data-i18n="heading" data-lang="{code}">{code} {route}</h1>'
+                               for code in build.active_languages(languages))
+            content = (headings + '<p data-i18n="heading" data-lang="draft"></p>'
+                       '<a href="/faq.html#detail">Details</a><p id="detail">Shared fixture</p>')
+            if route == build.GUIDES_ROUTE:
+                content += build.GUIDE_CARDS_SLOT
+            elif route == "/":
+                content += ('<img ' + " ".join(
+                    f'data-src-{code}="/{localized_screenshot if code == "qb" else screenshot}" '
+                    f'data-alt-{code}="{code} screenshot"' for code in build.active_languages(languages)
+                ) + ' data-src-draft="/assets/images/unavailable-draft.png"/>')
+            (checkout / "_site_src/pages" / build.output_name(route)).write_text(
+                f'<main id="main-content">{content}</main>', encoding="utf-8",
+            )
+
+        outputs = build.build_files(checkout)
+        self.assertEqual(outputs, build.build_files(checkout))
+        self.assertEqual(len([name for name in outputs if name.endswith(".html")]), 52)
+        self.assertFalse(any(name.startswith("draft/") for name in outputs))
+        sitemap = ET.fromstring(outputs["sitemap.xml"])
+        locations = [el.text for el in sitemap.findall("{*}url/{*}loc")]
+        self.assertEqual(len(set(locations)), 52)
+        for route in pages:
+            for code in build.active_languages(languages):
+                with self.subTest(route=route, code=code):
+                    config = languages[code]
+                    url = config["prefix"].rstrip("/") + route
+                    name = build.output_name(url)
+                    source = outputs[name]
+                    self.assertIn(build.ORIGIN + url, locations)
+                    self.assertIn(f'<h1>{code} {route}</h1>'.encode(), source)
+                    self.assertNotIn(b"data-i18n", source)
+                    self.assertNotIn(b"data-lang=", source)
+                    document = Document(source)
+                    self.assertEqual(document.tags["html"], [{"lang": config["html_lang"]}])
+                    self.assertIn(config["prefix"].rstrip("/") + "/faq.html#detail",
+                                  [a["href"] for a in document.tags["a"]])
+                    alternatives = {a["hreflang"]: a["href"] for a in document.tags["link"]
+                                    if a.get("rel") == "alternate"}
+                    self.assertEqual(alternatives, {
+                        **{languages[key]["hreflang"]: build.ORIGIN + languages[key]["prefix"].rstrip("/") + route
+                           for key in build.active_languages(languages)}, "x-default": build.ORIGIN + route,
+                    })
+                    badges = [a for a in document.tags["a"] if a.get("class") == "version-badge"]
+                    self.assertEqual(badges[0]["data-date-locale"], config["date_locale"])
+                    if route == "/":
+                        image = {"src": "/" + (localized_screenshot if code == "qb" else screenshot),
+                                 "alt": f"{code} screenshot"}
+                        self.assertIn(image, document.tags["img"])
+                    if code in ("qa", "qb"):
+                        self.assertEqual(badges[0]["data-whats-new"], f"{code} whats_new")
+                        if route == "/":
+                            app, = self.schemas(source)
+                            self.assertEqual(app["description"], f"{code} application description")
+                            self.assertEqual(app["offers"]["description"], f"{code} offer description")
+                            self.assertEqual(app["offers"]["price"], 0)
+                        elif route == build.GUIDES_ROUTE:
+                            self.assertIn(f"{code} read_guide".encode(), source)
+                        elif pages[route].get("type") == "article":
+                            article, breadcrumb = self.schemas(source)
+                            self.assertEqual(article["inLanguage"], config["html_lang"])
+                            self.assertEqual(breadcrumb["itemListElement"][0]["name"], f"{code} home")
+        self.assertIn("assets/images/social-preview-test.jpg", outputs)
+        self.assertIn(localized_screenshot, outputs)
+        self.assertNotIn("assets/images/unavailable-draft.png", outputs)
+        (checkout / localized_screenshot).unlink()
+        with self.assertRaises(FileNotFoundError):
+            build.build_files(checkout)
+        shutil.copyfile(checkout / screenshot, checkout / localized_screenshot)
+        social_image.unlink()
+        with self.assertRaises(FileNotFoundError):
+            build.build_files(checkout)
+
+    def test_language_configuration_and_translation_validation(self):
+        languages = json.loads((build.ROOT / "_site_src/languages.json").read_bytes())
+        build.validate_languages(languages)
+        for change, error in (({"prefix": "/"}, "Duplicate language prefix"),
+                              ({"prefix": "/articles/"}, "Invalid URL prefix"),
+                              ({"prefix": "/../"}, "Invalid URL prefix"),
+                              ({"hreflang": "x-default"}, "Reserved hreflang"),
+                              ({"enabled": "true"}, "Invalid|invalid"),
+                              ({"default": True}, "Expected one enabled default")):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                build.validate_languages({**languages, "fr": {**languages["fr"], **change}})
+        pages = json.loads((build.ROOT / "_site_src/pages.json").read_bytes())
+        labels = json.loads((build.ROOT / "_site_src/labels.json").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Output collision"):
+            build.validate_routes(pages, {**languages, "fr": {**languages["fr"], "prefix": "/"}})
+        with self.assertRaisesRegex(ValueError, "Missing title"):
+            build.validate_routes({**pages, "/": {"en": pages["/"]["en"]}}, languages)
+        with self.assertRaisesRegex(ValueError, "Undeclared language"):
+            build.validate_routes({**pages, "/": {**pages["/"], "unknown": {}}}, languages)
+        with self.assertRaisesRegex(ValueError, "Missing shared label"):
+            build.validate_labels({key: value for key, value in labels.items() if key != "guides"}, languages)
+        with self.assertRaisesRegex(ValueError, "Missing translation"):
+            build.validate_labels({**labels, "guides": {"en": "Guides"}}, languages)
+        with self.assertRaisesRegex(ValueError, "Undeclared language"):
+            build.validate_labels({**labels, "guides": {**labels["guides"], "unknown": "Guides"}}, languages)
+
     def test_future_article_is_generated_from_its_manifest_entry(self):
         checkout = self.copy_build_inputs()
         route = "/articles/future-article.html"
@@ -465,8 +649,8 @@ class SiteTests(unittest.TestCase):
         }
         manifest.write_text(json.dumps(pages), encoding="utf-8")
         (checkout / "_site_src/pages/articles/future-article.html").write_text(
-            '<main id="main-content"><h1 data-lang="en">Practice &amp; <em>review</em></h1>'
-            '<h1 data-lang="fr">Jouer <em>puis revoir</em></h1></main>',
+            '<main id="main-content"><h1 data-i18n="title" data-lang="en">Practice &amp; <em>review</em></h1>'
+            '<h1 data-i18n="title" data-lang="fr">Jouer <em>puis revoir</em></h1></main>',
             encoding="utf-8",
         )
         outputs = build.build_files(checkout)
@@ -475,7 +659,7 @@ class SiteTests(unittest.TestCase):
             ("fr", "Jouer puis revoir", "Fil d’Ariane", "Accueil", "Revoir puis jouer"),
         ):
             with self.subTest(lang=lang):
-                path = build.page_path(route, lang)
+                path = build.page_path(route, lang, LANGUAGES)
                 source = outputs[build.output_name(path)]
                 self.assertIn(b'<meta property="og:type" content="article">', source)
                 article, = (item for item in self.schemas(source) if item["@type"] == "Article")
@@ -484,9 +668,9 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(article["description"], pages[route][lang]["description"])
                 self.assertEqual(article["inLanguage"], lang)
                 self.assertEqual(article["mainEntityOfPage"], build.ORIGIN + path)
-                hub = build.page_path("/articles/", lang)
+                hub = build.page_path("/articles/", lang, LANGUAGES)
                 self.assert_breadcrumbs(source, label, [
-                    (home, build.page_path("/", lang)), ("Guides", hub), (title, path),
+                    (home, build.page_path("/", lang, LANGUAGES)), ("Guides", hub), (title, path),
                 ])
                 cards = outputs[build.output_name(hub)].decode("utf-8")
                 self.assertIn(f"<h2>{title}</h2>", cards)
@@ -502,7 +686,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(build.check_preview(preview, build.build_files(checkout)), [])
         before = {name: ((preview / name).read_bytes(), (preview / name).stat().st_mtime_ns) for name in self.outputs}
         for name in ("_site_src/pages/index.html", "_site_src/templates/header.html", "_site_src/pages.json",
-                     "_site_src/pages/bots.html", "assets/version.json", "assets/site.css", "assets/site.js"):
+                     "_site_src/pages/bots.html", "_site_src/languages.json", "_site_src/labels.json",
+                     "assets/version.json", "assets/site.css", "assets/site.js"):
             with self.subTest(name=name):
                 path = checkout / name
                 original = path.read_bytes()
@@ -551,20 +736,20 @@ class SiteTests(unittest.TestCase):
         pages = json.loads((build.ROOT / "_site_src/pages.json").read_bytes())
         for route in ("/index.html", "/../index.html", "/fr/bots.html", "/FAQ.html"):
             with self.subTest(route=route), self.assertRaises(ValueError):
-                build.validate_routes({**pages, route: pages["/"]})
+                build.validate_routes({**pages, route: pages["/"]}, LANGUAGES)
         for route, page_type in (("/", "article"), ("/articles/", "article"), ("/bots.html", "Article")):
             with self.subTest(route=route, page_type=page_type), self.assertRaisesRegex(ValueError, "Invalid page type"):
-                build.validate_routes({**pages, route: {**pages[route], "type": page_type}})
+                build.validate_routes({**pages, route: {**pages[route], "type": page_type}}, LANGUAGES)
         for route in ("/articles/index.html", "/fr/articles/index.html"):
             for entries in ({route: pages["/"], **pages}, {**pages, route: pages["/"]}):
-                with self.subTest(route=route), self.assertRaisesRegex(ValueError, "Reserved English route"):
-                    build.validate_routes(entries)
+                with self.subTest(route=route), self.assertRaisesRegex(ValueError, "Reserved default-language route"):
+                    build.validate_routes(entries, LANGUAGES)
         article = pages["/articles/how-to-practice-poker-offline.html"]
-        for lang in build.LANGUAGES:
+        for lang in build.active_languages(LANGUAGES):
             for field in ("card_title", "card_summary"):
                 value = article[lang].pop(field)
                 with self.subTest(lang=lang, field=field), self.assertRaisesRegex(ValueError, f"Missing {field}"):
-                    build.validate_routes(pages)
+                    build.validate_routes(pages, LANGUAGES)
                 article[lang][field] = value
         for url in ("", "http://github.com/download.exe", "https://example.com/v1.7.7/installer.exe"):
             with self.subTest(url=url), self.assertRaises(ValueError):
@@ -601,16 +786,31 @@ class SiteTests(unittest.TestCase):
             build.write_public(self.parent, {"index.html": current})
         self.assertTrue((self.parent / "fr/index.html").is_file())
 
+    def test_removed_language_outputs_require_manual_review(self):
+        current = self.outputs["index.html"]
+        obsolete = self.parent / "retired-language/articles/index.html"
+        obsolete.parent.mkdir(parents=True)
+        obsolete.write_bytes(current.replace(build.marker("index.html").encode(),
+                                             build.marker("retired-language/articles/index.html", "articles/index.html").encode()))
+        with self.assertRaisesRegex(ValueError, "Obsolete generated pages.*retired-language/articles/index.html"):
+            build.public_plan(self.parent, {"index.html": current})
+        self.assertTrue(obsolete.is_file())
+
     def test_final_link_validator_rejects_bad_fragments_assets_and_locale(self):
         pages = json.loads((build.ROOT / "_site_src/pages.json").read_bytes())
         assets = {name for name in self.outputs if not name.endswith(".html")}
         for old, bad in ((b'href="/fr/#download"', b'href="/fr/#missing"'),
                          (b'href="/fr/#download"', b'href="/#download"'),
+                         (b'hreflang="fr" href="https://sparringpoker.com/fr/articles/how-to-practice-poker-offline.html"',
+                          b'hreflang="fr" href="https://sparringpoker.com/fr/articles/"'),
+                         (b'hreflang="x-default"', b'hreflang="en"'),
+                         (b'property="og:locale:alternate" content="en_US"',
+                          b'property="og:locale:alternate" content="fr_FR"'),
                          (b'src="/flag_en.png"', b'src="/flag_missing.png"')):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 name = "fr/articles/how-to-practice-poker-offline.html"
                 self.assertIn(old, self.outputs[name])
-                build.validate_site({**self.outputs, name: self.outputs[name].replace(old, bad)}, assets, pages)
+                build.validate_site({**self.outputs, name: self.outputs[name].replace(old, bad)}, assets, pages, LANGUAGES)
 
 
 if __name__ == "__main__":
