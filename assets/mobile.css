@@ -31,25 +31,6 @@
     display: none !important;
   }
 
-  .lang-switch {
-    gap: 2px;
-  }
-
-  .lang-btn {
-    display: inline-flex;
-    width: 44px;
-    height: 44px;
-    padding: 7px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-  }
-
-  .lang-btn img {
-    width: 28px;
-    height: 28px;
-  }
-
   .page-main {
     padding-top: 8px;
     padding-bottom: 48px;

@@ -9,12 +9,7 @@
     "hreflang": "en",
     "og_locale": "en_US",
     "date_locale": "en-US",
-    "social_image": "assets/images/social-preview.jpg",
-    "flag": {
-      "src": "/flag_en.png",
-      "width": 40,
-      "height": 20
-    }
+    "social_image": "assets/images/social-preview.jpg"
   },
   "fr": {
     "default": false,
@@ -26,11 +21,6 @@
     "hreflang": "fr",
     "og_locale": "fr_FR",
     "date_locale": "fr-FR",
-    "social_image": "assets/images/social-preview.jpg",
-    "flag": {
-      "src": "/flag_fr.png",
-      "width": 40,
-      "height": 27
-    }
+    "social_image": "assets/images/social-preview.jpg"
   }
 }

@@ -45,10 +45,6 @@ def page_path(route, lang, languages):
     return languages[lang]["prefix"].rstrip("/") + route
 
 
-def flag_paths(languages):
-    return {config["flag"]["src"] for config in languages.values() if "flag" in config}
-
-
 def validate_languages(languages):
     if not isinstance(languages, dict) or not languages:
         raise ValueError("Expected a nonempty language configuration")
@@ -75,12 +71,6 @@ def validate_languages(languages):
             raise ValueError(f"Invalid Open Graph locale for {lang}")
         if not config["social_image"].startswith("assets/"):
             raise ValueError(f"Invalid social image for {lang}")
-        if "flag" in config:
-            flag = config["flag"]
-            if (not isinstance(flag, dict) or not isinstance(flag.get("src"), str) or
-                    not re.fullmatch(r"/flag_[a-z0-9-]+\.png", flag["src"]) or
-                    any(type(flag.get(field)) is not int or flag[field] <= 0 for field in ("width", "height"))):
-                raise ValueError(f"Invalid selector flag for {lang}")
     defaults = [config for config in languages.values() if config["default"]]
     if len(defaults) != 1 or not defaults[0]["enabled"] or defaults[0]["prefix"] != "/":
         raise ValueError("Expected one enabled default language with root URL prefix")
@@ -214,7 +204,6 @@ class Localize(HTMLParser):
         self.installer = installer
         self.languages = languages
         self.active = set(active_languages(languages))
-        self.flags = flag_paths(languages)
         self.groups = defaultdict(set)
         self.group_parents = {}
         self.group_content = set()
@@ -253,9 +242,9 @@ class Localize(HTMLParser):
         target = url.path
         if target in self.routes:
             target = page_path(target, self.lang, self.languages)
-        elif target not in self.flags and not target.startswith("/assets/"):
+        elif not target.startswith("/assets/"):
             raise ValueError(f"Unrecognized local URL in {self.route}: {value}")
-        if selected and (target.startswith("/assets/") or target in self.flags):
+        if selected and target.startswith("/assets/"):
             self.assets.add(unquote(target.lstrip("/")))
         return urlunsplit(("", "", target, url.query, url.fragment))
 
@@ -414,14 +403,10 @@ def language_links(route, lang, languages):
         active = " active" if code == lang else ""
         current = ' aria-current="page"' if code == lang else ""
         content = escape(config["short_label"])
-        if "flag" in config:
-            flag = config["flag"]
-            content = (f'<img alt="" decoding="async" height="{flag["height"]}" '
-                       f'src="{flag["src"]}" width="{flag["width"]}"/>')
         links.append(f'<a aria-label="{escape(config["native_name"], quote=True)}" '
                      f'lang="{config["html_lang"]}" hreflang="{config["hreflang"]}" '
                      f'class="lang-btn{active}" href="{page_path(route, code, languages)}"{current}>{content}</a>')
-    return "\n".join(links)
+    return '\n<span class="lang-separator" aria-hidden="true">—</span>\n'.join(links)
 
 
 def render_page(route, lang, source, pages, templates, schema, installer, asset_versions, languages, labels):
@@ -571,10 +556,12 @@ def validate_site(documents, assets, pages, languages):
         if (page.meta["og:locale"] != [languages[lang]["og_locale"]] or
                 Counter(page.meta["og:locale:alternate"]) != Counter(alternate_locales)):
             raise ValueError(f"Incorrect Open Graph locales in {url}")
-        choices = [(attrs.get("lang"), attrs.get("hreflang"), link, attrs.get("aria-current"))
+        choices = [(attrs.get("lang"), attrs.get("hreflang"), link, attrs.get("aria-current"),
+                    attrs.get("aria-label"))
                    for tag, attrs, link in page.links if tag == "a" and "lang-btn" in attrs.get("class", "").split()]
         expected_choices = [(languages[code]["html_lang"], languages[code]["hreflang"],
-                             page_path(route, code, languages), "page" if code == lang else None) for code in active]
+                             page_path(route, code, languages), "page" if code == lang else None,
+                             languages[code]["native_name"]) for code in active]
         if choices != expected_choices:
             raise ValueError(f"Incorrect language selector in {url}")
         for field in seen:
@@ -625,14 +612,13 @@ def build_files(root):
                  for name in ("page", "header", "footer", "guide-card")}
     css = read("assets/site.css")
     js = read("assets/site.js")
-    asset_versions = {"styles_version": sha256(css).hexdigest()[:12], "script_version": sha256(js).hexdigest()[:12]}
+    asset_versions = {"styles_version": sha256(css).hexdigest()[:12], "script_version": sha256(js).hexdigest()[:12],
+                      "mobile_styles_version": sha256(normalized(read("assets/mobile.css"))).hexdigest()[:12]}
     active = active_languages(languages)
     assets = {"assets/mobile.css"}
     for lang in active:
         config = languages[lang]
         assets.add(config["social_image"])
-        if "flag" in config:
-            assets.add(config["flag"]["src"].lstrip("/"))
     for route in pages:
         source = read("_site_src/pages/" + output_name(route)).decode("utf-8")
         for lang in active:
@@ -642,8 +628,7 @@ def build_files(root):
     for name in sorted(assets):
         path = (root / name).resolve()
         asset_root = (root.resolve() / "assets")
-        flags = {root.resolve() / flag.lstrip("/") for flag in flag_paths(languages)}
-        if (asset_root not in path.parents and path not in flags) or path.suffix.lower() not in {
+        if asset_root not in path.parents or path.suffix.lower() not in {
             ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico",
         }:
             raise ValueError(f"Unsafe preview asset: {name}")

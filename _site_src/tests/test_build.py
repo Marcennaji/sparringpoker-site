@@ -302,6 +302,14 @@ class SiteTests(unittest.TestCase):
                     choices = [a for a in parsed.tags["a"] if "lang-btn" in a.get("class", "")]
                     self.assertEqual([a["href"] for a in choices], [route, "/fr" + route])
                     self.assertEqual([a["lang"] for a in choices if a.get("aria-current") == "page"], [lang])
+                    selector = source.split(b'class="lang-switch">', 1)[1].split(b"</div>", 1)[0]
+                    selector_doc = Document(selector)
+                    self.assertEqual([value.strip() for value in selector_doc.text if value.strip()],
+                                     ["EN", "—", "FR"])
+                    self.assertEqual([a["aria-label"] for a in choices], ["English", "Français"])
+                    self.assertEqual(selector_doc.tags["img"], [])
+                    self.assertEqual(selector_doc.tags["span"],
+                                     [{"class": "lang-separator", "aria-hidden": "true"}])
                     if lang == "fr":
                         self.assertIn(b">Versions</span>", source)
                         self.assertIn(b'aria-label="Historique des versions"', source)
@@ -571,6 +579,11 @@ class SiteTests(unittest.TestCase):
                     self.assertNotIn(b"data-lang=", source)
                     document = Document(source)
                     self.assertEqual(document.tags["html"], [{"lang": config["html_lang"]}])
+                    selector = Document(source.split(b'class="lang-switch">', 1)[1].split(b"</div>", 1)[0])
+                    self.assertEqual([a["aria-label"] for a in selector.tags["a"]],
+                                     [languages[key]["native_name"] for key in build.active_languages(languages)])
+                    self.assertEqual([text.strip() for text in selector.text if text.strip()],
+                                     ["EN", "—", "FR", "—", "QA", "—", "QB"])
                     self.assertIn(config["prefix"].rstrip("/") + "/faq.html#detail",
                                   [a["href"] for a in document.tags["a"]])
                     alternatives = {a["hreflang"]: a["href"] for a in document.tags["link"]
@@ -634,6 +647,31 @@ class SiteTests(unittest.TestCase):
             build.validate_labels({**labels, "guides": {"en": "Guides"}}, languages)
         with self.assertRaisesRegex(ValueError, "Undeclared language"):
             build.validate_labels({**labels, "guides": {**labels["guides"], "unknown": "Guides"}}, languages)
+
+    def test_three_language_selector_with_inactive_language(self):
+        languages = {**LANGUAGES, "es": {
+            "default": False, "enabled": True, "prefix": "/es/", "native_name": "Español",
+            "short_label": "ES", "html_lang": "es", "hreflang": "es", "og_locale": "es_ES",
+            "date_locale": "es-ES", "social_image": "assets/images/social-preview.jpg",
+        }}
+        languages["draft"] = {**languages["es"], "enabled": False, "prefix": "/draft/",
+                              "short_label": "DR", "html_lang": "qaa", "hreflang": "qaa", "og_locale": "qaa_TEST"}
+        build.validate_languages(languages)
+        for route in ("/", "/faq.html", "/articles/", "/articles/poker-hand-analysis.html"):
+            for lang in ("en", "fr", "es"):
+                with self.subTest(route=route, lang=lang):
+                    selector = Document(build.language_links(route, lang, languages).encode("utf-8"))
+                    self.assertEqual([text.strip() for text in selector.text if text.strip()],
+                                     ["EN", "—", "FR", "—", "ES"])
+                    self.assertEqual([a["href"] for a in selector.tags["a"]],
+                                     [route, "/fr" + route, "/es" + route])
+                    self.assertEqual([a["aria-label"] for a in selector.tags["a"]], ["English", "Français", "Español"])
+                    self.assertEqual([a["hreflang"] for a in selector.tags["a"]], ["en", "fr", "es"])
+                    self.assertEqual([a["lang"] for a in selector.tags["a"] if a.get("aria-current") == "page"], [lang])
+                    self.assertEqual([a["lang"] for a in selector.tags["a"] if "active" in a["class"].split()], [lang])
+                    self.assertEqual(selector.tags["img"], [])
+                    self.assertEqual(selector.tags["span"],
+                                     [{"class": "lang-separator", "aria-hidden": "true"}] * 2)
 
     def test_future_article_is_generated_from_its_manifest_entry(self):
         checkout = self.copy_build_inputs()
@@ -806,7 +844,9 @@ class SiteTests(unittest.TestCase):
                          (b'hreflang="x-default"', b'hreflang="en"'),
                          (b'property="og:locale:alternate" content="en_US"',
                           b'property="og:locale:alternate" content="fr_FR"'),
-                         (b'src="/flag_en.png"', b'src="/flag_missing.png"')):
+                         (b'aria-label="English" lang="en"', b'aria-label="" lang="en"'),
+                         (b'src="/assets/images/screenshots/tablette/tablet opponent reading.png"',
+                          b'src="/assets/images/screenshots/tablette/missing.png"')):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 name = "fr/articles/how-to-practice-poker-offline.html"
                 self.assertIn(old, self.outputs[name])
