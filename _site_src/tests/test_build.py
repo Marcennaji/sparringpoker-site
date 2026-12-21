@@ -88,6 +88,30 @@ VERSION_INDEPENDENT_COPY = {
 }
 
 
+# Owner-approved French guide screenshot substitutions. Each entry identifies
+# one figure, its original dimensions and the dimensions of the French capture.
+FRENCH_SCREENSHOT_COPY = {
+    "fr/articles/how-to-practice-poker-offline.html": (
+        ("tablette/tablet opponent reading.png", (2560, 1600), (1587, 891)),
+        ("tablette/tablet replay screen.png", (2560, 1600), (1593, 896)),
+        ("tablette/tablet how to improve detailed.png", (1084, 807), (1103, 825)),
+    ),
+    "fr/articles/poker-player-types.html": (
+        ("tablette/tablet opponent reading.png", (2560, 1600), (1587, 891)),
+        ("smartphone/smartphone bots stats.jpg", (2400, 1080), (1157, 383)),
+    ),
+    "fr/articles/poker-hand-analysis.html": (
+        ("tablette/tablet replay screen.png", (2560, 1600), (1593, 896)),
+        ("tablette/tablet how to improve detailed.png", (1084, 807), (1103, 825)),
+    ),
+    "fr/articles/poker-statistics-vpip-pfr-leaks.html": (
+        ("tablette/tablet human statistics.png", None, (2560, 1600)),
+        ("tablette/tablet how to improve.png", (1093, 564), (1206, 653)),
+        ("tablette/tablet how to improve detailed.png", (1084, 807), (1103, 825)),
+    ),
+}
+
+
 # Approved visible headlines and short guide titles, independent of generator output.
 ARTICLE_COPY = {
     "articles/how-to-practice-poker-offline.html": {
@@ -256,6 +280,31 @@ class SiteTests(unittest.TestCase):
                                     self.assertEqual(expected.count(old), 1)
                                     self.assertEqual(actual.count(new), 1)
                                     expected = expected.replace(old, new, 1)
+                            for filename, old_dims, new_dims in FRENCH_SCREENSHOT_COPY.get(name, ()):
+                                with self.subTest(screenshot=filename):
+                                    old_path = "/assets/images/screenshots/" + filename
+                                    stem, extension = old_path.rsplit(".", 1)
+                                    new_path = stem + "-fr." + extension
+                                    figures = [figure for figure in re.findall(r"<figure\b.*?</figure>", expected, re.DOTALL)
+                                               if old_path in figure]
+                                    self.assertEqual(len(figures), 1)
+                                    figure = figures[0]
+                                    self.assertEqual(figure.count(old_path), 3)
+                                    replacement = figure.replace(old_path, new_path)
+                                    if old_dims is None:
+                                        image, = re.findall(r"<img\b[^>]*?/>", replacement)
+                                        self.assertNotRegex(image, r'\b(?:width|height)="')
+                                        width, height = new_dims
+                                        self.assertEqual(image.count(' alt="'), 1)
+                                        new_image = image.replace(' alt="', f' width="{width}" height="{height}" alt="', 1)
+                                        replacement = replacement.replace(image, new_image, 1)
+                                    else:
+                                        for attribute, old_dim, new_dim in zip(("width", "height"), old_dims, new_dims):
+                                            old_field = f'{attribute}="{old_dim}"'
+                                            self.assertEqual(replacement.count(old_field), 1)
+                                            replacement = replacement.replace(old_field, f'{attribute}="{new_dim}"', 1)
+                                    self.assertEqual(actual.count(replacement), 1)
+                                    expected = expected.replace(figure, replacement, 1)
                         self.assertEqual(actual, expected)
                     before_doc = Document(baseline)
                     after_doc = Document(current)
@@ -271,7 +320,7 @@ class SiteTests(unittest.TestCase):
 
     def test_spanish_draft_homepage_faq_and_metadata_are_complete(self):
         # L1.4a: validate both translated fragments under strict active-language rules.
-        # Only the pending screenshot references/dimensions are supplied in memory.
+        # L1.5b uses the authentic localized screenshot references.
         self.assertFalse(LANGUAGES["es"]["enabled"])
         languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
@@ -287,21 +336,11 @@ class SiteTests(unittest.TestCase):
                      for name in ("page", "header", "footer", "guide-card")}
         versions = {"styles_version": "fixture", "mobile_styles_version": "fixture", "script_version": "fixture"}
 
-        def pending_screenshot_attributes(match):
-            markup = match.group(0)
-            for name in ("src", "href", "width", "height"):
-                original = re.search(fr'data-{name}-en="([^"]+)"', markup)
-                if original and f"data-{name}-es=" not in markup:
-                    value = original[1].replace(".png", "-es.png") if name in ("src", "href") else original[1]
-                    markup = markup.replace(original[0], f'{original[0]} data-{name}-es="{value}"')
-            return markup
-
         for route, heading in (("/", "Entrena tu juego de póker sin conexión"),
                                ("/faq.html", "Preguntas frecuentes sobre SparringPoker")):
             with self.subTest(route=route):
                 name = build.output_name(route)
                 source = (build.ROOT / "_site_src/pages" / name).read_text(encoding="utf-8")
-                source = re.sub(r"<(?:img|a)\b[^>]*>", pending_screenshot_attributes, source)
                 rendered, _ = build.render_page(route, "es", source, pages, templates, schema,
                                                 build.install_url(release), versions, languages, labels)
                 page = build.PageLinks(rendered)
@@ -347,7 +386,7 @@ class SiteTests(unittest.TestCase):
 
 
     def test_spanish_functional_pages_and_privacy_are_complete(self):
-        # L1.4b: enable Spanish only in memory. Authentic dimensions arrive in L1.5.
+        # Enable Spanish only in memory, using authentic localized screenshot attributes.
         self.assertFalse(LANGUAGES["es"]["enabled"])
         languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
@@ -366,19 +405,10 @@ class SiteTests(unittest.TestCase):
             "/support.html": "¿Necesitas ayuda?",
         }
 
-        def pending_dimensions(match):
-            markup = match.group(0)
-            for name in ("width", "height"):
-                original = re.search(fr'data-{name}-fr="([^"]+)"', markup)
-                if original and f"data-{name}-es=" not in markup:
-                    markup = markup.replace(original[0], f'{original[0]} data-{name}-es="{original[1]}"')
-            return markup
-
         for route, heading in headings.items():
             with self.subTest(route=route):
                 name = build.output_name(route)
                 source = (build.ROOT / "_site_src/pages" / name).read_text(encoding="utf-8")
-                source = re.sub(r"<img\b[^>]*>", pending_dimensions, source)
                 rendered, _ = build.render_page(route, "es", source, pages, templates, schema,
                                                 build.install_url(release), versions, languages, labels)
                 page = build.PageLinks(rendered)
@@ -816,6 +846,91 @@ class SiteTests(unittest.TestCase):
             shutil.copyfile(build.ROOT / name, target)
         return checkout
 
+
+    def test_authentic_spanish_images_in_trilingual_build(self):
+        checkout = self.copy_build_inputs()
+        config = checkout / "_site_src/languages.json"
+        languages = json.loads(config.read_bytes())
+        self.assertFalse(languages["es"]["enabled"])
+        languages["es"]["enabled"] = True
+        config.write_text(json.dumps(languages, ensure_ascii=False), encoding="utf-8")
+        directory = "assets/images/screenshots/"
+        dimensions = {
+            "tablette/tablet main table-es.png": (1588, 893),
+            "tablette/tablet opponent reading-es.png": (1586, 892),
+            "tablette/tablet how to improve-es.png": (1147, 691),
+            "tablette/tablet how to improve detailed-es.png": (1138, 858),
+            "tablette/tablet replay screen-es.png": (1588, 893),
+            "tablette/tablet setup screen-es.png": (782, 576),
+            "smartphone/smartphone bots stats-es.jpg": (1102, 326),
+            "tablette/tablet human statistics-es.png": (1106, 509),
+        }
+        social = "assets/images/social-preview-es.jpg"
+        self.assertEqual(languages["es"]["social_image"], social)
+        for name in [directory + filename for filename in dimensions] + [social]:
+            destination = checkout / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(build.ROOT / name, destination)
+        outputs = build.build_files(checkout)
+        self.assertEqual(len([name for name in outputs if name.endswith(".html")]), 39)
+        self.assertEqual(len([name for name in outputs if name.startswith("es/") and name.endswith(".html")]), 13)
+        seen = set()
+        for name, source in outputs.items():
+            if not (name.startswith("es/") and name.endswith(".html")):
+                continue
+            with self.subTest(page=name):
+                document = Document(source)
+                self.assertEqual([meta["content"] for meta in document.tags["meta"]
+                                  if meta.get("property") == "og:image"], [build.ORIGIN + "/" + social])
+                self.assertEqual([meta["content"] for meta in document.tags["meta"]
+                                  if meta.get("name") == "twitter:image"], [build.ORIGIN + "/" + social])
+                images = [image for image in document.tags["img"] if image["src"].startswith("/" + directory)]
+                for image in images:
+                    filename = image["src"][len(directory) + 1:]
+                    self.assertIn(filename, dimensions)
+                    seen.add(filename)
+                    self.assertEqual((int(image["width"]), int(image["height"])), dimensions[filename])
+                    self.assertTrue(image["alt"].strip())
+                    data = outputs[directory + filename]
+                    self.assertEqual(data, (build.ROOT / directory / filename).read_bytes())
+                    if filename.endswith(".png"):
+                        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                        self.assertEqual((int.from_bytes(data[16:20], "big"),
+                                          int.from_bytes(data[20:24], "big")), dimensions[filename])
+                for anchor in document.tags["a"]:
+                    href = anchor.get("href", "")
+                    if href.startswith("/" + directory):
+                        self.assertIn(href, [image["src"] for image in images])
+                        self.assertEqual(anchor["target"], "_blank")
+        self.assertEqual(seen, set(dimensions))
+        self.assertEqual(outputs[social], (build.ROOT / social).read_bytes())
+
+        # The owner can refresh localized files in place, even when their
+        # current content is identical to the English capture.
+        french_paths = {directory + filename.replace("-es.", "-fr.") for filename in dimensions}
+        seen_french = set()
+        for name, source in outputs.items():
+            if not (name.startswith("fr/") and name.endswith(".html")):
+                continue
+            with self.subTest(page=name):
+                document = Document(source)
+                images = [image for image in document.tags["img"] if image["src"].startswith("/" + directory)]
+                for image in images:
+                    filename = image["src"].lstrip("/")
+                    self.assertIn(filename, french_paths)
+                    seen_french.add(filename)
+                    self.assertTrue(image["alt"].strip())
+                    self.assertTrue(int(image["width"]) > 0 and int(image["height"]) > 0)
+                    if filename.endswith(".png"):
+                        data = outputs[filename]
+                        self.assertEqual((int(image["width"]), int(image["height"])),
+                                         (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")))
+                for anchor in document.tags["a"]:
+                    href = anchor.get("href", "")
+                    if href.startswith("/" + directory):
+                        self.assertIn(href, [image["src"] for image in images])
+        self.assertEqual(seen_french, french_paths)
+
     def test_four_configured_languages_generate_complete_site(self):
         checkout = self.copy_build_inputs()
         languages = json.loads((checkout / "_site_src/languages.json").read_bytes())
@@ -1155,7 +1270,7 @@ class SiteTests(unittest.TestCase):
                          (b'property="og:locale:alternate" content="en_US"',
                           b'property="og:locale:alternate" content="fr_FR"'),
                          (b'aria-label="English" lang="en"', b'aria-label="" lang="en"'),
-                         (b'src="/assets/images/screenshots/tablette/tablet opponent reading.png"',
+                         (b'src="/assets/images/screenshots/tablette/tablet opponent reading-fr.png"',
                           b'src="/assets/images/screenshots/tablette/missing.png"')):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 name = "fr/articles/how-to-practice-poker-offline.html"
