@@ -118,21 +118,29 @@ ARTICLE_COPY = {
         "en": ("How to practice poker offline without risking real money", "How to practice poker offline"),
         "fr": ("Comment s’entraîner au poker hors ligne sans risquer d’argent réel",
                "Comment s’entraîner au poker hors ligne"),
+        "es": ("Cómo practicar póker sin conexión y sin arriesgar dinero real",
+               "Cómo practicar póker sin conexión"),
     },
     "articles/poker-player-types.html": {
         "en": ("Poker player types: how to identify your opponents and adapt your strategy",
                "Learn to read your poker opponents"),
         "fr": ("Les différents profils de joueurs au poker : comment les reconnaître et adapter son jeu",
                "Apprendre à lire ses adversaires"),
+        "es": ("Tipos de jugadores de póker: cómo identificar a tus rivales y adaptar tu estrategia",
+               "Aprende a leer a tus rivales"),
     },
     "articles/poker-statistics-vpip-pfr-leaks.html": {
         "en": ("Poker statistics explained: VPIP, PFR and how to find leaks", "Understanding your poker statistics"),
         "fr": ("Statistiques de poker : comprendre le VPIP, le PFR et identifier ses points faibles",
                "Comprendre ses statistiques de poker"),
+        "es": ("Estadísticas de póker: VPIP, PFR y cómo detectar puntos débiles (leaks)",
+               "Comprende tus estadísticas de póker"),
     },
     "articles/poker-hand-analysis.html": {
         "en": ("How to review your own poker hands and improve your decisions", "Learn to review your poker hands"),
         "fr": ("Comment analyser ses mains de poker pour améliorer ses décisions", "Apprendre à analyser ses mains"),
+        "es": ("Cómo analizar tus propias manos de póker y mejorar tus decisiones",
+               "Aprende a revisar tus manos de póker"),
     },
 }
 
@@ -153,7 +161,10 @@ class Document(HTMLParser):
 
 
 class LocalizationTests(unittest.TestCase):
-    def localize(self, source, lang="fr", languages=LANGUAGES):
+    # These small fixtures deliberately exercise bilingual fragments.
+    BILINGUAL = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": False}}
+
+    def localize(self, source, lang="fr", languages=BILINGUAL):
         result = build.Localize(source, "/", lang, {"/", "/faq.html"}, "https://example.com/installer.exe", languages)
         return "".join(result.parts)
 
@@ -207,7 +218,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(self.localize(images), '<img src="/assets/fr.png" alt="Image"/>')
 
     def test_inactive_editorial_variants_are_optional_but_validated(self):
-        languages = {**LANGUAGES, "draft": {**LANGUAGES["fr"], "enabled": False}}
+        languages = {**self.BILINGUAL, "draft": {**LANGUAGES["fr"], "enabled": False}}
         complete = ('<p data-i18n="intro" data-lang="en">English</p>'
                     '<p data-i18n="intro" data-lang="fr">French</p>')
         draft = '<p data-i18n="intro" data-lang="draft"></p>'
@@ -239,12 +250,12 @@ class SiteTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.parent = Path(temporary.name).resolve()
 
-    def test_build_is_deterministic_and_emits_all_twenty_six_pages(self):
+    def test_build_is_deterministic_and_emits_all_thirty_nine_pages(self):
         self.assertEqual(self.outputs, build.build_files(build.ROOT))
         html = {name for name in self.outputs if name.endswith(".html")}
         expected = {"index.html", "bots.html", "screenshots.html", "faq.html", "changelog.html",
                     "privacy.html", "resources.html", "support.html", "articles/index.html", *ARTICLE_COPY}
-        self.assertEqual(html, expected | {"fr/" + name for name in expected})
+        self.assertEqual(html, expected | {"fr/" + name for name in expected} | {"es/" + name for name in expected})
 
     def test_bilingual_editorial_content_and_metadata_match_l1_baseline(self):
         # Compare with committed public HTML, independently of the current source manifest.
@@ -319,10 +330,10 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(self.schemas(current), self.schemas(baseline))
 
     def test_spanish_draft_homepage_faq_and_metadata_are_complete(self):
-        # L1.4a: validate both translated fragments under strict active-language rules.
+        # Validate the translated homepage and FAQ under active-language rules.
         # L1.5b uses the authentic localized screenshot references.
-        self.assertFalse(LANGUAGES["es"]["enabled"])
-        languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
+        self.assertTrue(LANGUAGES["es"]["enabled"])
+        languages = LANGUAGES
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
         labels = build.read_json((build.ROOT / "_site_src/labels.json").read_bytes())
         schema = build.read_json((build.ROOT / "_site_src/pages/software-application.json").read_bytes())
@@ -386,9 +397,9 @@ class SiteTests(unittest.TestCase):
 
 
     def test_spanish_functional_pages_and_privacy_are_complete(self):
-        # Enable Spanish only in memory, using authentic localized screenshot attributes.
-        self.assertFalse(LANGUAGES["es"]["enabled"])
-        languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
+        # Validate the active Spanish functional pages using authentic screenshot attributes.
+        self.assertTrue(LANGUAGES["es"]["enabled"])
+        languages = LANGUAGES
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
         labels = build.read_json((build.ROOT / "_site_src/labels.json").read_bytes())
         schema = build.read_json((build.ROOT / "_site_src/pages/software-application.json").read_bytes())
@@ -447,9 +458,9 @@ class SiteTests(unittest.TestCase):
 
 
     def test_spanish_guides_are_complete_and_preserve_educational_examples(self):
-        # L1.4c: render the real Spanish guide bodies under active-language rules.
-        self.assertFalse(LANGUAGES["es"]["enabled"])
-        languages = {**LANGUAGES, "es": {**LANGUAGES["es"], "enabled": True}}
+        # Render the active Spanish guide bodies under strict translation rules.
+        self.assertTrue(LANGUAGES["es"]["enabled"])
+        languages = LANGUAGES
         pages = build.read_json((build.ROOT / "_site_src/pages.json").read_bytes())
         labels = build.read_json((build.ROOT / "_site_src/labels.json").read_bytes())
         schema = build.read_json((build.ROOT / "_site_src/pages/software-application.json").read_bytes())
@@ -536,9 +547,9 @@ class SiteTests(unittest.TestCase):
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         sitemap = ET.fromstring(self.outputs["sitemap.xml"])
         locations = [el.text for el in sitemap.findall("s:url/s:loc", namespace)]
-        self.assertEqual(len(locations), 26)
-        self.assertEqual(len(set(locations)), 26)
-        for prefix in ("", "/fr"):
+        self.assertEqual(len(locations), 39)
+        self.assertEqual(len(set(locations)), 39)
+        for prefix in ("", "/fr", "/es"):
             self.assertIn(build.ORIGIN + prefix + "/articles/", locations)
             self.assertNotIn(build.ORIGIN + prefix + "/articles/index.html", locations)
         self.assertEqual(locations, [
@@ -551,14 +562,17 @@ class SiteTests(unittest.TestCase):
             "en": {**pages["/"]["en"], "card_title": "Future article", "card_summary": "An English guide.",
                    "lastmod": "2028-02-29"},
             "fr": {**pages["/"]["fr"], "card_title": "Futur article", "card_summary": "Un guide en français."},
+            "es": {**pages["/"]["es"], "card_title": "Futuro artículo", "card_summary": "Una guía en español."},
         }
         build.validate_routes(pages, LANGUAGES)
         sitemap = ET.fromstring(build.render_sitemap(pages, LANGUAGES))
-        en, fr = sitemap.findall("s:url", namespace)[-2:]
+        en, fr, es = sitemap.findall("s:url", namespace)[-3:]
         self.assertEqual(en.find("s:loc", namespace).text, build.ORIGIN + article)
         self.assertEqual(en.find("s:lastmod", namespace).text, "2028-02-29")
         self.assertEqual(fr.find("s:loc", namespace).text, build.ORIGIN + "/fr" + article)
         self.assertIsNone(fr.find("s:lastmod", namespace))
+        self.assertEqual(es.find("s:loc", namespace).text, build.ORIGIN + "/es" + article)
+        self.assertIsNone(es.find("s:lastmod", namespace))
         for invalid in (None, "", "2026-02-29", "20261214", "2026-12-14T00:00:00Z", 20261214):
             with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "Invalid lastmod"):
                 pages[article]["en"]["lastmod"] = invalid
@@ -618,10 +632,10 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(canonical, build.ORIGIN + url)
                     alternates = {a["hreflang"]: a["href"] for a in parsed.tags["link"] if a.get("rel") == "alternate"}
                     self.assertEqual(alternates, {"en": build.ORIGIN + route, "fr": build.ORIGIN + "/fr" + route,
-                                                  "x-default": build.ORIGIN + route})
+                                                  "es": build.ORIGIN + "/es" + route, "x-default": build.ORIGIN + route})
                     meta = {a.get("property", a.get("name")): a.get("content") for a in parsed.tags["meta"]}
                     self.assertEqual(meta["og:url"], canonical)
-                    self.assertEqual(meta["og:locale"], "en_US" if lang == "en" else "fr_FR")
+                    self.assertEqual(meta["og:locale"], LANGUAGES[lang]["og_locale"])
                     title = pages[route][lang]["title"]
                     description = pages[route][lang]["description"]
                     self.assertIn(f"<title>{build.escape(title, quote=True)}</title>".encode(), source)
@@ -633,23 +647,25 @@ class SiteTests(unittest.TestCase):
                         self.assertEqual(meta["og:" + field], pages[route][lang][field])
                         self.assertEqual(meta["twitter:" + field], pages[route][lang][field])
                     self.assertEqual(meta["description"], pages[route][lang]["description"])
-                    if route == "/articles/how-to-practice-poker-offline.html":
+                    if route == "/articles/how-to-practice-poker-offline.html" and lang in revised_practice_metadata:
                         self.assertEqual((title, description), revised_practice_metadata[lang])
                     elif lang == "en" and baseline:
                         baseline_title = baseline.split(b"<title>")[1].split(b"</title>")[0].decode()
                         self.assertEqual(unescape(baseline_title), title)
                         self.assertIn(pages[route][lang]["description"].encode(), baseline)
                     choices = [a for a in parsed.tags["a"] if "lang-btn" in a.get("class", "")]
-                    self.assertEqual([a["href"] for a in choices], [route, "/fr" + route])
+                    self.assertEqual([a["href"] for a in choices], [route, "/fr" + route, "/es" + route])
+                    self.assertEqual([a["lang"] for a in choices], ["en", "fr", "es"])
+                    self.assertEqual([a["hreflang"] for a in choices], ["en", "fr", "es"])
                     self.assertEqual([a["lang"] for a in choices if a.get("aria-current") == "page"], [lang])
                     selector = source.split(b'class="lang-switch">', 1)[1].split(b"</div>", 1)[0]
                     selector_doc = Document(selector)
                     self.assertEqual([value.strip() for value in selector_doc.text if value.strip()],
-                                     ["EN", "—", "FR"])
-                    self.assertEqual([a["aria-label"] for a in choices], ["English", "Français"])
+                                     ["EN", "—", "FR", "—", "ES"])
+                    self.assertEqual([a["aria-label"] for a in choices], ["English", "Français", "Español"])
                     self.assertEqual(selector_doc.tags["img"], [])
                     self.assertEqual(selector_doc.tags["span"],
-                                     [{"class": "lang-separator", "aria-hidden": "true"}])
+                                     [{"class": "lang-separator", "aria-hidden": "true"}] * 2)
                     if lang == "fr":
                         self.assertIn(b">Versions</span>", source)
                         self.assertIn(b'aria-label="Historique des versions"', source)
@@ -674,8 +690,8 @@ class SiteTests(unittest.TestCase):
             if not name.endswith(".html"):
                 continue
             with self.subTest(page=name):
-                lang = "fr" if name.startswith("fr/") else "en"
-                page = name[3:] if lang == "fr" else name
+                lang = Document(source).tags["html"][0]["lang"]
+                page = name[3:] if lang != "en" else name
                 metadata = {attrs.get("property") or attrs.get("name"): attrs["content"]
                             for attrs in Document(source).tags["meta"] if "content" in attrs}
                 schemas = [item for item in self.schemas(source) if item["@type"] != "BreadcrumbList"]
@@ -700,6 +716,7 @@ class SiteTests(unittest.TestCase):
                     free_mode, purchase = {
                         "en": ("free indefinitely with reduced features", "optional one-time Premium purchase"),
                         "fr": ("gratuit sans limite de durée avec des options réduites", "achat Premium unique"),
+                        "es": ("gratis sin límite de manos, con funciones reducidas", "compra única y opcional de Premium"),
                     }[lang]
                     self.assertIn(free_mode, offer["description"])
                     self.assertIn(purchase, offer["description"])
@@ -730,8 +747,9 @@ class SiteTests(unittest.TestCase):
         for lang, prefix, label, home in (
             ("en", "", "Breadcrumb", "Home"),
             ("fr", "fr/", "Fil d’Ariane", "Accueil"),
+            ("es", "es/", "Ruta de navegación", "Inicio"),
         ):
-            trail = [(home, "/" + prefix), ("Guides", "/" + prefix + "articles/")]
+            trail = [(home, "/" + prefix), ("Guías" if lang == "es" else "Guides", "/" + prefix + "articles/")]
             with self.subTest(page=prefix + "articles/index.html"):
                 self.assert_breadcrumbs(self.outputs[prefix + "articles/index.html"], label, trail)
             for guide, localized_copy in ARTICLE_COPY.items():
@@ -740,14 +758,14 @@ class SiteTests(unittest.TestCase):
                 with self.subTest(page=page):
                     self.assert_breadcrumbs(self.outputs[page], label, trail + [(title, "/" + page)])
         for name, source in self.outputs.items():
-            path = name[3:] if name.startswith("fr/") else name
+            path = name[3:] if name.startswith(("fr/", "es/")) else name
             if name.endswith(".html") and not path.startswith("articles/"):
                 self.assertNotIn(b'class="breadcrumbs"', source)
                 self.assertNotIn("BreadcrumbList", [item["@type"] for item in self.schemas(source)])
 
     def test_guide_contents_use_ordered_list_numbering(self):
         for guide in ARTICLE_COPY:
-            for prefix, label in (("", "Guide contents"), ("fr/", "Sommaire du guide")):
+            for prefix, label in (("", "Guide contents"), ("fr/", "Sommaire du guide"), ("es/", "Contenido de la guía")):
                 page = prefix + guide
                 with self.subTest(page=page):
                     source = self.outputs[page].decode("utf-8")
@@ -775,7 +793,7 @@ class SiteTests(unittest.TestCase):
             "articles/poker-hand-analysis.html",
             "articles/poker-statistics-vpip-pfr-leaks.html",
         )
-        for lang, prefix, label in (("en", "", "Read the guide"), ("fr", "fr/", "Lire le guide")):
+        for lang, prefix, label in (("en", "", "Read the guide"), ("fr", "fr/", "Lire le guide"), ("es", "es/", "Leer la guía")):
             with self.subTest(lang=lang):
                 hub = Document(self.outputs[prefix + "articles/index.html"])
                 cards = [a for a in hub.tags["a"] if "guide-card-link" in a.get("class", "").split()]
@@ -851,9 +869,7 @@ class SiteTests(unittest.TestCase):
         checkout = self.copy_build_inputs()
         config = checkout / "_site_src/languages.json"
         languages = json.loads(config.read_bytes())
-        self.assertFalse(languages["es"]["enabled"])
-        languages["es"]["enabled"] = True
-        config.write_text(json.dumps(languages, ensure_ascii=False), encoding="utf-8")
+        self.assertTrue(languages["es"]["enabled"])
         directory = "assets/images/screenshots/"
         dimensions = {
             "tablette/tablet main table-es.png": (1588, 893),
@@ -867,10 +883,6 @@ class SiteTests(unittest.TestCase):
         }
         social = "assets/images/social-preview-es.jpg"
         self.assertEqual(languages["es"]["social_image"], social)
-        for name in [directory + filename for filename in dimensions] + [social]:
-            destination = checkout / name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(build.ROOT / name, destination)
         outputs = build.build_files(checkout)
         self.assertEqual(len([name for name in outputs if name.endswith(".html")]), 39)
         self.assertEqual(len([name for name in outputs if name.startswith("es/") and name.endswith(".html")]), 13)
@@ -934,6 +946,8 @@ class SiteTests(unittest.TestCase):
     def test_four_configured_languages_generate_complete_site(self):
         checkout = self.copy_build_inputs()
         languages = json.loads((checkout / "_site_src/languages.json").read_bytes())
+        # Keep the synthetic four-language case independent of production activation.
+        languages["es"]["enabled"] = False
         for code, prefix, html_lang, locale in (("qa", "/test-a/", "qaa", "de-DE"),
                                                 ("qb", "/test-b/", "qab", "pt-BR"),
                                                 ("draft", "/draft/", "qac", "en-GB")):
@@ -1109,17 +1123,21 @@ class SiteTests(unittest.TestCase):
                    "card_title": "Review & practice", "card_summary": "An English card summary."},
             "fr": {"title": "Futur article", "description": "Un futur guide en français.",
                    "card_title": "Revoir puis jouer", "card_summary": "Un résumé en français."},
+            "es": {"title": "Futuro artículo", "description": "Una futura guía en español.",
+                   "card_title": "Revisar y practicar", "card_summary": "Un resumen en español."},
         }
         manifest.write_text(json.dumps(pages), encoding="utf-8")
         (checkout / "_site_src/pages/articles/future-article.html").write_text(
             '<main id="main-content"><h1 data-i18n="title" data-lang="en">Practice &amp; <em>review</em></h1>'
-            '<h1 data-i18n="title" data-lang="fr">Jouer <em>puis revoir</em></h1></main>',
+            '<h1 data-i18n="title" data-lang="fr">Jouer <em>puis revoir</em></h1>'
+            '<h1 data-i18n="title" data-lang="es">Practicar <em>y revisar</em></h1></main>',
             encoding="utf-8",
         )
         outputs = build.build_files(checkout)
         for lang, headline, label, home, title in (
             ("en", "Practice & review", "Breadcrumb", "Home", "Review &amp; practice"),
             ("fr", "Jouer puis revoir", "Fil d’Ariane", "Accueil", "Revoir puis jouer"),
+            ("es", "Practicar y revisar", "Ruta de navegación", "Inicio", "Revisar y practicar"),
         ):
             with self.subTest(lang=lang):
                 path = build.page_path(route, lang, LANGUAGES)
@@ -1133,7 +1151,7 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(article["mainEntityOfPage"], build.ORIGIN + path)
                 hub = build.page_path("/articles/", lang, LANGUAGES)
                 self.assert_breadcrumbs(source, label, [
-                    (home, build.page_path("/", lang, LANGUAGES)), ("Guides", hub), (title, path),
+                    (home, build.page_path("/", lang, LANGUAGES)), ("Guías" if lang == "es" else "Guides", hub), (title, path),
                 ])
                 cards = outputs[build.output_name(hub)].decode("utf-8")
                 self.assertIn(f"<h2>{title}</h2>", cards)

@@ -25,7 +25,7 @@
   },
   "es": {
     "default": false,
-    "enabled": false,
+    "enabled": true,
     "prefix": "/es/",
     "native_name": "Español",
     "short_label": "ES",
