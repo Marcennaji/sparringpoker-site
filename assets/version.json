@@ -1,8 +1,8 @@
 {
-  "latest_version": "1.7.7",
-  "release_date": "2026-11-29",
+  "latest_version": "1.8.0",
+  "release_date": "2026-12-25",
   "windows": {
-    "url": "https://github.com/Marcennaji/SparringPoker-downloads/releases/download/v1.7.7/SparringPoker-1.7.7-windows-installer.exe",
+    "url": "https://github.com/Marcennaji/SparringPoker-downloads/releases/download/v1.8.0/SparringPoker-1.8.0-windows-installer.exe",
     "release_notes_url": "https://sparringpoker.com/changelog.html"
   }
 }

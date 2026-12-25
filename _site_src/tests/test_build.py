@@ -286,6 +286,16 @@ class SiteTests(unittest.TestCase):
                         expected = before[0].decode("utf-8")
                         actual = after[0].decode("utf-8")
                         if tag == b"main":
+                            if page == "changelog.html":
+                                # The approved release precedes the historical L1 entries.
+                                release = re.search(
+                                    r'<div class="release">\s*<div class="release-header">\s*'
+                                    r'<span class="release-version">v1\.8\.0</span>\s*'
+                                    r'<time class="release-date" datetime="2026-12-25">2026-12-25</time>\s*'
+                                    r'</div>\s*<ul>(.*?)</ul>\s*</div>\s*', actual, re.DOTALL)
+                                self.assertIsNotNone(release)
+                                self.assertEqual(release[1].count("<li>"), 9)
+                                actual = actual[:release.start()] + actual[release.end():]
                             for old, new in (*FREE_MODE_COPY.get(name, ()), *VERSION_INDEPENDENT_COPY.get(name, ())):
                                 with self.subTest(approved_replacement=old):
                                     self.assertEqual(expected.count(old), 1)
@@ -446,7 +456,7 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(len(translated.tags["img"]), 7)
                     self.assertTrue(all(re.search(r"-es\.(png|jpg)$", i["src"]) for i in translated.tags["img"]))
                 elif route == "/changelog.html":
-                    self.assertEqual(len(translated.tags["li"]), 86)
+                    self.assertEqual(len(translated.tags["li"]), len(english.tags["li"]))
                     for pattern in (r'<span class="release-version">([^<]+)</span>', r'\b20\d{2}-\d{2}-\d{2}\b'):
                         self.assertEqual(re.findall(pattern, body), re.findall(pattern, original.decode("utf-8")))
                 elif route == "/privacy.html":
